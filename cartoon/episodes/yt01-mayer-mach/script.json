@@ -1,0 +1,234 @@
+{
+ "title": "মায়ের মাছ, পুচুর যুদ্ধ!",
+ "lines": [
+  {
+   "speaker": "puchu",
+   "text": "ওয়াও! ইলিশ মাছ ভাজা!",
+   "gapAfter": 1.2,
+   "speed": 116
+  },
+  {
+   "speaker": "ma",
+   "text": "উঁহু! গরম কড়াই, দূরে থাকো!",
+   "gapAfter": 0.7,
+   "speed": 104
+  },
+  {
+   "speaker": "puchu",
+   "text": "মা, এক টুকরা দাও না!",
+   "gapAfter": 0.6,
+   "speed": 112
+  },
+  {
+   "speaker": "puchu",
+   "text": "গন্ধে আমার পেট নাচছে!",
+   "gapAfter": 0.7,
+   "speed": 114
+  },
+  {
+   "speaker": "arif",
+   "text": "আমার পেটও বাজনা বাজাচ্ছে!",
+   "gapAfter": 0.8,
+   "speed": 108
+  },
+  {
+   "speaker": "ma",
+   "text": "আগে হাত ধুয়ে আসো, তারপর!",
+   "gapAfter": 0.9,
+   "speed": 102
+  },
+  {
+   "speaker": "puchu",
+   "text": "হাত ধোয়া? এক সেকেন্ড!",
+   "gapAfter": 4.2,
+   "speed": 118
+  },
+  {
+   "speaker": "arif",
+   "text": "আরে! আমাকে ভেজালে কেন?!",
+   "gapAfter": 1.4,
+   "speed": 114
+  },
+  {
+   "speaker": "puchu",
+   "text": "দেখো মা! পুরো শরীর ধোয়া!",
+   "gapAfter": 1.0,
+   "speed": 116
+  },
+  {
+   "speaker": "ma",
+   "text": "হা হা! মাছ এখনো ভাজা হয়নি!",
+   "gapAfter": 1.2,
+   "speed": 106
+  },
+  {
+   "speaker": "puchu",
+   "text": "তাহলে আমি অপেক্ষা করি...",
+   "gapAfter": 1.6,
+   "speed": 96
+  },
+  {
+   "speaker": "arif",
+   "text": "আমার কাছে দারুণ বুদ্ধি আছে!",
+   "gapAfter": 0.6,
+   "speed": 110
+  },
+  {
+   "speaker": "puchu",
+   "text": "বলো বলো! তাড়াতাড়ি বলো!",
+   "gapAfter": 0.6,
+   "speed": 120
+  },
+  {
+   "speaker": "arif",
+   "text": "ভুলুকে ডাকো! মা ব্যস্ত হয়ে যাবে!",
+   "gapAfter": 0.9,
+   "speed": 112
+  },
+  {
+   "speaker": "puchu",
+   "text": "ভুলু! মাছ! মাছ! আয় আয়!",
+   "gapAfter": 5.5,
+   "speed": 122
+  },
+  {
+   "speaker": "arif",
+   "text": "আরে! আমাকে তাড়া করছে কেন?!",
+   "gapAfter": 4.5,
+   "speed": 116
+  },
+  {
+   "speaker": "puchu",
+   "text": "ভুলু! আমি মাছ না! আমি পুচু!",
+   "gapAfter": 4.0,
+   "speed": 120
+  },
+  {
+   "speaker": "ma",
+   "text": "এই! উঠানে যুদ্ধ শুরু করলে?!",
+   "gapAfter": 1.2,
+   "speed": 108
+  },
+  {
+   "speaker": "arif",
+   "text": "আমার বুদ্ধি আমাকেই ফাঁসিয়ে দিল!",
+   "gapAfter": 2.2,
+   "speed": 100
+  },
+  {
+   "speaker": "puchu",
+   "text": "এবার আমার প্ল্যান! দেখো শুধু!",
+   "gapAfter": 0.8,
+   "speed": 116
+  },
+  {
+   "speaker": "arif",
+   "text": "আবার প্ল্যান? আমি কিন্তু নেই!",
+   "gapAfter": 1.0,
+   "speed": 108
+  },
+  {
+   "speaker": "puchu",
+   "text": "আমি এখন গাছ! কেউ দেখবে না!",
+   "gapAfter": 4.5,
+   "speed": 104
+  },
+  {
+   "speaker": "ma",
+   "text": "গাছের লেজ নড়ে কেন রে?",
+   "gapAfter": 1.6,
+   "speed": 104
+  },
+  {
+   "speaker": "puchu",
+   "text": "হাঁচি... হাঁচি আসছে... আচ্ছু!",
+   "gapAfter": 4.5,
+   "speed": 118
+  },
+  {
+   "speaker": "arif",
+   "text": "মাছ উড়ছে! ধরো! ধরো!",
+   "gapAfter": 5.5,
+   "speed": 118
+  },
+  {
+   "speaker": "puchu",
+   "text": "আমার মাছ! দাঁড়াও! দাঁড়াও!",
+   "gapAfter": 5.0,
+   "speed": 122
+  },
+  {
+   "speaker": "ma",
+   "text": "সাবধান! কড়াই কিন্তু গরম!",
+   "gapAfter": 4.0,
+   "speed": 110
+  },
+  {
+   "speaker": "arif",
+   "text": "মাথায় পড়ল! মাথায় পড়ল!",
+   "gapAfter": 2.0,
+   "speed": 116
+  },
+  {
+   "speaker": "puchu",
+   "text": "পেয়েছি! পেয়েছি! ওরে বাবা!",
+   "gapAfter": 3.2,
+   "speed": 120
+  },
+  {
+   "speaker": "ma",
+   "text": "হা হা! মাছ নিজেই ফিরে এল!",
+   "gapAfter": 1.2,
+   "speed": 108
+  },
+  {
+   "speaker": "puchu",
+   "text": "মা... এবার এক টুকরা পাব?",
+   "gapAfter": 1.4,
+   "speed": 100
+  },
+  {
+   "speaker": "ma",
+   "text": "নাও! সবচেয়ে মজার টুকরাটা তোমার!",
+   "gapAfter": 1.6,
+   "speed": 104
+  },
+  {
+   "speaker": "puchu",
+   "text": "ইয়েস! আমি জিতলাম! আমি জিতলাম!",
+   "gapAfter": 1.8,
+   "speed": 120
+  },
+  {
+   "speaker": "arif",
+   "text": "আমিও একটু পাব তো?",
+   "gapAfter": 3.4,
+   "speed": 106
+  },
+  {
+   "speaker": "puchu",
+   "text": "ভুলু! ওটা আমার ছিল!",
+   "gapAfter": 1.2,
+   "speed": 122
+  },
+  {
+   "speaker": "ma",
+   "text": "হা হা হা! দুজনেই সমান!",
+   "gapAfter": 1.0,
+   "speed": 108
+  },
+  {
+   "speaker": "puchu",
+   "text": "আমি তো উল্টাই বুঝলাম!",
+   "gapAfter": 1.6,
+   "speed": 112
+  },
+  {
+   "speaker": "puchu",
+   "text": "আমি তো উল্টাই বুঝলাম!",
+   "gapAfter": 0,
+   "speed": 112,
+   "outro": true
+  }
+ ]
+}

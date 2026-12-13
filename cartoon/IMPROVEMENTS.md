@@ -47,3 +47,22 @@ Write findings under Lessons with episode + fix applied in next episode. A repea
 - Puchu flaw: petuk+overconfident; Arif flaw: buddhiman sajte giye fese; Rasel protipokkho, Bhulu chase.
 - Voice emotion + SFX prottek action e; title proshno+stakes, thumbnail boro mukh 3 word.
 - FB intro 5s -> 2s/logo; hook e result na dekhiye bipod dekhao.
+
+## YT01 মায়ের মাছ, পুচুর যুদ্ধ! self-review (2026-12-13)
+- Applied COMEDY-RESEARCH formula: chaoa-vs-badha engine, rule-of-three escalation, 30 beats, no moral, tag punch, hook text মাছটা পাবে?!, punch zooms, SFX every action, chase-tempo music, Bhulu first rig (brown dog, red collar), leaf disguise, bucket-head, fish-bounce set piece.
+- Frame check: hook camera crop cut stove/fish -> fixed camX/scale; victory fish piece overlapped Puchu face -> moved piece right.
+- Limits: front-facing rigs, TTS voice still not true acting (speed variation 96-122 only), render slow on CPU swiftshader.
+
+## Ep3 prep (2026-12-13, for 2026-12-15; Ep2 already scheduled 2026-12-14)
+- Self-review Ep2 frames (1.5/8/15/24/30/38/45/49s): hook text small top-left, characters small with large empty sky, one joke stretched, moral card, Arif smiling during surprise lines, trap reads as dome. Tanvir feedback: hasi asche na.
+- Fixes applied in Ep3: chaoa-vs-badha (marble), rule-of-three dust gags, punch zooms, big hook text "গুলিটা পাবে?!", no moral card, tag punch, expressions matched.
+- Daily code improvement: Rasel rig (Boy variant: green shirt + backwards cap, unique gradient ids per variant), reusable DustCloud particle component, dust-face overlay prop. Frame-check caught broken gradient url() template (transparent boys) — fixed and re-verified in stills.
+- Lesson: when templating SVG gradient ids, verify stills before full render; dust overlay opacity 0.62 so eyes stay readable.
+
+## Tools installed (2026-12-13, Tanvir approved)
+- FFmpeg 8.1.2, Remotion 4.0.549, Three.js (existing)
+- GSAP 3.15.1 (npm, video-tools)
+- HyperFrames 0.10.40 (npm, telemetry disabled) — HTML->MP4
+- Remotion skills: 14 skills in video-tools/.agents/skills (best-practices, captions, create, docs, elements, interactivity, license, maps, markup, multimedia, render, saas, studio, upgrade)
+- Faster Whisper 1.2.1 (whisper-venv) — faster Bangla timing than openai-whisper
+- Auto Editor 31.12.0 (whisper-venv, ~/.local/bin/auto-editor) — silence/dead-space cutting
