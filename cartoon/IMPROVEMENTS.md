@@ -66,3 +66,11 @@ Write findings under Lessons with episode + fix applied in next episode. A repea
 - Remotion skills: 14 skills in video-tools/.agents/skills (best-practices, captions, create, docs, elements, interactivity, license, maps, markup, multimedia, render, saas, studio, upgrade)
 - Faster Whisper 1.2.1 (whisper-venv) — faster Bangla timing than openai-whisper
 - Auto Editor 31.12.0 (whisper-venv, ~/.local/bin/auto-editor) — silence/dead-space cutting
+- Ep3 self-review (2026-12-13): 50.87s, 720x1280, loudnorm -15.3 LUFS. Hook big text + marble in Rasel hand reads; 3 dust gags escalate; dust faces readable; tag marble arc + outro branding ok; hidden paw on pot. Weak: hook text touches cloud; sky still large in wide shots — next ep lower camera / taller staging. Render took ~97min competing with YT01 render — schedule renders serially or use InstaBox worker next time.
+
+## YT01 V2 (Tanvir rejected V1: slow, unrealistic movement)
+- Rebuilt with HyperFrames 0.10.40 + GSAP 3.15.1 HTML composition (seekable timeline), 132s vs V1 174s, 24fps native 1280x720.
+- Side-view Puchu/Bhulu quadruped rigs (Tom&Jerry style chase), anticipation crouch, squash&stretch, overshoot elastic settle, tail follow-through, speed lines, dust clouds, impact stars, camera shake/punch zoom, skid stops, arc jumps, fish spin-bounce.
+- Gag every 3-5s, dialogue 23 short lines, placeholder TTS swap-ready for Google AI Studio WAVs (tts-lines.md + mix-audio.py).
+- HyperFrames render needs TMPDIR on disk (not 512M /tmp) + HYPERFRAMES_BROWSER_PATH=chrome-webgl.sh; screenshot capture ~9min for 132s@24fps.
+- Limits: still 2D SVG, mouth flap not true lip-sync, placeholder voice not acting.

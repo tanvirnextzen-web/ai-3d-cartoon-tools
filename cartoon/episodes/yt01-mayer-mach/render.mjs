@@ -19,8 +19,9 @@ if(process.argv[2]==='stills'||process.argv[2]==='thumb'){
  console.log('STILLS_DONE');
 }else{
  const composition=await selectComposition({serveUrl,id:'CartoonTV'});
+ composition.fps=15; composition.durationInFrames=Math.ceil(timeline.totalDuration*15); // 15fps limited animation, duplicated to 30 in mix
  let lastPct=-1;
- await renderMedia({composition,serveUrl,codec:'h264',muted:true,concurrency:2,imageFormat:'jpeg',jpegQuality:82,
+ await renderMedia({composition,serveUrl,codec:'h264',muted:true,concurrency:4,scale:0.625,imageFormat:'jpeg',jpegQuality:82,
   outputLocation:path.join(here,'video-only.mp4'),browserExecutable,chromiumOptions,
   onProgress:({progress})=>{const pct=Math.floor(progress*100);
    if(pct!==lastPct&&pct%5===0){lastPct=pct;console.log(`  render ${pct}%`);}}});

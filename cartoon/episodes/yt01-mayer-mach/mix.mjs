@@ -12,6 +12,6 @@ filters.push(`[${base}:a]volume=0.9[mus]`,`[${base+1}:a]volume=0.85[amb]`,`[${ba
 filters.push(`${labels.join('')}amix=inputs=${labels.length}:normalize=0[dlg]`);
 filters.push(`[dlg][mus][amb][sfx]amix=inputs=4:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[aout]`);
 execFileSync('ffmpeg',['-y','-v','error',...inputs,'-filter_complex',filters.join(';'),
- '-map','0:v','-map','[aout]','-c:v','copy','-c:a','aac','-b:a','160k','-t',String(timeline.totalDuration),
+ '-map','0:v','-map','[aout]','-vf','scale=1280:720:flags=lanczos,unsharp=5:5:0.6,fps=30','-c:v','libx264','-crf','18','-preset','medium','-c:a','aac','-b:a','160k','-t',String(timeline.totalDuration),
  path.join(here,'yt01-mayer-mach.mp4')],{stdio:'inherit'});
 console.log('MIX_DONE');

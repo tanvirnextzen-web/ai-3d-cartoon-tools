@@ -15,3 +15,6 @@ Single references: single/<name>.png (card + Bangla name label, cropped from loc
 
 Rules: comedy first, all Bangla (Bangladeshi), 50-55s episodes, NO A/B vote (Tanvir 2026-12-13), beautiful channel intro/outro at end of every episode (paw-prints, Puchu+Mini jump in, Arif waves, title bounce + tagline + catchphrase sting), hidden paw-print.
 Animation rigs to be built from these references; do not redesign without Tanvir's approval.
+
+## Update 2026-12-13 — Puchu redesign LOCKED by Tanvir
+New Puchu (Motu Patlu style realistic 2D + 3D feel) is the locked reference, replacing old puchu reference (removed at Tanvir's instruction): svg/puchu.svg (side), svg/puchu-front.svg (front), single/puchu.png (preview). Remaining cast to be fixed one by one in same style, Tanvir approval each.
