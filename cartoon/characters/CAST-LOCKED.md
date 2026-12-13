@@ -18,3 +18,6 @@ Animation rigs to be built from these references; do not redesign without Tanvir
 
 ## Update 2026-12-13 — Puchu redesign LOCKED by Tanvir
 New Puchu (Motu Patlu style realistic 2D + 3D feel) is the locked reference, replacing old puchu reference (removed at Tanvir's instruction): svg/puchu.svg (side), svg/puchu-front.svg (front), single/puchu.png (preview). Remaining cast to be fixed one by one in same style, Tanvir approval each.
+
+## Puchu 4-angle profile LOCKED (Tanvir 2026-12-13)
+Animal profiling format for all characters going forward: front face/chest, left side, right side, movement. Puchu: characters/profile/puchu/ (front.svg, left.svg, right.svg, movement.mp4/gif, movement-poses.png, profile-sheet.png, PROFILE.md).
