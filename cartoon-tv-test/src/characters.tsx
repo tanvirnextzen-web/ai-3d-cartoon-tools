@@ -1,0 +1,250 @@
+import React from 'react';
+
+export const OUT = '#38222e';
+const sw = {stroke: OUT, strokeWidth: 5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const};
+
+export type BoyProps = {
+  swing: number;      // -1..1 walk swing
+  bob: number;        // px
+  point: number;      // 0..1 right arm pointing up-right
+  surprise: number;   // 0..1
+  mouth: number;      // 0..1 open
+  blink: number;      // 0..1 closed
+  lookX: number; lookY: number; // -1..1
+  hairBounce: number; // px
+  smile: number;      // 0..1
+};
+
+const Eye: React.FC<{cx: number; cy: number; blink: number; lookX: number; lookY: number; widen: number; iris: string}> =
+({cx, cy, blink, lookX, lookY, widen, iris}) => {
+  const sy = Math.max(0.06, (1 - blink) * (1 + widen * 0.18));
+  return (
+    <g transform={`translate(${cx} ${cy}) scale(1 ${sy})`}>
+      <ellipse cx={0} cy={0} rx={16.5} ry={21} fill="#fffdf8" {...sw} strokeWidth={4} />
+      <g transform={`translate(${lookX * 5} ${lookY * 5})`}>
+        <circle cx={0} cy={1} r={9.5} fill={iris} />
+        <circle cx={0} cy={1} r={5} fill="#241318" />
+        <circle cx={-3.2} cy={-3} r={3.1} fill="#fff" />
+        <circle cx={3.6} cy={4.4} r={1.7} fill="#fff" opacity={0.9} />
+      </g>
+      <path d="M -16 -8 Q 0 -24 16 -8" fill="none" {...sw} strokeWidth={4.5} />
+    </g>
+  );
+};
+
+export const Boy: React.FC<BoyProps> = (p) => {
+  const legSwing = p.swing * 26;
+  const armSwing = p.swing * 24;
+  const browY = -p.surprise * 11;
+  const mouthH = 3 + p.mouth * 17 + p.surprise * 4;
+  const pointAngle = -128 * p.point;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#f7c08a" /><stop offset="55%" stopColor="#eda96e" /><stop offset="100%" stopColor="#dd8f52" />
+        </linearGradient>
+        <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#ff8a5c" /><stop offset="55%" stopColor="#f2603e" /><stop offset="100%" stopColor="#d63f26" />
+        </linearGradient>
+        <linearGradient id="shorts" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#2e5f8a" /><stop offset="100%" stopColor="#1d4066" />
+        </linearGradient>
+        <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#4a2c20" /><stop offset="100%" stopColor="#2b1810" />
+        </linearGradient>
+      </defs>
+
+      {/* far arm (left) */}
+      <g transform={`rotate(${-armSwing} -58 -322)`}>
+        <path d="M -58 -330 Q -82 -280 -76 -228" fill="none" stroke={OUT} strokeWidth={35} strokeLinecap="round" />
+        <path d="M -58 -330 Q -82 -280 -76 -228" fill="none" stroke="#e8a065" strokeWidth={26} strokeLinecap="round" />
+        <path d="M -58 -330 Q -82 -280 -76 -228" fill="none" {...sw} strokeWidth={27} opacity={0} />
+        <circle cx={-76} cy={-220} r={16} fill="url(#skin)" {...sw} strokeWidth={4} />
+        <path d="M -86 -214 q 4 7 10 8 M -76 -210 q 1 8 7 11" fill="none" {...sw} strokeWidth={3} />
+        <path d="M -84 -336 Q -66 -352 -46 -340 L -40 -298 Q -66 -288 -86 -300 Z" fill="url(#shirt)" {...sw} />
+      </g>
+
+      {/* legs */}
+      {[{hip: -27, ang: legSwing, far: true}, {hip: 27, ang: -legSwing, far: false}].map((l, i) => (
+        <g key={i} transform={`rotate(${l.ang} ${l.hip} -198)`} opacity={l.far ? 0.92 : 1}>
+          <path d={`M ${l.hip} -205 L ${l.hip} -52`} stroke={OUT} strokeWidth={38} strokeLinecap="round" fill="none" />
+          <path d={`M ${l.hip} -205 L ${l.hip} -52`} stroke="#eda96e" strokeWidth={29} strokeLinecap="round" fill="none" />
+          {/* shoe */}
+          <g transform={`translate(${l.hip} -34)`}>
+            <path d="M -17 -16 Q -20 8 -8 12 L 34 12 Q 46 10 43 -2 Q 40 -14 22 -16 L 4 -20 Q -12 -22 -17 -16 Z"
+              fill={l.far ? '#e8e2d8' : '#fff7ec'} {...sw} strokeWidth={4.5} />
+            <path d="M -18 6 L 44 6 L 44 14 Q 12 19 -14 14 Z" fill="#c93b2e" {...sw} strokeWidth={4} />
+            <path d="M -2 -14 l 10 8 M 8 -15 l 10 8" {...sw} strokeWidth={3.2} fill="none" />
+            <path d="M -16 -4 Q 6 -10 30 -6" fill="none" stroke="#f2603e" strokeWidth={6} strokeLinecap="round" />
+          </g>
+          {/* shorts leg */}
+          <path d={`M ${l.hip - 27} -232 L ${l.hip + 27} -232 L ${l.hip + 24} -158 Q ${l.hip} -148 ${l.hip - 24} -158 Z`}
+            fill="url(#shorts)" {...sw} />
+          <path d={`M ${l.hip - 22} -168 Q ${l.hip} -160 ${l.hip + 22} -168`} fill="none" stroke="#7fb2d9" strokeWidth={4} opacity={0.65} />
+        </g>
+      ))}
+
+      <g transform={`translate(0 ${p.bob})`}>
+        {/* torso / t-shirt */}
+        <path d="M -62 -338 Q 0 -358 62 -338 L 70 -226 Q 68 -202 40 -198 L -40 -198 Q -68 -202 -70 -226 Z"
+          fill="url(#shirt)" {...sw} />
+        <path d="M -68 -262 Q 0 -246 68 -262 L 70 -232 Q 0 -216 -70 -232 Z" fill="#ffd166" opacity={0.95} />
+        <path d="M -46 -330 Q -38 -280 -44 -238 M 48 -326 Q 42 -282 50 -240" fill="none" stroke="#b9331d" strokeWidth={4.5} opacity={0.55} strokeLinecap="round" />
+        <path d="M 62 -336 Q 70 -280 66 -228" fill="none" stroke="#ffb37e" strokeWidth={7} opacity={0.8} strokeLinecap="round" />
+        {/* collar */}
+        <path d="M -30 -350 Q 0 -326 30 -350 Q 26 -366 0 -368 Q -26 -366 -30 -350 Z" fill="#c93b2e" {...sw} strokeWidth={4} />
+        {/* neck */}
+        <path d="M -16 -378 L -16 -348 Q 0 -338 16 -348 L 16 -378 Z" fill="#e09a5f" {...sw} strokeWidth={4} />
+
+        {/* near arm (right) — points */}
+        <g transform={`rotate(${armSwing + pointAngle} 58 -322)`}>
+          <path d="M 58 -330 Q 84 -282 78 -226" fill="none" stroke={OUT} strokeWidth={36} strokeLinecap="round" />
+          <path d="M 58 -330 Q 84 -282 78 -226" fill="none" stroke="#eda96e" strokeWidth={27} strokeLinecap="round" />
+          <circle cx={78} cy={-218} r={16.5} fill="url(#skin)" {...sw} strokeWidth={4} />
+          {p.point > 0.5
+            ? <path d="M 80 -206 L 90 -178" {...sw} strokeWidth={9} fill="none" />
+            : <path d="M 68 -210 q 5 8 12 8 M 79 -208 q 2 8 8 10" fill="none" {...sw} strokeWidth={3} />}
+          <path d="M 44 -342 Q 66 -354 86 -338 L 88 -296 Q 64 -286 42 -298 Z" fill="url(#shirt)" {...sw} />
+          <path d="M 84 -334 Q 88 -314 86 -298" fill="none" stroke="#ffb37e" strokeWidth={6} opacity={0.85} strokeLinecap="round" />
+        </g>
+
+        {/* ears */}
+        <circle cx={-74} cy={-402} r={17} fill="url(#skin)" {...sw} strokeWidth={4.5} />
+        <circle cx={74} cy={-402} r={17} fill="url(#skin)" {...sw} strokeWidth={4.5} />
+        <path d="M -78 -408 q 8 4 6 13 M 78 -408 q -8 4 -6 13" fill="none" stroke="#c97c42" strokeWidth={3.5} strokeLinecap="round" />
+
+        {/* head */}
+        <ellipse cx={0} cy={-404} rx={76} ry={70} fill="url(#skin)" {...sw} />
+        <path d="M 58 -458 Q 78 -420 70 -376" fill="none" stroke="#ffd9a8" strokeWidth={8} opacity={0.75} strokeLinecap="round" />
+        <ellipse cx={-46} cy={-372} rx={15} ry={9} fill="#f49b7a" opacity={0.75} />
+        <ellipse cx={46} cy={-372} rx={15} ry={9} fill="#f49b7a" opacity={0.75} />
+
+        {/* curly hair */}
+        <g transform={`translate(0 ${p.hairBounce})`}>
+          {[
+            [-62, -448, 27], [-38, -468, 31], [-8, -476, 33], [24, -472, 32], [52, -458, 29],
+            [70, -434, 24], [-74, -426, 23], [-48, -440, 26], [40, -442, 27], [4, -452, 30],
+          ].map(([cx, cy, r], i) => (
+            <circle key={i} cx={cx} cy={cy} r={r} fill="url(#hairG)" />
+          ))}
+          <path d="M -76 -430 Q -80 -486 -20 -500 Q 48 -512 76 -462 Q 84 -436 72 -420 Q 58 -448 30 -440 Q 6 -462 -22 -444 Q -52 -456 -64 -430 Q -72 -418 -76 -430 Z"
+            fill="url(#hairG)" {...sw} strokeWidth={4.5} />
+          <path d="M -52 -472 q 14 -12 30 -8 M -6 -486 q 16 -8 30 0 M 34 -470 q 14 -4 22 6"
+            fill="none" stroke="#8a5a3b" strokeWidth={5} strokeLinecap="round" opacity={0.9} />
+          <path d="M 56 -486 Q 76 -464 78 -438" fill="none" stroke="#ffb37e" strokeWidth={6} opacity={0.7} strokeLinecap="round" />
+        </g>
+
+        {/* brows */}
+        <path d={`M -48 ${-442 + browY} Q -30 ${-452 + browY - p.surprise * 4} -13 ${-443 + browY}`} fill="none" {...sw} strokeWidth={6} />
+        <path d={`M 13 ${-443 + browY} Q 30 ${-452 + browY - p.surprise * 4} 48 ${-442 + browY}`} fill="none" {...sw} strokeWidth={6} />
+
+        <Eye cx={-30} cy={-412} blink={p.blink} lookX={p.lookX} lookY={p.lookY} widen={p.surprise} iris="#5a3421" />
+        <Eye cx={30} cy={-412} blink={p.blink} lookX={p.lookX} lookY={p.lookY} widen={p.surprise} iris="#5a3421" />
+
+        {/* nose + mouth */}
+        <path d="M 2 -396 Q 9 -388 1 -383" fill="none" stroke="#c97c42" strokeWidth={4} strokeLinecap="round" />
+        {p.mouth > 0.12 || p.surprise > 0.6 ? (
+          <g>
+            <ellipse cx={0} cy={-362} rx={13 + p.smile * 5} ry={mouthH} fill="#7c2d2d" {...sw} strokeWidth={4} />
+            <ellipse cx={0} cy={-362 + mouthH * 0.45} rx={8} ry={mouthH * 0.38} fill="#e56b6b" />
+            <path d={`M ${-13 - p.smile * 5} ${-362 - mouthH * 0.55} Q 0 ${-362 - mouthH - 2} ${13 + p.smile * 5} ${-362 - mouthH * 0.55} L ${11 + p.smile * 4} ${-358 - mouthH * 0.4} Q 0 ${-356 - mouthH * 0.75} ${-11 - p.smile * 4} ${-358 - mouthH * 0.4} Z`} fill="#fff" />
+          </g>
+        ) : (
+          <path d={`M -16 -366 Q 0 ${-352 + p.smile * 4} 16 -366`} fill="none" {...sw} strokeWidth={5} />
+        )}
+      </g>
+    </g>
+  );
+};
+
+export type CatProps = {
+  swing: number; bob: number; mouth: number; blink: number;
+  lookX: number; lookY: number; tailSway: number; earPerk: number; happy: number;
+};
+
+export const Cat: React.FC<CatProps> = (p) => {
+  const legSwing = p.swing * 22;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#ffb35c" /><stop offset="55%" stopColor="#f68b2e" /><stop offset="100%" stopColor="#e06f16" />
+        </linearGradient>
+        <linearGradient id="furHead" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#ffc078" /><stop offset="100%" stopColor="#f07f1d" />
+        </linearGradient>
+      </defs>
+
+      {/* tail */}
+      <g transform={`rotate(${p.tailSway} -88 -92)`}>
+        <path d="M -88 -92 Q -150 -110 -146 -176 Q -144 -208 -118 -214" fill="none" stroke={OUT} strokeWidth={39} strokeLinecap="round" />
+        <path d="M -88 -92 Q -150 -110 -146 -176 Q -144 -208 -118 -214" fill="none" stroke="#f68b2e" strokeWidth={30} strokeLinecap="round" />
+        <circle cx={-116} cy={-214} r={17} fill="#fff3e2" {...sw} strokeWidth={4} />
+        <path d="M -138 -150 q 12 4 24 0 M -146 -118 q 12 5 24 1" fill="none" stroke="#c25a0e" strokeWidth={7} strokeLinecap="round" />
+      </g>
+
+      {/* far legs */}
+      {[{x: -62, ang: legSwing}, {x: 48, ang: -legSwing}].map((l, i) => (
+        <g key={'f' + i} transform={`rotate(${l.ang} ${l.x} -58)`} opacity={0.88}>
+          <path d={`M ${l.x} -66 L ${l.x} -14`} stroke={OUT} strokeWidth={33} strokeLinecap="round" fill="none" />
+          <path d={`M ${l.x} -66 L ${l.x} -14`} stroke="#e07c22" strokeWidth={24} strokeLinecap="round" fill="none" />
+          <ellipse cx={l.x + 5} cy={-9} rx={18} ry={11} fill="#fff3e2" {...sw} strokeWidth={4} />
+        </g>
+      ))}
+
+      <g transform={`translate(0 ${p.bob})`}>
+        {/* body */}
+        <ellipse cx={-8} cy={-88} rx={98} ry={63} fill="url(#fur)" {...sw} />
+        <ellipse cx={22} cy={-58} rx={58} ry={34} fill="#fff3e2" opacity={0.95} />
+        <path d="M -70 -138 q 8 22 2 42 M -34 -148 q 9 24 3 46 M 4 -150 q 9 22 4 42" fill="none" stroke="#c25a0e" strokeWidth={9} strokeLinecap="round" opacity={0.8} />
+        <path d="M 62 -132 Q 88 -96 74 -58" fill="none" stroke="#ffd9a8" strokeWidth={8} opacity={0.8} strokeLinecap="round" />
+
+        {/* near legs */}
+        {[{x: -38, ang: -legSwing}, {x: 70, ang: legSwing}].map((l, i) => (
+          <g key={'n' + i} transform={`rotate(${l.ang} ${l.x} -52)`}>
+            <path d={`M ${l.x} -60 L ${l.x} -14`} stroke={OUT} strokeWidth={35} strokeLinecap="round" fill="none" />
+            <path d={`M ${l.x} -60 L ${l.x} -14`} stroke="#f68b2e" strokeWidth={26} strokeLinecap="round" fill="none" />
+            <ellipse cx={l.x + 6} cy={-9} rx={19} ry={11.5} fill="#fff3e2" {...sw} strokeWidth={4} />
+            <path d={`M ${l.x + 12} -17 v 9 M ${l.x + 20} -15 v 8`} {...sw} strokeWidth={3} fill="none" />
+          </g>
+        ))}
+
+        {/* ears */}
+        <g transform={`rotate(${-p.earPerk * 7} 44 -168)`}>
+          <path d="M 30 -158 Q 22 -206 44 -214 Q 66 -202 62 -162 Q 46 -150 30 -158 Z" fill="url(#furHead)" {...sw} />
+          <path d="M 40 -168 Q 38 -194 47 -198 Q 56 -190 54 -168 Q 47 -162 40 -168 Z" fill="#ffb3c1" />
+        </g>
+        <g transform={`rotate(${p.earPerk * 7} 118 -168)`}>
+          <path d="M 100 -162 Q 98 -206 122 -212 Q 142 -198 134 -156 Q 116 -148 100 -162 Z" fill="url(#furHead)" {...sw} />
+          <path d="M 110 -168 Q 110 -194 121 -196 Q 130 -188 126 -166 Q 118 -160 110 -168 Z" fill="#ffb3c1" />
+        </g>
+
+        {/* head */}
+        <ellipse cx={82} cy={-126} rx={63} ry={57} fill="url(#furHead)" {...sw} />
+        <path d="M 128 -162 Q 146 -128 134 -92" fill="none" stroke="#ffe0b3" strokeWidth={8} opacity={0.85} strokeLinecap="round" />
+        <path d="M 58 -178 q 4 14 1 26 M 84 -182 q 4 15 1 27 M 110 -176 q 4 13 1 24" fill="none" stroke="#c25a0e" strokeWidth={7} strokeLinecap="round" opacity={0.85} />
+        <ellipse cx={82} cy={-92} rx={34} ry={24} fill="#fff3e2" />
+        <ellipse cx={42} cy={-104} rx={12} ry={7.5} fill="#f49b7a" opacity={0.8} />
+        <ellipse cx={122} cy={-104} rx={12} ry={7.5} fill="#f49b7a" opacity={0.8} />
+
+        <Eye cx={58} cy={-132} blink={p.blink} lookX={p.lookX} lookY={p.lookY} widen={p.happy} iris="#2e7d4f" />
+        <Eye cx={106} cy={-132} blink={p.blink} lookX={p.lookX} lookY={p.lookY} widen={p.happy} iris="#2e7d4f" />
+        <path d="M 42 -162 Q 58 -170 72 -163 M 92 -163 Q 106 -170 122 -162" fill="none" {...sw} strokeWidth={4.5} opacity={0.75} />
+
+        {/* nose, mouth, whiskers */}
+        <path d="M 74 -106 Q 82 -112 90 -106 Q 88 -97 82 -96 Q 76 -97 74 -106 Z" fill="#e56b8a" {...sw} strokeWidth={3.5} />
+        {p.mouth > 0.12 ? (
+          <g>
+            <ellipse cx={82} cy={-84} rx={11} ry={3 + p.mouth * 11} fill="#7c2d2d" {...sw} strokeWidth={3.5} />
+            <ellipse cx={82} cy={-80} rx={6.5} ry={2.5 + p.mouth * 4} fill="#e56b6b" />
+          </g>
+        ) : (
+          <path d="M 82 -96 Q 82 -88 72 -87 M 82 -96 Q 82 -88 92 -87" fill="none" {...sw} strokeWidth={4} />
+        )}
+        <path d="M 48 -102 L 8 -110 M 48 -94 L 10 -88 M 116 -102 L 154 -110 M 116 -94 L 152 -88"
+          fill="none" stroke="#fff7ec" strokeWidth={3.5} strokeLinecap="round" opacity={0.95} />
+      </g>
+    </g>
+  );
+};
