@@ -66,3 +66,59 @@ export function dialogueAmp(env: EnvelopeData, dlg: Dialogue, local: number): nu
   }
   return 0;
 }
+
+/** Blueprint jump physics: anticipation squash (first 12%), parabolic
+ *  arc offsetY=-4*h*t*(1-t) with stretch, landing squash (last 12%). */
+export function jumpPhysics(p: number, jumpHeight = 190) {
+  const t = Math.min(1, Math.max(0, p));
+  if (t < 0.12) { const k = t / 0.12; return {offsetY: 0, scaleX: 1 + 0.12 * k, scaleY: 1 - 0.15 * k, phase: 'anticipation'}; }
+  if (t > 0.88) { const k = (t - 0.88) / 0.12; const s = Math.sin(k * Math.PI); return {offsetY: 0, scaleX: 1 + 0.15 * s, scaleY: 1 - 0.18 * s, phase: 'landing'}; }
+  const u = (t - 0.12) / 0.76;
+  return {offsetY: -4 * jumpHeight * u * (1 - u), scaleX: 0.9, scaleY: 1.12, phase: 'airborne'};
+}
+/** 3-frame walk cycle index, swaps every 3 frames at 24fps (0.125s). */
+export function walkCycleFrame(tSec: number, frameCount = 3, run = false): number {
+  if (frameCount <= 0) return 0;
+  const step = run ? 0.08 : 0.125;
+  return Math.floor(Math.max(0, tSec) / step) % frameCount;
+}
+export function walkBounce(tSec: number, run = false): number {
+  return -Math.abs(Math.sin(tSec * Math.PI * (run ? 5 : 3.2))) * (run ? 16 : 12);
+}
+/** Slow breathing 1.0 -> 1.02 (blueprint), ~3.2s cycle. */
+export function breathingScale(tSec: number) {
+  const s = (Math.sin((tSec / 3.2) * Math.PI * 2) + 1) / 2;
+  return {scaleX: 1 - 0.008 * s, scaleY: 1 + 0.02 * s};
+}
+/** Blink 2 frames every 72-96 frames @24fps, seeded per actor. */
+export function blinkActive(frame: number, seed = 0): boolean {
+  const cycle = 72 + (Math.abs(Math.round(seed * 13)) % 25);
+  return ((frame + Math.abs(Math.round(seed * 29))) % cycle) < 2;
+}
+/** Safe margin: clamp actor centre x into 10%-90% of stage width. */
+export function clampSafeX(x: number, width: number): number {
+  return Math.min(width * 0.9, Math.max(width * 0.1, x));
+}
+export function isInSafeMargin(x: number, width: number): boolean {
+  return x >= width * 0.1 && x <= width * 0.9;
+}
+/** Prop bound to actor hand anchor (fractions of actor w/h, feet-centre origin). */
+export function handAnchorPos(actor: {x:number;y:number;h:number;w?:number;flip?:number|boolean},
+  hand: {handX:number;handY:number;offsetX?:number;offsetY?:number}) {
+  const w = actor.w ?? actor.h * 0.52;
+  const dir = actor.flip ? -1 : 1;
+  return {x: actor.x + dir * (hand.handX - 0.5) * w + (hand.offsetX ?? 0),
+          y: actor.y - actor.h + hand.handY * actor.h + (hand.offsetY ?? 0)};
+}
+/** Contact shadow: opacity 0.25 grounded, fades/shrinks with lift. */
+export function contactShadow(lift: number) {
+  const k = Math.max(0, 1 - lift / 420);
+  return {scale: Math.max(0.45, k), opacity: 0.25 * Math.max(0.35, k), blur: 4};
+}
+export interface PoseAnchor {mouthX:number;mouthY:number;scale:number;rot:number;handX?:number;handY?:number}
+/** Per-pose anchor lookup with character-front fallback; null if unknown. */
+export function poseAnchor(anchors: Record<string, PoseAnchor>, poseKey: string): PoseAnchor | null {
+  if (anchors[poseKey]) return anchors[poseKey];
+  const char = poseKey.replace(/-(front|angry|confused|happy|laughing|shocked|idle|left|right|back)$/, '');
+  return anchors[`${char}-front`] ?? null;
+}

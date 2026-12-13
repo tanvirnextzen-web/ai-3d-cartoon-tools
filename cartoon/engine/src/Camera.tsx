@@ -59,6 +59,8 @@ export function resolveCamera(
   const shakeX = amp ? Math.sin(local * 66) * amp * decay : 0;
   const shakeY = amp ? Math.cos(local * 83) * amp * 0.6 * decay : 0;
 
+  // Safe margin: camera centre stays inside 10%-90% stage width.
+  cx = Math.min(width * 0.9, Math.max(width * 0.1, cx));
   return {zoom, cx, cy, shakeX, shakeY};
 }
 

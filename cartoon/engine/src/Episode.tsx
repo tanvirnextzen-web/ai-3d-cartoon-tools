@@ -4,24 +4,32 @@ import {resolveCamera} from './Camera';
 import {CharacterRig} from './CharacterRig';
 import {Fx} from './Fx';
 import {Stage} from './Stage';
-import {dialogueAmp, isSubtitleVisible, subtitleProgress} from './pure';
+import {dialogueAmp, handAnchorPos, isSubtitleVisible, subtitleProgress} from './pure';
 import {Subtitle} from './Subtitle';
-import type {EpisodeProps, Prop} from './types';
+import type {Actor, EpisodeProps, Prop} from './types';
 
 export {dialogueAmp};
 
-const PropView: React.FC<{pr: Prop; tSec: number; fg?: boolean}> = ({pr, tSec, fg}) => (
-  <Img
-    src={staticFile(pr.img)}
-    style={{
-      position: 'absolute',
-      left: pr.x - pr.h * (fg ? 0.45 : 0.4),
-      top: pr.y - pr.h + (pr.anim === 'float' ? Math.sin(tSec * 30 / 8) * 8 : 0),
-      height: pr.h,
-      objectFit: 'contain',
-    }}
-  />
-);
+const PropView: React.FC<{pr: Prop; tSec: number; fg?: boolean; actors?: Actor[]}> = ({pr, tSec, fg, actors}) => {
+  // Hand-anchor binding: prop follows the actor's hand, never floats.
+  const bound = pr.handAnchor && actors?.[pr.handAnchor.actorIndex]
+    ? handAnchorPos(actors[pr.handAnchor.actorIndex], pr.handAnchor) : null;
+  const cx = bound ? bound.x : pr.x;
+  const cy = bound ? bound.y : pr.y;
+  return (
+    <Img
+      src={staticFile(pr.img)}
+      style={{
+        position: 'absolute',
+        left: cx - pr.h * (fg ? 0.45 : 0.4),
+        top: cy - pr.h / 2 + (pr.anim === 'float' && !bound ? Math.sin(tSec * 30 / 8) * 8 : 0),
+        height: pr.h,
+        objectFit: 'contain',
+        zIndex: bound ? 5 : undefined,
+      }}
+    />
+  );
+};
 
 /**
  * Generic episode composition: renders any shot-list. All episode data
@@ -46,7 +54,7 @@ export const Episode: React.FC<EpisodeProps> = ({shotData, envelopes}) => {
       {shot.props
         .filter((pr) => pr.layer !== 'fg')
         .map((pr, i) => (
-          <PropView key={'m' + i} pr={pr} tSec={t} />
+          <PropView key={'m' + i} pr={pr} tSec={t} actors={shot.actors} />
         ))}
       <Fx fx={shot.fx.filter((f) => f !== 'thought')} tSec={t} local={local} />
       {shot.fx.includes('thought') && <Fx fx={['thought']} tSec={t} local={local} />}
@@ -59,6 +67,7 @@ export const Episode: React.FC<EpisodeProps> = ({shotData, envelopes}) => {
           tSec={t}
           amp={amp}
           seed={i + shot.start}
+          stageWidth={width}
         />
       ))}
     </>
@@ -68,7 +77,7 @@ export const Episode: React.FC<EpisodeProps> = ({shotData, envelopes}) => {
       {shot.props
         .filter((pr) => pr.layer === 'fg')
         .map((pr, i) => (
-          <PropView key={'f' + i} pr={pr} tSec={t} fg />
+          <PropView key={'f' + i} pr={pr} tSec={t} fg actors={shot.actors} />
         ))}
     </>
   );

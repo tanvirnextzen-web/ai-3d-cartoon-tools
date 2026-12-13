@@ -68,6 +68,21 @@ def asset_exists(assets, rel):
     return (assets / rel).exists()
 
 
+_ANCHORS = None
+def load_anchors(assets):
+    global _ANCHORS
+    if _ANCHORS is None:
+        f = Path(assets) / "characters" / "anchors.json"
+        try:
+            _ANCHORS = json.loads(f.read_text(encoding="utf-8")).get("poses", {})
+        except Exception:
+            _ANCHORS = {}
+    return _ANCHORS
+
+def char_of(img):
+    import re
+    return re.sub(r"-(front|left|right|back|move(-\d)?)$", "", img or "")
+
 def check_actor(rep, a, where, width, height, assets):
     if not isinstance(a, dict):
         rep.err(f"{where}: actor is not an object")
@@ -124,6 +139,24 @@ def check_actor(rep, a, where, width, height, assets):
             rep.err(f"{where}: mouthImgs[{shape}] {path} missing")
     if a.get("phoneme") and a["phoneme"] not in MOUTH_SHAPES:
         rep.warn(f"{where}: phoneme '{a['phoneme']}' not in A-H/X")
+    # Blueprint: safe margin 10%-90% + per-pose anchors + mouthless/walkFrames
+    if is_num(a.get("x")) and is_num(width) and not (width*0.1 <= a["x"] <= width*0.9):
+        rep.warn(f"{where}: actor x={a['x']} outside safe margin 10%-90% of {width}")
+    anchors = load_anchors(assets)
+    pose = a.get("pose") or (f"{char_of(img)}-{a['emotion']}" if a.get("emotion") and isinstance(img,str) else img)
+    if a.get("speaking") and pose and anchors and pose not in anchors and not a.get("mouthAnchor"):
+        rep.warn(f"{where}: speaking pose '{pose}' has no anchors.json entry (mouth may drift)")
+    if a.get("mouthless"):
+        rel = f"mouthless/{pose}.png"
+        if not asset_exists(assets, rel):
+            rep.err(f"{where}: mouthless base {rel} missing (run tools/make-mouthless.py)")
+    for wf in a.get("walkFrames") or []:
+        if not asset_exists(assets, wf):
+            rep.err(f"{where}: walkFrame {wf} missing")
+    if a.get("mouthAnchor") is not None:
+        ma = a["mouthAnchor"]
+        if not isinstance(ma, dict) or not all(is_num(ma.get(k)) for k in ("mouthX","mouthY")):
+            rep.err(f"{where}: mouthAnchor needs numeric mouthX/mouthY")
 
 
 def validate(data, assets, audio_dir):
@@ -244,6 +277,13 @@ def validate(data, assets, audio_dir):
                     if p.get("layer") not in (None, "mid", "fg"):
                         rep.warn(f"{pw}: layer should be mid|fg, "
                                  f"got {p.get('layer')!r}")
+                    ha = p.get("handAnchor")
+                    if ha is not None:
+                        n = len(s.get("actors") or [])
+                        if not isinstance(ha, dict) or not isinstance(ha.get("actorIndex"), int) or not (0 <= ha["actorIndex"] < n):
+                            rep.err(f"{pw}: handAnchor.actorIndex must index an actor (0..{n-1})")
+                        elif not all(is_num(ha.get(k)) for k in ("handX", "handY")):
+                            rep.err(f"{pw}: handAnchor needs numeric handX/handY")
                     if p.get("anim") not in (None, "idle", "float"):
                         rep.warn(f"{pw}: unknown prop anim {p.get('anim')!r}")
 

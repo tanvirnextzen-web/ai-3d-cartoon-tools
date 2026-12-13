@@ -1,6 +1,6 @@
 import React from 'react';
 import {Img, spring, staticFile, useVideoConfig} from 'remotion';
-import {charOf, mouthShapeForAmp} from './pure';
+import {blinkActive, breathingScale, charOf, clampSafeX, contactShadow, jumpPhysics, mouthShapeForAmp, walkBounce, walkCycleFrame} from './pure';
 import type {Actor, MouthShape} from './types';
 
 export {charOf, mouthShapeForAmp};
@@ -15,8 +15,12 @@ const FACE: Record<string, {mx: number; my: number; ey: number; ex: number[]; sk
   'karim-chacha': {mx: 0.5, my: 0.235, ey: 0.185, ex: [0.44, 0.56], skin: '#d98e5f', mw: 0.13},
 };
 const Mouth: React.FC<{a: Actor; w: number; h: number; shape: MouthShape}> = ({a, w, h, shape}) => {
-  const f = FACE[charOf(a.img)];
-  if (!f || !a.img.endsWith('-front')) return null;
+  const base = FACE[charOf(a.img)];
+  if (!base) return null;
+  if (!a.img.endsWith('-front') && !a.mouthAnchor && !a.pose) return null;
+  const f = a.mouthAnchor
+    ? {...base, mx: a.mouthAnchor.mouthX, my: a.mouthAnchor.mouthY, mw: base.mw * (a.mouthAnchor.scale ?? 1)}
+    : base;
   // Sprite swap when a phoneme mouth pack is supplied for this actor.
   const sprite = a.mouthImgs?.[shape] ?? a.mouthImgs?.X;
   if (sprite) {
@@ -24,7 +28,7 @@ const Mouth: React.FC<{a: Actor; w: number; h: number; shape: MouthShape}> = ({a
     return (
       <Img
         src={staticFile(sprite)}
-        style={{position: 'absolute', left: w * f.mx - mw / 2, top: h * f.my - mw / 4, width: mw, objectFit: 'contain'}}
+        style={{position: 'absolute', left: w * f.mx - mw / 2, top: h * f.my - mw / 4, width: mw, objectFit: 'contain', transform: `rotate(${a.mouthAnchor?.rot ?? 0}deg)`}}
       />
     );
   }
@@ -54,9 +58,7 @@ const Mouth: React.FC<{a: Actor; w: number; h: number; shape: MouthShape}> = ({a
 const Blink: React.FC<{a: Actor; w: number; h: number; tSec: number; seed: number}> = ({a, w, h, tSec, seed}) => {
   const f = FACE[charOf(a.img)];
   if (!f || !a.img.endsWith('-front')) return null;
-  const cycle = 3.5 + (Math.abs(Math.round(seed)) % 4) * 0.57; // blink every ~3.5-5.2s
-  const ph = (tSec + seed * 1.23) % cycle;
-  if (ph > 0.13) return null;
+  if (!blinkActive(Math.round(tSec * 24), seed)) return null; // 2 frames / 72-96
   return (
     <>
       {f.ex.map((ex, i) => (
@@ -93,14 +95,13 @@ function actorTransform(a: Actor, local: number, dur: number, tSec: number) {
   const p = dur > 0 ? Math.min(1, local / dur) : 0;
   const ease = (v: number) => v * v * (3 - 2 * v);
   const anim = a.anim || 'idle';
-  // breathing squash (micro-life)
-  sy *= 1 + Math.sin(f30 / 14) * 0.012;
-  sx *= 1 - Math.sin(f30 / 14) * 0.008;
+  const br = breathingScale(tSec); // slow breathing 1.0 -> 1.02
+  sy *= br.scaleY; sx *= br.scaleX;
   if (anim.startsWith('walk:') || anim.startsWith('run:') || anim.startsWith('sneak:')) {
     const x1 = parseFloat(anim.split(':')[1]);
     x = a.x + (x1 - a.x) * ease(p);
     const sp = anim.startsWith('run') ? 5 : anim.startsWith('sneak') ? 9 : 7;
-    y -= Math.abs(Math.sin((f30 / sp) * Math.PI)) * (anim.startsWith('run') ? 16 : 9);
+    y += walkBounce(tSec, anim.startsWith('run'));
     rot = Math.sin((f30 / sp) * Math.PI) * 3;
     if (anim.startsWith('sneak')) {
       sy *= 0.88;
@@ -108,11 +109,10 @@ function actorTransform(a: Actor, local: number, dur: number, tSec: number) {
     }
   } else if (anim.startsWith('jump:')) {
     const x1 = parseFloat(anim.split(':')[1]);
-    const jp = Math.min(1, p * 1.15);
-    x = a.x + (x1 - a.x) * ease(jp);
-    y -= Math.sin(jp * Math.PI) * 190;
-    rot = Math.sin(jp * Math.PI) * -10;
-    if (p > 0.9) sy *= 0.9; // landing squash (spring added in rig)
+    const jp = jumpPhysics(p, 190); // anticipation -> parabolic arc -> landing squash
+    x = a.x + (x1 - a.x) * ease(p);
+    y += jp.offsetY; sx *= jp.scaleX; sy *= jp.scaleY;
+    rot = jp.phase === 'airborne' ? -6 : 0;
   } else if (anim === 'hop') {
     y -= Math.abs(Math.sin((f30 / 9) * Math.PI)) * 26;
     sy *= 1 + Math.sin((f30 / 9) * Math.PI) * 0.03;
@@ -157,9 +157,12 @@ export const CharacterRig: React.FC<{
   /** explicit phoneme; overrides amp-derived mouth shape */
   phoneme?: MouthShape;
   seed?: number;
-}> = ({a, local, dur, tSec, amp = 0, phoneme, seed = 0}) => {
+  stageWidth?: number;
+}> = ({a, local, dur, tSec, amp = 0, phoneme, seed = 0, stageWidth = 1280}) => {
   const {fps} = useVideoConfig();
-  const {x, y, rot, sx, sy} = actorTransform(a, local, dur, tSec);
+  const tr = actorTransform(a, local, dur, tSec);
+  const x = clampSafeX(tr.x, stageWidth); // safe margin 10%-90%
+  const {y, rot, sx, sy} = tr;
   const h = a.h;
   const w = h * (a.img.includes('-move-') ? 1.45 : a.img.includes('puchu') || a.img.includes('mini') ? 0.72 : 0.52);
 
@@ -186,14 +189,22 @@ export const CharacterRig: React.FC<{
   }
 
   // Expression sprite swap: explicit img > per-emotion img > base img.
+  const walking = /^(walk|run|sneak):/.test(a.anim || '');
+  const walkSrc = walking && a.walkFrames?.length
+    ? a.walkFrames[walkCycleFrame(tSec, a.walkFrames.length, (a.anim || '').startsWith('run'))]
+    : undefined;
+  const poseKey = a.pose ?? (a.emotion ? `${charOf(a.img)}-${a.emotion}` : a.img);
   const src =
+    walkSrc ??
     a.expressionImg ??
     (a.emotion ? a.expressionImgs?.[a.emotion] : undefined) ??
-    `characters/${a.img}.png`;
+    (a.mouthless ? `mouthless/${poseKey}.png` : `characters/${a.img}.png`);
   const shape = phoneme ?? a.phoneme ?? mouthShapeForAmp(amp);
   // Shadow shrinks/fades as the actor leaves the ground (jump/hop/fall).
-  const lift = Math.max(0, a.y - y);
-  const shadowScale = Math.max(0.45, 1 - lift / 420);
+  const groundY = a.groundY ?? a.y;
+  const lift = Math.max(0, groundY - y);
+  const shadow = contactShadow(lift);
+  const shadowScale = shadow.scale;
 
   return (
     <>
@@ -202,12 +213,13 @@ export const CharacterRig: React.FC<{
         style={{
           position: 'absolute',
           left: x - w * 0.42 * shadowScale,
-          top: a.y - 14,
+          top: groundY - 14,
           width: w * 0.84 * shadowScale,
           height: 26,
           borderRadius: '50%',
-          background: 'radial-gradient(ellipse, rgba(0,0,0,0.32), rgba(0,0,0,0) 70%)',
-          opacity: 0.55 + 0.45 * shadowScale,
+          background: 'radial-gradient(ellipse, rgba(0,0,0,0.55), rgba(0,0,0,0) 70%)',
+          filter: `blur(${shadow.blur}px)`,
+          opacity: shadow.opacity / 0.25 * 0.9,
         }}
       />
       <div

@@ -172,3 +172,60 @@ def test_components_use_pure_module_not_copies():
     # Thresholds / word-split live in pure.ts only.
     assert "amp < 0.08" not in rig
     assert "text.split" not in sub
+
+# ------------------------------------------------- blueprint physics (2026-12-14)
+def test_jump_anticipation_squash(pure):
+    j = pure("jumpPhysics", 0.06, 190)
+    assert j["phase"] == "anticipation" and j["offsetY"] == 0
+    assert abs(j["scaleY"] - 0.925) < 1e-9 and abs(j["scaleX"] - 1.06) < 1e-9
+
+def test_jump_arc_peak_and_stretch(pure):
+    j = pure("jumpPhysics", 0.5, 190)  # u=0.5 -> -4*h*.25 = -h
+    assert j["phase"] == "airborne" and abs(j["offsetY"] + 190) < 1e-6
+    assert j["scaleY"] == 1.12 and j["scaleX"] == 0.9
+
+def test_jump_landing_squash_and_rest(pure):
+    j = pure("jumpPhysics", 0.94, 190)
+    assert j["phase"] == "landing" and j["scaleY"] < 0.9 and j["scaleX"] > 1.1
+    end = pure("jumpPhysics", 1, 190)
+    assert end["offsetY"] == 0 and abs(end["scaleY"] - 1) < 1e-9
+
+def test_walk_cycle_swaps_every_3_frames(pure):
+    assert [pure("walkCycleFrame", t / 24, 3) for t in (0, 2, 3, 6, 9)] == [0, 0, 1, 2, 0]
+    assert pure("walkCycleFrame", 0, 0) == 0
+
+def test_breathing_range(pure):
+    lo, hi = pure("breathingScale", 2.4), pure("breathingScale", 0.8)
+    assert 1.0 <= lo["scaleY"] <= 1.02 and 1.0 <= hi["scaleY"] <= 1.02
+    assert hi["scaleY"] > lo["scaleY"]
+
+def test_blink_two_frames_per_cycle(pure):
+    assert sum(pure("blinkActive", f, 1) for f in range(200)) in range(2, 9)
+
+def test_safe_margin_clamp(pure):
+    assert pure("clampSafeX", 0, 1280) == 128
+    assert pure("clampSafeX", 2000, 1280) == 1152
+    assert pure("clampSafeX", 640, 1280) == 640
+    assert pure("isInSafeMargin", 100, 1280) is False
+    assert pure("isInSafeMargin", 640, 1280) is True
+
+def test_hand_anchor_pos_and_flip(pure):
+    a = {"x": 640, "y": 650, "h": 400, "w": 208}
+    p = pure("handAnchorPos", a, {"handX": 0.88, "handY": 0.52})
+    assert abs(p["x"] - (640 + 0.38 * 208)) < 1e-9
+    assert abs(p["y"] - (650 - 400 + 0.52 * 400)) < 1e-9
+    pf = pure("handAnchorPos", {**a, "flip": 1}, {"handX": 0.88, "handY": 0.52})
+    assert pf["x"] < 640 < p["x"]
+
+def test_contact_shadow_grounded_opacity(pure):
+    s = pure("contactShadow", 0)
+    assert s["opacity"] == 0.25 and s["blur"] == 4 and s["scale"] == 1
+    air = pure("contactShadow", 300)
+    assert air["opacity"] < 0.25 and air["scale"] < 1
+
+def test_pose_anchor_fallback(pure):
+    anchors = {"arif-front": {"mouthX": .5, "mouthY": .335, "scale": 1, "rot": 0},
+               "arif-angry": {"mouthX": .52, "mouthY": .41, "scale": 1.15, "rot": -3}}
+    assert pure("poseAnchor", anchors, "arif-angry")["rot"] == -3
+    assert pure("poseAnchor", anchors, "arif-happy")["mouthY"] == .335
+    assert pure("poseAnchor", anchors, "mitu-front") is None

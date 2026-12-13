@@ -53,3 +53,35 @@ Goal: Protidin 30-45 minute-e full TV-quality episode publish.
 - [~] 5.4 (yt02 benchmark done: 12s preview 204.9s wall; yt03 pilot story baki — code ready) Pilot Episode Test (`yt03`) — notun engine-e 2-minute funny episode, yt02 sathe side-by-side quality & render-time benchmark.
 
 Next suggested: Phase 1 & 2 theke shuru; Yt02V3.tsx + make-shotlist.py exact code-e verified refactor.
+
+## TV-Quality Blueprint (Tanvir, 2026-12-14 00:17) — Verified Task Table
+Rule: "Verified sob gulo task Neo" — [x] only with evidence below (file/test/command, checked 2026-12-14). Art-dependent gaps stay [ ].
+
+| Task | Status | Evidence (path / command result) |
+|---|---|---|
+| 1.1 Lock model sheets | [x] | 14 model-sheet files: characters/profile/*/model-sheet.webp (9) + backgrounds/props/branding/subtitles/effects; puchur-ulta-bujh-locked-images.zip |
+| 1.2 Clean cutouts | [x] | assets-library/characters 46 PNG, props+effects+backgrounds 46 PNG, transparent, no runtime crop |
+| 1.3 Mouthless base + per-pose anchors.json | [x] | tools/make-mouthless.py -> assets-library/mouthless/ 24 PNG (arif/puchu/rasel/karim x front+5 expr) + assets-library/characters/anchors.json (mouthX/mouthY/scale/rot/handX/handY per pose); contact-sheet visually checked, anchors grid-verified (arif-front .335, puchu-front .43). Limit: PIL patch, not inpainted art |
+| 1.4 Mouth A-E/X + eyes_closed | [~] | assets-library/mouths/ 24 PNG (4 chars x A,B,C,D,E,X) [x]; eyes_closed overlay PNG nai — blink CSS lid + blinkActive() 2f/72-96f in CharacterRig/pure.ts, expression *-blink.png 4 ta ache |
+| 1.5 Rasel expressions + 3-frame walk/run | [ ] | Rasel/karim expression = same front pose + FX overlay (music note/?/!) — TRUE angry/laughing/shocked sheet lagbe (generated art). Walk frames: puchu/mini/bhulu move-1..4 ache, arif/rasel/karim walk pose nai — generated art lagbe. Engine walkFrames swap ready (walkCycleFrame, test pass) |
+| 1.6 Layered BG + real audio | [~] | backgrounds 8 + fg-*.png 6 plates [x]; sfx 34 WAV (32 SFX + 2 BGM) — BGM target 4-5, aro 2-3 BGM lagbe |
+| 2.1 Shared engine/ refactor | [x] | engine/src/{Stage,Camera,CharacterRig,Subtitle,Fx,Episode,Root,pure,types}.tsx/ts; episode = shot-list.json only |
+| 2.2 CharacterRig pro-motion | [x] | jumpPhysics anticipation(.85/1.12)->arc(-4ht(1-t),1.12/.90)->landing(.82/1.15), walkCycleFrame+walkBounce, blinkActive, breathingScale 1.0-1.02, contactShadow opacity .25 blur4, transformOrigin 50% 100%, mouthless+mouthAnchor — pure.ts, 10 new unit tests pass |
+| 2.3 Stage/Camera + safe margin + hand-anchor | [x] | Stage 3-layer parallax; Camera wide/medium/closeup/pan/shake + cx clamp 10-90%; CharacterRig clampSafeX 10-90%; Prop.handAnchor -> handAnchorPos (Episode PropView), tests pass |
+| 2.4 Root 24fps + Subtitle safe-area | [x] | Root.tsx calculateMetadata fps default 24; Subtitle.tsx compact bottom pill karaoke |
+| 3.1 Per-line TTS + silenceremove | [x] | tools/gen-audio.mjs (silenceremove x3 refs), per-line WAV manifest |
+| 3.2 Rhubarb lip-sync | [x] | tools/rhubarb.py + tools/bin/rhubarb-1.14.0/; Bangla approximate (RMS fallback) |
+| 3.3 mix-audio real SFX/BGM ducking -16 LUFS | [x] | tools/mix-audio.py sidechaincompress+loudnorm (11 refs), verified -16.07 LUFS yt02 / -16.03 yt03; gen-music.mjs engine/tools e nai |
+| 4.1 Auto-director make-shotlist | [x] | tools/make-shotlist.py ffprobe timing + auto camera + emotion SFX |
+| 4.2 Validator incl. anchors | [x] | tools/validate-shotlist.py: anchors.json entry, mouthless file, walkFrames, handAnchor index, safe-margin warn; yt03 PASS 27 shots 0 warn; yt02 PASS 26 shots 13 anchor warns (teasing/excited/etc pose anchor nai) |
+| 5.1 Fast render.mjs | [x] | engine/render.mjs concurrency=50% cores, gl=angle, crf20 (hardware-accel incompatible w/ crf, noted in code) |
+| 5.2 One-command + QA preview | [x] | tools/make-episode.mjs, npm run make-episode; --scale=0.5 preview |
+| 5.3 Pilot yt04 benchmark vs yt03 | [ ] | yt04 episode ekhono banano hoyni — next episode ei engine e render kore side-by-side verify korte hobe |
+| Unit tests | [x] | tools/tests pytest: 231 passed (221 ager + 10 blueprint physics/anchor/safe-margin/hand/shadow) |
+
+### Remaining exact needs (generated art / content, code ready)
+1. Rasel + Karim Chacha true expression sheets (angry/laughing/shocked/confused, music-note/?/! chara) — tarpor make-mouthless.py rerun.
+2. Arif/Rasel/Karim 3-frame walk/run poses (left_step/mid_pass/right_step).
+3. Aro 2-3 BGM WAV (ekhon 2, target 4-5).
+4. eyes_closed overlay PNG per character (ekhon CSS blink).
+5. yt04 pilot render + yt03 side-by-side (5.3), "ডিম পাড়বি" phonetic re-gen yt03 fix chaile.
