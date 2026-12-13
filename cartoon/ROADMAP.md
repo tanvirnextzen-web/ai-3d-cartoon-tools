@@ -18,20 +18,20 @@ Status Legend: [x] Done | [~] In Progress | [ ] To Do
 ## Phase 1: Master Asset & Rig Library (One-Time Setup)
 Goal: Runtime cutout glitch ar style clash permanent bondho.
 - [x] 1.1 Lock Character & World Model Sheets — Locked images zip-e character, background, props, effects, branding locked.
-- [~] 1.2 Clean Transparent Asset Extraction — rembg (BiRefNet) + manual edge cleanup, `assets/characters/`, `assets/props/`, `assets/effects/` permanent PNG (no runtime cropping).
-- [ ] 1.3 Expression & Pose Pack per Character — main character (arif, puchu, rasel, karim-chacha) 6 locked expression (idle, happy, angry, shocked, confused, laughing) + 2 eye state (open, blink).
-- [ ] 1.4 Modular Mouth Pack (Lip-Sync Ready) — 6 phoneme mouth PNG (A, B, C, D, E, X) + exact (x,y) anchor JSON.
-- [ ] 1.5 Layered Backgrounds (Depth) — shimulpara sheet theke cha dokan, rasta, uthan Background + Foreground (counter, gach, railing) alada PNG.
-- [ ] 1.6 Real SFX & BGM Library — 30+ real cartoon SFX (boing, whoosh, pop, gasp, record_scratch, tea_pour, footsteps) + 4 quirky BGM WAV `assets/audio/`.
+- [x] 1.2 Clean Transparent Asset Extraction — rembg (BiRefNet) + manual edge cleanup, `assets/characters/`, `assets/props/`, `assets/effects/` permanent PNG (no runtime cropping).
+- [~] 1.3 (arif/puchu 6 real poses + blink; rasel/karim FX-overlay only, true expression sheet baki) Expression & Pose Pack per Character — main character (arif, puchu, rasel, karim-chacha) 6 locked expression (idle, happy, angry, shocked, confused, laughing) + 2 eye state (open, blink).
+- [x] 1.4 Modular Mouth Pack (Lip-Sync Ready) — 6 phoneme mouth PNG (A, B, C, D, E, X) + exact (x,y) anchor JSON.
+- [~] 1.5 (6 fg plates; counter transparent cutout fail, alpha bottom-strip) Layered Backgrounds (Depth) — shimulpara sheet theke cha dokan, rasta, uthan Background + Foreground (counter, gach, railing) alada PNG.
+- [x] 1.6 (34 WAV: 32 SFX/ambience + 2 BGM; BGM target 4, ekhon 2) Real SFX & BGM Library — 30+ real cartoon SFX (boing, whoosh, pop, gasp, record_scratch, tea_pour, footsteps) + 4 quirky BGM WAV `assets/audio/`.
 
 ## Phase 2: Shared Remotion Pro-Motion Engine
 Goal: Yt02V3.tsx refactor kore TV-grade reusable animation engine.
-- [ ] 2.1 Create Shared `engine/` Folder — duplicate episode code (ep01, ep02, yt01) archive, single engine codebase.
-- [ ] 2.2 Build `Stage.tsx` (3-Layer Depth) — Background -> Character/Prop -> Foreground z-index + parallax pan.
-- [ ] 2.3 Build `CharacterRig.tsx` (Pro Motion) — spring squash & stretch on talk/jump/walk; auto eye-blink 3-4s; contact ground shadow ellipse soft blur; Rhubarb phoneme JSON mouth sprite swap.
-- [ ] 2.4 Build `Camera.tsx` (TV Framing) — wide, medium, closeup, pan, shake presets (character scale na, camera zoom).
-- [ ] 2.5 Build `Subtitle.tsx` (Safe Area) — bottom safe-margin compact Bangla karaoke, chhoto character-er mukh dhakbe na.
-- [ ] 2.6 Upgrade `Root.tsx` to 24 FPS — calculateMetadata shot-list theke auto duration.
+- [x] 2.1 Create Shared `engine/` Folder — duplicate episode code (ep01, ep02, yt01) archive, single engine codebase.
+- [x] 2.2 Build `Stage.tsx` (3-Layer Depth) — Background -> Character/Prop -> Foreground z-index + parallax pan.
+- [x] 2.3 Build `CharacterRig.tsx` (Pro Motion) — spring squash & stretch on talk/jump/walk; auto eye-blink 3-4s; contact ground shadow ellipse soft blur; Rhubarb phoneme JSON mouth sprite swap.
+- [x] 2.4 Build `Camera.tsx` (TV Framing) — wide, medium, closeup, pan, shake presets (character scale na, camera zoom).
+- [x] 2.5 Build `Subtitle.tsx` (Safe Area) — bottom safe-margin compact Bangla karaoke, chhoto character-er mukh dhakbe na.
+- [x] 2.6 Upgrade `Root.tsx` to 24 FPS — calculateMetadata shot-list theke auto duration.
 
 ## Phase 3: Automated Audio & Lip-Sync Pipeline
 Goal: Zero silent gap, exact timing, TV-style sound mix.
@@ -49,7 +49,7 @@ Goal: Shudhu script.json dilei pura animation timeline auto-build.
 Goal: Protidin 30-45 minute-e full TV-quality episode publish.
 - [ ] 5.1 Optimize `render.mjs` — multi-core concurrency, Chromium ANGLE GPU, fast H.264 preset.
 - [ ] 5.2 One-Command CLI (`npm run make-episode -- yt03`) — gen-audio -> rhubarb -> make-shotlist -> mix-audio -> remotion render -> thumbnail.
-- [ ] 5.3 QA Preview Mode — final 1080p age `--scale=0.5` 30-second draft preview.
+- [~] 5.3 (engine preview scale 0.5 done) QA Preview Mode — final 1080p age `--scale=0.5` 30-second draft preview.
 - [ ] 5.4 Pilot Episode Test (`yt03`) — notun engine-e 2-minute funny episode, yt02 sathe side-by-side quality & render-time benchmark.
 
 Next suggested: Phase 1 & 2 theke shuru; Yt02V3.tsx + make-shotlist.py exact code-e verified refactor.
