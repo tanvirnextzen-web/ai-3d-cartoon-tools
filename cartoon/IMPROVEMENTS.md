@@ -74,3 +74,11 @@ Write findings under Lessons with episode + fix applied in next episode. A repea
 - Gag every 3-5s, dialogue 23 short lines, placeholder TTS swap-ready for Google AI Studio WAVs (tts-lines.md + mix-audio.py).
 - HyperFrames render needs TMPDIR on disk (not 512M /tmp) + HYPERFRAMES_BROWSER_PATH=chrome-webgl.sh; screenshot capture ~9min for 132s@24fps.
 - Limits: still 2D SVG, mouth flap not true lip-sync, placeholder voice not acting.
+
+## Pipeline upgrades (Tanvir critique 2026-12-13 18:41)
+1. Asset prep: rembg clean transparent PNG library one-time, no runtime rough cutout, no PIL-drawn props — props/effects cut from locked sheets.
+2. Expression/pose swapping per emotion, mouth anchor + 4 mouth shapes, RMS/Rhubarb lip-sync, blink 3-4s, squash breathing.
+3. Remotion permanent (not PIL): 3-layer depth, contact ground shadow, camera zoom close-up not character scaling, wide/medium/reaction mix.
+4. Per-line TTS WAV, silenceremove, ffprobe duration auto timeline, 0.2-0.4s gap; real SFX/BGM library.
+5. Subtitle compact bottom safe area, never cover faces.
+Note: Karim Chacha voice missing ~01:40 in yt02 final per critique — verify/fix.
