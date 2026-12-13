@@ -40,3 +40,10 @@ Write findings under Lessons with episode + fix applied in next episode. A repea
 - v2: script editor (dialogue lines, character/voice pick), preview stills
 - v3: render queue + progress, publish buttons (FB/YouTube)
 - v4: scene/action picker from library, timeline staging
+
+## Comedy lessons (2026-12-13 research, full: COMEDY-RESEARCH.md)
+- Tanvir: hasi asche na. Root cause: ekta joke, escalation nai, Arif teacher/moral lecture, stakes nai, predictable.
+- Formula: chaoa-vs-badha engine, rule of three escalation, gag every 5-7s (50s e 7-9 joke, 3min e 25-35), tag punch ending, moral bad/ek line.
+- Puchu flaw: petuk+overconfident; Arif flaw: buddhiman sajte giye fese; Rasel protipokkho, Bhulu chase.
+- Voice emotion + SFX prottek action e; title proshno+stakes, thumbnail boro mukh 3 word.
+- FB intro 5s -> 2s/logo; hook e result na dekhiye bipod dekhao.
