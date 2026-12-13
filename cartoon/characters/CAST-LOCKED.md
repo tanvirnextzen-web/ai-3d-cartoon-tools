@@ -21,3 +21,16 @@ New Puchu (Motu Patlu style realistic 2D + 3D feel) is the locked reference, rep
 
 ## Puchu 4-angle profile LOCKED (Tanvir 2026-12-13)
 Animal profiling format for all characters going forward: front face/chest, left side, right side, movement. Puchu: characters/profile/puchu/ (front.svg, left.svg, right.svg, movement.mp4/gif, movement-poses.png, profile-sheet.png, PROFILE.md).
+
+## FORMAT RULE (Tanvir 2026-12-13)
+Character profile/model sheets must EXACTLY copy the format of Tanvir's supplied demo sheets (Gemini sheets for Puchu/Arif): cream background, Bangla title "নাম — ক্যারেক্টার প্রোফাইল (2D Cartoon Animation Model Sheet)", subtitle line with traits, 4 rounded panels with light grid lines, Bangla numbered labels below panels. No changes, no own creativity in format. Future images Tanvir supplies: copy that demo format exactly.
+- মা model sheet LOCKED 2026-12-13 (Tanvir): profile/ma/model-sheet.webp — teal saree gold border, bun, demo format.
+- পুচু model sheet LOCKED 2026-12-13 (Tanvir): profile/puchu/model-sheet.webp — demo format, replaces earlier reference.
+- আরিফ model sheet LOCKED 2026-12-13 (Tanvir): profile/arif/model-sheet.webp — demo format, replaces earlier reference.
+- ভুলু model sheet LOCKED 2026-12-13 (Tanvir): profile/bhulu/model-sheet.webp — demo format, replaces earlier reference.
+- রাসেল model sheet LOCKED 2026-12-13 (Tanvir): profile/rasel/model-sheet.webp — demo format.
+- মিতু model sheet LOCKED 2026-12-13 (Tanvir): profile/mitu/model-sheet.webp — demo format.
+- রহিম দাদু model sheet LOCKED 2026-12-13 (Tanvir): profile/rahim-dadu/model-sheet.webp — demo format.
+- করিম চাচা model sheet LOCKED 2026-12-13 (Tanvir): profile/karim-chacha/model-sheet.webp — demo format.
+- মিনি model sheet LOCKED 2026-12-13 (Tanvir): profile/mini/model-sheet.webp — demo format.
+- ALL 9 characters locked in demo model-sheet format 2026-12-13; single/*.png references replaced with locked sheets. Format rule: copy Tanvir demo exactly, no changes/creativity.
