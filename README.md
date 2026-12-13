@@ -13,3 +13,9 @@ Code-based Bangla cartoon studio: Remotion + React SVG characters, per-line Bang
 npm install
 ```
 Requires Node.js, FFmpeg, and a Bangla TTS CLI. Rendered videos, audio and images are not committed; they are generated locally.
+
+## Dashboard UI (v1, read-only)
+```bash
+node ui/server.mjs   # → http://localhost:4317
+```
+Episode list with durations, script view + video playback, cast library, improvements/backlog. Render/publish buttons are placeholders for later versions.

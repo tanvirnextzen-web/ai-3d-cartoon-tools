@@ -34,3 +34,9 @@ Write findings under Lessons with episode + fix applied in next episode. A repea
 ## Lessons
 - Ep1 (2026-12-13): Puchu walking-in-place; head dunk was whole-body tilt. Fix in Ep2: constant-speed travel tracks + displacement frame-check; head-dip neck pivot still backlog.
 - Ep2 (2026-12-13): travel verified; Ma walk path short (~96px) — stage longer entry paths; basket trap reads as dome — draw trap clearer (visible rim/string) next use.
+
+## UI roadmap (Tanvir 2026-12-13: "aste aste etar UI o make korio")
+- v1: dashboard — episode list, script view, cast library, render status
+- v2: script editor (dialogue lines, character/voice pick), preview stills
+- v3: render queue + progress, publish buttons (FB/YouTube)
+- v4: scene/action picker from library, timeline staging

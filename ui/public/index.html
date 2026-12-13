@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পুচুর উল্টা বুঝ — কার্টুন স্টুডিও</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#0f1420;color:#eef2f8}
+header{padding:28px 32px 8px}h1{margin:0;font-size:34px}header p{color:#9fb0c7;margin:6px 0 0}
+nav{display:flex;gap:10px;padding:18px 32px}nav button{background:#1b2438;color:#eef2f8;border:1px solid #2c3a58;
+padding:10px 20px;border-radius:999px;cursor:pointer;font-size:16px}nav button.on{background:#ff8a3d;color:#16100a;font-weight:700;border-color:#ff8a3d}
+main{padding:6px 32px 40px;max-width:1150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:#182136;border:1px solid #2a3752;border-radius:16px;padding:20px;cursor:pointer;transition:.15s}
+.card:hover{border-color:#ff8a3d;transform:translateY(-2px)}.card h3{margin:0 0 8px;font-size:20px}
+.meta{color:#9fb0c7;font-size:14px;line-height:1.6}.badge{display:inline-block;background:#234d33;color:#8fe6ae;
+padding:2px 12px;border-radius:999px;font-size:13px;margin-top:10px}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.cast .card{cursor:default;text-align:center}.cast img{width:100%;border-radius:12px;background:#fff}
+video{width:min(400px,100%);border-radius:16px;background:#000}
+pre{white-space:pre-wrap;background:#141c2e;border:1px solid #2a3752;border-radius:14px;padding:20px;line-height:1.75;font-family:inherit}
+.row{display:flex;gap:24px;flex-wrap:wrap}.row>div{flex:1;min-width:300px}
+button.soon{background:#232e47;color:#7d8ea9;border:1px dashed #3a4a6d;padding:10px 18px;border-radius:10px;cursor:not-allowed;margin-right:10px}
+a.back{color:#ffb27a;cursor:pointer}
+</style></head><body>
+<header><h1>🐱 পুচুর উল্টা বুঝ</h1><p>কার্টুন স্টুডিও ড্যাশবোর্ড · প্রতিদিন হাসির কার্টুন গল্প, সব বাংলায়!</p></header>
+<nav>
+<button data-v="episodes" class="on">পর্বসমূহ</button>
+<button data-v="cast">চরিত্র</button>
+<button data-v="improve">উন্নতি ও ব্যাকলগ</button>
+</nav>
+<main id="app">লোড হচ্ছে…</main>
+<script>
+const app=document.getElementById('app');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function episodes(){
+  const eps=await(await fetch('/api/episodes')).json();
+  app.innerHTML='<div class="grid">'+eps.map(e=>`<div class="card" onclick="episode('${e.id}')">
+    <h3>${esc(e.title)}</h3><div class="meta">${esc(e.meta)}</div>
+    <span class="badge">${e.status}${e.duration?` · ${e.duration} সেকেন্ড · ${e.sizeMB} MB`:''}</span></div>`).join('')+'</div>';
+}
+async function episode(id){
+  const e=await(await fetch('/api/episode/'+id)).json();
+  app.innerHTML=`<a class="back" onclick="episodes()">← সব পর্ব</a><h2>${esc(e.title)}</h2>
+  <div class="row"><div>${e.video?`<video controls src="${e.video}"></video>`:'<p>ভিডিও এখনো তৈরি হয়নি।</p>'}
+  <p><button class="soon" disabled>রেন্ডার (শীঘ্রই আসছে)</button>
+  <button class="soon" disabled>পোস্ট করুন (শীঘ্রই আসছে)</button></p></div>
+  <div><h3>স্ক্রিপ্ট</h3><pre>${esc(e.script)}</pre></div></div>`;
+}
+async function cast(){
+  const c=await(await fetch('/api/cast')).json();
+  app.innerHTML='<div class="cast">'+c.map(x=>`<div class="card"><img src="${x.img}" alt="${esc(x.name)}">
+    <h3>${esc(x.name)}</h3><div class="meta">${esc(x.desc)}</div></div>`).join('')+'</div>';
+}
+async function improve(){
+  const d=await(await fetch('/api/improvements')).json();
+  app.innerHTML='<pre>'+esc(d.md)+'</pre>';
+}
+const views={episodes,cast,improve};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');views[b.dataset.v]();});
+episodes();
+</script></body></html>
