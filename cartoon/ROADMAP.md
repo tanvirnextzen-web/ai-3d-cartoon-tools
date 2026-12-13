@@ -35,21 +35,21 @@ Goal: Yt02V3.tsx refactor kore TV-grade reusable animation engine.
 
 ## Phase 3: Automated Audio & Lip-Sync Pipeline
 Goal: Zero silent gap, exact timing, TV-style sound mix.
-- [ ] 3.1 Per-Line TTS Script (`gen-audio.mjs`) — protita dialogue alada WAV (001_arif.wav, 002_puchu.wav).
-- [ ] 3.2 Auto Silence Trim — FFmpeg silenceremove, 0.25s snappy gap.
-- [ ] 3.3 Integrate Rhubarb Lip Sync CLI — `rhubarb -f json` frame-accurate mouth shape JSON.
-- [ ] 3.4 Upgrade `mix-audio.py` — dialogue + event-triggered real SFX + auto-ducked BGM (sidechaincompress) + -16 LUFS loudnorm master WAV.
+- [x] 3.1 (tools/gen-audio.mjs; AI Studio WAV interface + placeholder flag) Per-Line TTS Script (`gen-audio.mjs`) — protita dialogue alada WAV (001_arif.wav, 002_puchu.wav).
+- [x] 3.2 (silenceremove in gen-audio) Auto Silence Trim — FFmpeg silenceremove, 0.25s snappy gap.
+- [x] 3.3 (Rhubarb 1.14.0 tools/bin + tools/rhubarb.py RMS fallback; Bangla shapes approximate, ~28s/line) Integrate Rhubarb Lip Sync CLI — `rhubarb -f json` frame-accurate mouth shape JSON.
+- [x] 3.4 (tools/mix-audio.py sidechain + loudnorm -16 verified -16.07 LUFS) Upgrade `mix-audio.py` — dialogue + event-triggered real SFX + auto-ducked BGM (sidechaincompress) + -16 LUFS loudnorm master WAV.
 
 ## Phase 4: Auto-Director Shotlist Generator
 Goal: Shudhu script.json dilei pura animation timeline auto-build.
-- [ ] 4.1 Upgrade `make-shotlist.py` — ffprobe exact duration timeline; auto camera rules: scene start wide 1.5s, dialogue medium, punchline/angry closeup+shake; automatic SFX tag injection (emotion shocked -> gasp.wav + sweat drop).
-- [ ] 4.2 Schema Validation — SHOT-LIST-SCHEMA.md onujayi JSON validator, render-er age missing asset/wrong emotion catch.
+- [x] 4.1 (tools/make-shotlist.py auto-director) Upgrade `make-shotlist.py` — ffprobe exact duration timeline; auto camera rules: scene start wide 1.5s, dialogue medium, punchline/angry closeup+shake; automatic SFX tag injection (emotion shocked -> gasp.wav + sweat drop).
+- [x] 4.2 (tools/validate-shotlist.py) Schema Validation — SHOT-LIST-SCHEMA.md onujayi JSON validator, render-er age missing asset/wrong emotion catch.
 
 ## Phase 5: Super-Fast Render & Daily Production Workflow
 Goal: Protidin 30-45 minute-e full TV-quality episode publish.
-- [ ] 5.1 Optimize `render.mjs` — multi-core concurrency, Chromium ANGLE GPU, fast H.264 preset.
-- [ ] 5.2 One-Command CLI (`npm run make-episode -- yt03`) — gen-audio -> rhubarb -> make-shotlist -> mix-audio -> remotion render -> thumbnail.
-- [~] 5.3 (engine preview scale 0.5 done) QA Preview Mode — final 1080p age `--scale=0.5` 30-second draft preview.
-- [ ] 5.4 Pilot Episode Test (`yt03`) — notun engine-e 2-minute funny episode, yt02 sathe side-by-side quality & render-time benchmark.
+- [x] 5.1 (concurrency 50%, gl=angle, crf20; benchmark tools/benchmark.mjs) Optimize `render.mjs` — multi-core concurrency, Chromium ANGLE GPU, fast H.264 preset.
+- [x] 5.2 (tools/make-episode.mjs, npm run make-episode) One-Command CLI (`npm run make-episode -- yt03`) — gen-audio -> rhubarb -> make-shotlist -> mix-audio -> remotion render -> thumbnail.
+- [x] 5.3 (preview scale 0.5) QA Preview Mode — final 1080p age `--scale=0.5` 30-second draft preview.
+- [~] 5.4 (yt02 benchmark done: 12s preview 204.9s wall; yt03 pilot story baki — code ready) Pilot Episode Test (`yt03`) — notun engine-e 2-minute funny episode, yt02 sathe side-by-side quality & render-time benchmark.
 
 Next suggested: Phase 1 & 2 theke shuru; Yt02V3.tsx + make-shotlist.py exact code-e verified refactor.

@@ -1,0 +1,23 @@
+{
+ "dependencies": {
+  "@remotion/bundler": "4.0.549",
+  "@remotion/cli": "^4.0.549",
+  "@remotion/renderer": "4.0.549",
+  "react": "^19.3.1",
+  "react-dom": "^19.3.1",
+  "remotion": "4.0.549"
+ },
+ "description": "Shared Remotion pro-motion engine for the Bangla cartoon series. New episode = shot-list.json only (see README.md).",
+ "name": "puchur-ulta-bujh-engine",
+ "private": true,
+ "scripts": {
+  "preview": "node render.mjs yt02 --mode preview --seconds 12 --scale 0.5",
+  "render": "node render.mjs",
+  "stills": "node render.mjs yt02 --mode stills --stills hook:3.2,chadokan:54,punch:97",
+  "studio": "remotion studio src/index.ts --public-dir=public",
+  "make-episode": "node ../tools/make-episode.mjs",
+  "benchmark": "node ../tools/benchmark.mjs"
+ },
+ "type": "module",
+ "version": "1.0.0"
+}
