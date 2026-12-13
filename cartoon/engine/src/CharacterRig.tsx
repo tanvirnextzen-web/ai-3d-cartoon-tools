@@ -1,6 +1,9 @@
 import React from 'react';
 import {Img, spring, staticFile, useVideoConfig} from 'remotion';
+import {charOf, mouthShapeForAmp} from './pure';
 import type {Actor, MouthShape} from './types';
+
+export {charOf, mouthShapeForAmp};
 
 // Mouth anchors (fractions of trimmed PNG) + eye positions + skin tone for
 // blink lids. Ported from yt02 v3; extend when expression/mouth packs land
@@ -11,13 +14,6 @@ const FACE: Record<string, {mx: number; my: number; ey: number; ex: number[]; sk
   rasel: {mx: 0.5, my: 0.3, ey: 0.235, ex: [0.43, 0.57], skin: '#eaa06f', mw: 0.15},
   'karim-chacha': {mx: 0.5, my: 0.235, ey: 0.185, ex: [0.44, 0.56], skin: '#d98e5f', mw: 0.13},
 };
-export const charOf = (img: string) => img.replace(/-(front|left|right|back|move(-\d)?)$/, '');
-
-/** Envelope amplitude (0..1) -> Rhubarb-style mouth shape. */
-export function mouthShapeForAmp(amp: number): MouthShape {
-  return amp < 0.08 ? 'X' : amp < 0.35 ? 'B' : amp < 0.7 ? 'C' : 'D';
-}
-
 const Mouth: React.FC<{a: Actor; w: number; h: number; shape: MouthShape}> = ({a, w, h, shape}) => {
   const f = FACE[charOf(a.img)];
   if (!f || !a.img.endsWith('-front')) return null;

@@ -1,4 +1,5 @@
 import React from 'react';
+import {activeWordIndex, splitSubtitleWords, wordState} from './pure';
 
 /**
  * Bottom safe-area karaoke subtitle. Compact pill centred in the lower
@@ -13,8 +14,8 @@ export const Subtitle: React.FC<{
   width?: number;
   height?: number;
 }> = ({text, progress, width = 1280, height = 720}) => {
-  const words = text.split(' ');
-  const active = Math.floor(Math.min(1, Math.max(0, progress)) * words.length);
+  const words = splitSubtitleWords(text);
+  const active = activeWordIndex(progress, words.length);
   const scale = width / 1280;
   return (
     <div
@@ -45,7 +46,7 @@ export const Subtitle: React.FC<{
         {words.map((w, i) => (
           <span
             key={i}
-            style={{color: i === active ? '#ffd23e' : i < active ? '#ffe9a8' : '#ffffff'}}
+            style={{color: wordState(i, active) === 'active' ? '#ffd23e' : wordState(i, active) === 'done' ? '#ffe9a8' : '#ffffff'}}
           >
             {w}
             {i < words.length - 1 ? ' ' : ''}

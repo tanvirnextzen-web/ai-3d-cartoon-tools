@@ -4,28 +4,11 @@ import {resolveCamera} from './Camera';
 import {CharacterRig} from './CharacterRig';
 import {Fx} from './Fx';
 import {Stage} from './Stage';
+import {dialogueAmp, isSubtitleVisible, subtitleProgress} from './pure';
 import {Subtitle} from './Subtitle';
-import type {Dialogue, EnvelopeData, EpisodeProps, Prop} from './types';
+import type {EpisodeProps, Prop} from './types';
 
-/**
- * Dialogue envelope amplitude at shot-local time `local` (seconds).
- * Envelopes are RMS arrays sampled at envelopes.fps (yt02: 30fps);
- * indexing by time — floor(t * envFps) — makes them render-fps
- * independent, so 24fps rendering needs no resampled data. Multiple
- * dialogue files are sequenced back-to-back using each array's length
- * as its duration (the v3 monolith only ever read files[0]).
- */
-export function dialogueAmp(env: EnvelopeData, dlg: Dialogue, local: number): number {
-  const envFps = env.fps || 30;
-  let t = local;
-  for (const file of dlg.files) {
-    const arr = env.envelopes[file] || [];
-    const dur = arr.length / envFps;
-    if (t < dur) return arr[Math.min(arr.length - 1, Math.floor(t * envFps))] || 0;
-    t -= dur;
-  }
-  return 0;
-}
+export {dialogueAmp};
 
 const PropView: React.FC<{pr: Prop; tSec: number; fg?: boolean}> = ({pr, tSec, fg}) => (
   <Img
@@ -115,10 +98,10 @@ export const Episode: React.FC<EpisodeProps> = ({shotData, envelopes}) => {
           {shot.hook}
         </div>
       )}
-      {dlg && local < dlg.dur + 0.2 && (
+      {dlg && isSubtitleVisible(local, dlg.dur) && (
         <Subtitle
           text={dlg.text}
-          progress={dlg.dur > 0 ? Math.min(1, local / dlg.dur) : 1}
+          progress={subtitleProgress(local, dlg.dur)}
           width={width}
           height={height}
         />
