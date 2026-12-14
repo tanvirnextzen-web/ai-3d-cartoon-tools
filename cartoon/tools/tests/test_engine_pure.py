@@ -319,3 +319,33 @@ def test_iteration2_wiring():
     assert "resolveActorPose" in rig and "followThroughOffset" in rig
     assert "animatedHandAnchorPos" in ep and "handAnchorPos(actors" not in ep
     assert "actorTransform" not in rig               # single shared resolver
+
+
+# ------------------------------------------- validated smoothness (yt04-kan)
+def test_derive_eye_y_from_mouth(pure):
+    assert pure("deriveEyeY", 0.43, "puchu") == pytest.approx(0.30)
+    assert pure("deriveEyeY", 0.335, "arif") == pytest.approx(0.255)
+    assert pure("deriveEyeY", 0.02, "arif") == 0.05  # clamped
+
+
+def test_derive_eye_anchor_spread(pure):
+    a = pure("deriveEyeAnchor", {"mouthX": 0.5, "mouthY": 0.43}, "puchu",
+             {"eyeX": [0.4, 0.6], "eyeY": 0.3})
+    assert a["eyeX"] == [pytest.approx(0.4), pytest.approx(0.6)]
+    assert a["eyeY"] == pytest.approx(0.30)
+    fb = {"eyeX": [0.425, 0.575], "eyeY": 0.255}
+    assert pure("deriveEyeAnchor", None, "arif", fb) == fb
+
+
+def test_tail_sway_active_bigger_than_idle(pure):
+    idle = max(abs(pure("tailSway", t / 10, "idle")["rot"]) for t in range(40))
+    run = max(abs(pure("tailSway", t / 10, "run:900")["rot"]) for t in range(40))
+    assert run > idle > 0
+
+
+def test_bat_grip_top_left_pins_handle_on_hand(pure):
+    g = pure("propGripTopLeft", 500, 400, 150, "props/prop-cricket-bat.png")
+    # grip point (0.86w, 0.16h) lands exactly on the hand (500,400)
+    assert g["left"] + 0.86 * g["width"] == pytest.approx(500)
+    assert g["top"] + 0.16 * 150 == pytest.approx(400)
+    assert g["originX"] == pytest.approx(86)

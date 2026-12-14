@@ -1,0 +1,2259 @@
+{
+ "fps": 24,
+ "width": 1280,
+ "height": 720,
+ "totalDur": 77.26,
+ "shots": [
+  {
+   "start": 0.0,
+   "dur": 3.18,
+   "bg": "bg-cha-dokan-new",
+   "actors": [
+    {
+     "img": "rasel-front",
+     "x": 420,
+     "y": 650,
+     "h": 470,
+     "anim": "sneak:520",
+     "emotion": "laughing",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "candidates/poses/rasel-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.33,
+      "scale": 0.9,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 760,
+     "y": 650,
+     "h": 320,
+     "anim": "idle",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-happy.png",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-hari-pot.png",
+     "x": 640,
+     "y": 620,
+     "h": 170,
+     "layer": "mid"
+    },
+    {
+     "img": "props/prop-tea-cups.png",
+     "x": 760,
+     "y": 560,
+     "h": 80,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "sparkle"
+   ],
+   "camera": {
+    "preset": "closeup",
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": "পুচুর কান পাতলা?!",
+   "dialogue": {
+    "speaker": "rasel",
+    "text": "পুচু! হাঁড়িতে বিরিয়ানি আছে!",
+    "files": [
+     "001_rasel.wav"
+    ],
+    "dur": 2.18,
+    "index": 0
+   },
+   "sfx": [
+    {
+     "file": "pop.wav",
+     "at": 0.1,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 3.18,
+   "dur": 3.08,
+   "bg": "bg-cha-dokan-new",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 760,
+     "y": 650,
+     "h": 330,
+     "anim": "jump:650",
+     "emotion": "shocked",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-shocked.png",
+     "mouthAnchor": {
+      "mouthX": 0.42,
+      "mouthY": 0.47,
+      "scale": 0.7,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.34
+     }
+    },
+    {
+     "img": "rasel-front",
+     "x": 420,
+     "y": 650,
+     "h": 470,
+     "anim": "laugh",
+     "emotion": "laughing",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "candidates/poses/rasel-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.33,
+      "scale": 0.9,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-hari-pot.png",
+     "x": 640,
+     "y": 620,
+     "h": 170,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "speed"
+   ],
+   "camera": {
+    "preset": "medium",
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "বিরিয়ানি?! আমার জন্য রেখো!",
+    "files": [
+     "002_puchu.wav"
+    ],
+    "dur": 2.18,
+    "index": 1
+   },
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at": 0.1,
+     "vol": 0.7
+    },
+    {
+     "file": "boing.wav",
+     "at": 0.7,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 6.26,
+   "dur": 3.08,
+   "bg": "bg-cha-dokan-new",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 640,
+     "y": 650,
+     "h": 330,
+     "anim": "fall",
+     "emotion": "shocked",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-shocked.png",
+     "mouthAnchor": {
+      "mouthX": 0.42,
+      "mouthY": 0.47,
+      "scale": 0.7,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.34
+     }
+    },
+    {
+     "img": "rasel-front",
+     "x": 900,
+     "y": 650,
+     "h": 470,
+     "anim": "laugh",
+     "emotion": "laughing",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "candidates/poses/rasel-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.33,
+      "scale": 0.9,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-hari-pot.png",
+     "x": 640,
+     "y": 620,
+     "h": 170,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "stars"
+   ],
+   "camera": {
+    "preset": "shake",
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "অ্যাঁ?! হাঁড়ি তো খালি!",
+    "files": [
+     "003_puchu.wav"
+    ],
+    "dur": 2.18,
+    "index": 2
+   },
+   "sfx": [
+    {
+     "file": "bonk.wav",
+     "at": 0.3,
+     "vol": 0.7
+    },
+    {
+     "file": "record-scratch.wav",
+     "at": 0.8,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 9.34,
+   "dur": 3.08,
+   "bg": "bg-cha-dokan-new",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 380,
+     "y": 650,
+     "h": 450,
+     "anim": "walk:480",
+     "emotion": "confused",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-confused.png",
+     "walkFrames": [
+      "candidates/poses/arif-walk-1.png",
+      "candidates/poses/arif-walk-2.png",
+      "candidates/poses/arif-walk-3.png"
+     ],
+     "mouthAnchor": {
+      "mouthX": 0.44,
+      "mouthY": 0.385,
+      "scale": 0.8,
+      "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.365,
+       0.515
+      ],
+      "eyeY": 0.305
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 760,
+     "y": 650,
+     "h": 320,
+     "anim": "shake",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-confused.png",
+     "mouthAnchor": {
+      "mouthX": 0.38,
+      "mouthY": 0.45,
+      "scale": 1.05,
+      "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.28,
+       0.48
+      ],
+      "eyeY": 0.32
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-hari-pot.png",
+     "x": 640,
+     "y": 620,
+     "h": 170,
+     "layer": "mid"
+    }
+   ],
+   "fx": [],
+   "camera": {
+    "preset": "medium",
+    "cx": 600,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "arif",
+    "text": "শুনেই লাফ দিলি কেন?",
+    "files": [
+     "004_arif.wav"
+    ],
+    "dur": 2.18,
+    "index": 3
+   },
+   "sfx": [
+    {
+     "file": "footsteps.wav",
+     "at": 0.1,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 12.42,
+   "dur": 3.08,
+   "bg": "bg-cha-dokan-new",
+   "actors": [
+    {
+     "img": "rasel-front",
+     "x": 880,
+     "y": 650,
+     "h": 470,
+     "anim": "fist",
+     "emotion": "laughing",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "candidates/poses/rasel-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.33,
+      "scale": 0.9,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 560,
+     "y": 650,
+     "h": 320,
+     "anim": "idle",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-confused.png",
+     "mouthAnchor": {
+      "mouthX": 0.38,
+      "mouthY": 0.45,
+      "scale": 1.05,
+      "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.28,
+       0.48
+      ],
+      "eyeY": 0.32
+     }
+    },
+    {
+     "img": "arif-front",
+     "x": 300,
+     "y": 650,
+     "h": 450,
+     "anim": "facepalm",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-confused.png",
+     "mouthAnchor": {
+      "mouthX": 0.44,
+      "mouthY": 0.385,
+      "scale": 0.8,
+      "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.365,
+       0.515
+      ],
+      "eyeY": 0.305
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-hari-pot.png",
+     "x": 640,
+     "y": 620,
+     "h": 170,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "question"
+   ],
+   "camera": {
+    "preset": "medium",
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "rasel",
+    "text": "পুচুটা বড্ড কান পাতলা!",
+    "files": [
+     "005_rasel.wav"
+    ],
+    "dur": 2.18,
+    "index": 4
+   },
+   "sfx": [
+    {
+     "file": "pop.wav",
+     "at": 0.2,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 15.5,
+   "dur": 3.38,
+   "bg": "bg-uthan-new",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 640,
+     "y": 650,
+     "h": 360,
+     "anim": "kabil",
+     "emotion": "confused",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-confused.png",
+     "mouthAnchor": {
+      "mouthX": 0.38,
+      "mouthY": 0.45,
+      "scale": 1.05,
+      "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.28,
+       0.48
+      ],
+      "eyeY": 0.32
+     }
+    },
+    {
+     "img": "arif-front",
+     "x": 350,
+     "y": 650,
+     "h": 450,
+     "anim": "idle",
+     "emotion": "idle",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650
+    }
+   ],
+   "props": [],
+   "fx": [
+    "question"
+   ],
+   "camera": {
+    "preset": "closeup",
+    "cx": 640,
+    "cy": 350
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "আমার কান পাতলা নাকি?!",
+    "files": [
+     "006_puchu.wav"
+    ],
+    "dur": 2.18,
+    "index": 5
+   },
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at": 0.4,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 18.88,
+   "dur": 3.08,
+   "bg": "bg-uthan-new",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 640,
+     "y": 650,
+     "h": 360,
+     "anim": "shake",
+     "emotion": "shocked",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-shocked.png",
+     "mouthAnchor": {
+      "mouthX": 0.42,
+      "mouthY": 0.47,
+      "scale": 0.7,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.34
+     }
+    },
+    {
+     "img": "arif-front",
+     "x": 350,
+     "y": 650,
+     "h": 450,
+     "anim": "laugh",
+     "emotion": "laughing",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.62,
+      "mouthY": 0.365,
+      "scale": 1.1,
+      "rot": -2
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.545,
+       0.695
+      ],
+      "eyeY": 0.285
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    "speed"
+   ],
+   "camera": {
+    "preset": "closeup",
+    "cx": 640,
+    "cy": 350
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "কথা কানে ঢুকে যায়!",
+    "files": [
+     "007_puchu.wav"
+    ],
+    "dur": 2.18,
+    "index": 6
+   },
+   "sfx": [
+    {
+     "file": "zip.wav",
+     "at": 0.2,
+     "vol": 0.7
+    },
+    {
+     "file": "gasp.wav",
+     "at": 0.8,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 21.96,
+   "dur": 3.8,
+   "bg": "bg-uthan-new",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 480,
+     "y": 650,
+     "h": 460,
+     "anim": "talk",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-happy.png",
+     "mouthless": true,
+     "pose": "arif-happy",
+     "mouthAnchor": {
+      "mouthX": 0.6,
+      "mouthY": 0.36,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.525,
+       0.675
+      ],
+      "eyeY": 0.28
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 820,
+     "y": 650,
+     "h": 320,
+     "anim": "idle",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-confused.png",
+     "mouthAnchor": {
+      "mouthX": 0.38,
+      "mouthY": 0.45,
+      "scale": 1.05,
+      "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.28,
+       0.48
+      ],
+      "eyeY": 0.32
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "camera": {
+    "preset": "medium",
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "arif",
+    "text": "কান পাতলা মানে শুনেই বিশ্বাস!",
+    "files": [
+     "008_arif.wav"
+    ],
+    "dur": 2.6,
+    "index": 7
+   },
+   "sfx": [
+    {
+     "file": "ding.wav",
+     "at": 0.9,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 25.76,
+   "dur": 3.5,
+   "bg": "bg-uthan-new",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 700,
+     "y": 650,
+     "h": 340,
+     "anim": "kabil",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-happy.png",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
+    },
+    {
+     "img": "arif-front",
+     "x": 380,
+     "y": 650,
+     "h": 450,
+     "anim": "idle",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-happy.png",
+     "mouthAnchor": {
+      "mouthX": 0.6,
+      "mouthY": 0.36,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.525,
+       0.675
+      ],
+      "eyeY": 0.28
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "camera": {
+    "preset": "medium",
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "আমি আর বিশ্বাস করব না!",
+    "files": [
+     "009_puchu.wav"
+    ],
+    "dur": 2.6,
+    "index": 8
+   },
+   "sfx": [
+    {
+     "file": "pop.wav",
+     "at": 0.2,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 29.26,
+   "dur": 3.5,
+   "bg": "bg-cha-dokan-new",
+   "actors": [
+    {
+     "img": "rasel-front",
+     "x": 350,
+     "y": 650,
+     "h": 470,
+     "anim": "wave",
+     "emotion": "laughing",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "candidates/poses/rasel-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.33,
+      "scale": 0.9,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 760,
+     "y": 650,
+     "h": 320,
+     "anim": "idle",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-happy.png",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
+    },
+    {
+     "img": "karim-chacha-front",
+     "x": 980,
+     "y": 650,
+     "h": 480,
+     "anim": "idle",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "candidates/poses/karim-chacha-happy.png",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.295,
+      "scale": 0.6,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.44,
+       0.56
+      ],
+      "eyeY": 0.225
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-tea-cups.png",
+     "x": 760,
+     "y": 560,
+     "h": 80,
+     "layer": "mid"
+    }
+   ],
+   "fx": [],
+   "camera": {
+    "preset": "wide",
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "rasel",
+    "text": "করিম চাচা ফ্রি চা দিচ্ছে!",
+    "files": [
+     "010_rasel.wav"
+    ],
+    "dur": 2.6,
+    "index": 9
+   },
+   "sfx": [
+    {
+     "file": "tea-pour.wav",
+     "at": 0.3,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 32.76,
+   "dur": 3.5,
+   "bg": "bg-cha-dokan-new",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 760,
+     "y": 650,
+     "h": 330,
+     "anim": "run:880",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-happy.png",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
+    },
+    {
+     "img": "karim-chacha-front",
+     "x": 980,
+     "y": 650,
+     "h": 480,
+     "anim": "shake",
+     "emotion": "shocked",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "candidates/poses/karim-chacha-shocked.png",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.295,
+      "scale": 0.75,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.44,
+       0.56
+      ],
+      "eyeY": 0.225
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-tea-cups.png",
+     "x": 760,
+     "y": 560,
+     "h": 80,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "speed",
+    "dust"
+   ],
+   "camera": {
+    "preset": "pan",
+    "cx": 760,
+    "cy": 360,
+    "panFromX": 620,
+    "panToX": 860
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "চাচা! আমার ফ্রি চা কই?!",
+    "files": [
+     "011_puchu.wav"
+    ],
+    "dur": 2.6,
+    "index": 10
+   },
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at": 0.1,
+     "vol": 0.7
+    },
+    {
+     "file": "footsteps.wav",
+     "at": 0.2,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 36.26,
+   "dur": 3.5,
+   "bg": "bg-cha-dokan-new",
+   "actors": [
+    {
+     "img": "karim-chacha-front",
+     "x": 760,
+     "y": 650,
+     "h": 490,
+     "anim": "fist",
+     "emotion": "angry",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "candidates/poses/karim-chacha-angry.png",
+     "mouthAnchor": {
+      "mouthX": 0.42,
+      "mouthY": 0.27,
+      "scale": 0.65,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.36,
+       0.48
+      ],
+      "eyeY": 0.2
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 480,
+     "y": 650,
+     "h": 320,
+     "anim": "shake",
+     "emotion": "shocked",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-shocked.png",
+     "mouthAnchor": {
+      "mouthX": 0.42,
+      "mouthY": 0.47,
+      "scale": 0.7,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.34
+     }
+    },
+    {
+     "img": "rasel-front",
+     "x": 1020,
+     "y": 650,
+     "h": 470,
+     "anim": "laugh",
+     "emotion": "laughing",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "candidates/poses/rasel-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.33,
+      "scale": 0.9,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-tea-cups.png",
+     "x": 760,
+     "y": 560,
+     "h": 80,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "steam"
+   ],
+   "camera": {
+    "preset": "medium",
+    "cx": 700,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "karim-chacha",
+    "text": "ফ্রি চা? কে বলল তোকে?!",
+    "files": [
+     "012_karim-chacha.wav"
+    ],
+    "dur": 2.6,
+    "index": 11
+   },
+   "sfx": [
+    {
+     "file": "record-scratch.wav",
+     "at": 0.2,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 39.76,
+   "dur": 3.08,
+   "bg": "bg-cha-dokan-new",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 560,
+     "y": 650,
+     "h": 330,
+     "anim": "crouch",
+     "emotion": "confused",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-confused.png",
+     "mouthAnchor": {
+      "mouthX": 0.38,
+      "mouthY": 0.45,
+      "scale": 1.05,
+      "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.28,
+       0.48
+      ],
+      "eyeY": 0.32
+     }
+    },
+    {
+     "img": "arif-front",
+     "x": 860,
+     "y": 650,
+     "h": 450,
+     "anim": "facepalm",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-confused.png",
+     "mouthAnchor": {
+      "mouthX": 0.44,
+      "mouthY": 0.385,
+      "scale": 0.8,
+      "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.365,
+       0.515
+      ],
+      "eyeY": 0.305
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-tea-cups.png",
+     "x": 760,
+     "y": 560,
+     "h": 80,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "question"
+   ],
+   "camera": {
+    "preset": "medium",
+    "cx": 700,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "আবার শুনেই দৌড় দিলাম!",
+    "files": [
+     "013_puchu.wav"
+    ],
+    "dur": 2.18,
+    "index": 12
+   },
+   "sfx": [
+    {
+     "file": "sad-trombone.wav",
+     "at": 0.3,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 42.84,
+   "dur": 3.08,
+   "bg": "bg-gramer-rasta-new",
+   "actors": [
+    {
+     "img": "rasel-front",
+     "x": 380,
+     "y": 650,
+     "h": 470,
+     "anim": "sneak:500",
+     "emotion": "laughing",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "candidates/poses/rasel-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.33,
+      "scale": 0.9,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 800,
+     "y": 650,
+     "h": 320,
+     "anim": "idle",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-confused.png",
+     "mouthAnchor": {
+      "mouthX": 0.38,
+      "mouthY": 0.45,
+      "scale": 1.05,
+      "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.28,
+       0.48
+      ],
+      "eyeY": 0.32
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-kolshi-basket.png",
+     "x": 880,
+     "y": 620,
+     "h": 200,
+     "layer": "mid"
+    },
+    {
+     "img": "props/prop-bucket.png",
+     "x": 640,
+     "y": 620,
+     "h": 190,
+     "layer": "mid"
+    }
+   ],
+   "fx": [],
+   "camera": {
+    "preset": "medium",
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "rasel",
+    "text": "কলসিতে বড় মাছ লাফাচ্ছে!",
+    "files": [
+     "014_rasel.wav"
+    ],
+    "dur": 2.18,
+    "index": 13
+   },
+   "sfx": [
+    {
+     "file": "splash.wav",
+     "at": 0.6,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 45.92,
+   "dur": 3.08,
+   "bg": "bg-gramer-rasta-new",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 800,
+     "y": 650,
+     "h": 340,
+     "anim": "jump:700",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-happy.png",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
+    },
+    {
+     "img": "rasel-front",
+     "x": 420,
+     "y": 650,
+     "h": 470,
+     "anim": "laugh",
+     "emotion": "laughing",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "candidates/poses/rasel-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.33,
+      "scale": 0.9,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-bucket.png",
+     "x": 640,
+     "y": 620,
+     "h": 190,
+     "layer": "mid"
+    },
+    {
+     "img": "props/prop-kolshi-basket.png",
+     "x": 880,
+     "y": 620,
+     "h": 200,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "speed"
+   ],
+   "camera": {
+    "preset": "medium",
+    "cx": 640,
+    "cy": 350
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "মাছ! আজ ভাজি খাবো!",
+    "files": [
+     "015_puchu.wav"
+    ],
+    "dur": 2.18,
+    "index": 14
+   },
+   "sfx": [
+    {
+     "file": "boing.wav",
+     "at": 0.2,
+     "vol": 0.7
+    },
+    {
+     "file": "whoosh.wav",
+     "at": 0.5,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 49.0,
+   "dur": 3.08,
+   "bg": "bg-gramer-rasta-new",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 660,
+     "y": 650,
+     "h": 340,
+     "anim": "fall",
+     "emotion": "shocked",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-shocked.png",
+     "mouthAnchor": {
+      "mouthX": 0.42,
+      "mouthY": 0.47,
+      "scale": 0.7,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.34
+     }
+    },
+    {
+     "img": "arif-front",
+     "x": 960,
+     "y": 650,
+     "h": 450,
+     "anim": "shake",
+     "emotion": "shocked",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-shocked.png",
+     "mouthAnchor": {
+      "mouthX": 0.56,
+      "mouthY": 0.39,
+      "scale": 0.85,
+      "rot": 2
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.485,
+       0.635
+      ],
+      "eyeY": 0.31
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-bucket.png",
+     "x": 640,
+     "y": 620,
+     "h": 190,
+     "layer": "mid"
+    },
+    {
+     "img": "props/prop-kolshi-basket.png",
+     "x": 880,
+     "y": 620,
+     "h": 200,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "stars",
+    "mud"
+   ],
+   "camera": {
+    "preset": "shake",
+    "cx": 700,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "ওরে বাব্বাহ! শুধু পানি!",
+    "files": [
+     "016_puchu.wav"
+    ],
+    "dur": 2.18,
+    "index": 15
+   },
+   "sfx": [
+    {
+     "file": "splash2.wav",
+     "at": 0.2,
+     "vol": 0.7
+    },
+    {
+     "file": "bonk.wav",
+     "at": 0.7,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 52.08,
+   "dur": 3.5,
+   "bg": "bg-gramer-rasta-new",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 520,
+     "y": 650,
+     "h": 460,
+     "anim": "talk",
+     "emotion": "angry",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-angry.png",
+     "mouthless": true,
+     "pose": "arif-angry",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.41,
+      "scale": 1.15,
+      "rot": -3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.445,
+       0.595
+      ],
+      "eyeY": 0.33
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 860,
+     "y": 650,
+     "h": 320,
+     "anim": "shake",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-confused.png",
+     "mouthAnchor": {
+      "mouthX": 0.38,
+      "mouthY": 0.45,
+      "scale": 1.05,
+      "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.28,
+       0.48
+      ],
+      "eyeY": 0.32
+     }
+    },
+    {
+     "img": "rasel-front",
+     "x": 240,
+     "y": 650,
+     "h": 470,
+     "anim": "laugh",
+     "emotion": "laughing",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "candidates/poses/rasel-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.33,
+      "scale": 0.9,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-bucket.png",
+     "x": 640,
+     "y": 620,
+     "h": 190,
+     "layer": "mid"
+    }
+   ],
+   "fx": [],
+   "camera": {
+    "preset": "medium",
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "arif",
+    "text": "দেখে বিশ্বাস কর, শুনে নয়!",
+    "files": [
+     "017_arif.wav"
+    ],
+    "dur": 2.6,
+    "index": 16
+   },
+   "sfx": [
+    {
+     "file": "ding.wav",
+     "at": 0.8,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 55.58,
+   "dur": 3.8,
+   "bg": "bg-uthan-new",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 640,
+     "y": 650,
+     "h": 350,
+     "anim": "kabil",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-happy.png",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
+    },
+    {
+     "img": "arif-front",
+     "x": 340,
+     "y": 650,
+     "h": 450,
+     "anim": "idle",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-confused.png",
+     "mouthAnchor": {
+      "mouthX": 0.44,
+      "mouthY": 0.385,
+      "scale": 0.8,
+      "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.365,
+       0.515
+      ],
+      "eyeY": 0.305
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-hari-pot.png",
+     "x": 640,
+     "y": 430,
+     "h": 190,
+     "layer": "fg"
+    }
+   ],
+   "fx": [
+    "sparkle"
+   ],
+   "camera": {
+    "preset": "closeup",
+    "cx": 640,
+    "cy": 350
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "কান বন্ধ! কথা ঢুকবে না!",
+    "files": [
+     "018_puchu.wav"
+    ],
+    "dur": 2.6,
+    "index": 17
+   },
+   "sfx": [
+    {
+     "file": "bonk.wav",
+     "at": 0.2,
+     "vol": 0.7
+    },
+    {
+     "file": "pop.wav",
+     "at": 0.6,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 59.38,
+   "dur": 3.08,
+   "bg": "bg-uthan-new",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 420,
+     "y": 650,
+     "h": 460,
+     "anim": "wave",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-happy.png",
+     "mouthAnchor": {
+      "mouthX": 0.6,
+      "mouthY": 0.36,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.525,
+       0.675
+      ],
+      "eyeY": 0.28
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 760,
+     "y": 650,
+     "h": 350,
+     "anim": "idle",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-happy.png",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-hari-pot.png",
+     "x": 760,
+     "y": 440,
+     "h": 190,
+     "layer": "fg"
+    }
+   ],
+   "fx": [],
+   "camera": {
+    "preset": "medium",
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "arif",
+    "text": "পুচু! সত্যি মাছ এসেছে!",
+    "files": [
+     "019_arif.wav"
+    ],
+    "dur": 2.18,
+    "index": 18
+   },
+   "sfx": [
+    {
+     "file": "bell.wav",
+     "at": 0.3,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 62.46,
+   "dur": 3.5,
+   "bg": "bg-uthan-new",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 760,
+     "y": 650,
+     "h": 350,
+     "anim": "shake",
+     "emotion": "confused",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-confused.png",
+     "mouthAnchor": {
+      "mouthX": 0.38,
+      "mouthY": 0.45,
+      "scale": 1.05,
+      "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.28,
+       0.48
+      ],
+      "eyeY": 0.32
+     }
+    },
+    {
+     "img": "arif-front",
+     "x": 420,
+     "y": 650,
+     "h": 450,
+     "anim": "laugh",
+     "emotion": "laughing",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.62,
+      "mouthY": 0.365,
+      "scale": 1.1,
+      "rot": -2
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.545,
+       0.695
+      ],
+      "eyeY": 0.285
+     }
+    },
+    {
+     "img": "rasel-front",
+     "x": 1020,
+     "y": 650,
+     "h": 470,
+     "anim": "laugh",
+     "emotion": "laughing",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "candidates/poses/rasel-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.33,
+      "scale": 0.9,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-hari-pot.png",
+     "x": 760,
+     "y": 440,
+     "h": 190,
+     "layer": "fg"
+    }
+   ],
+   "fx": [
+    "question"
+   ],
+   "camera": {
+    "preset": "medium",
+    "cx": 700,
+    "cy": 360
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "কী বললি? শুনতে পাই না!",
+    "files": [
+     "020_puchu.wav"
+    ],
+    "dur": 2.6,
+    "index": 19
+   },
+   "sfx": [
+    {
+     "file": "horn.wav",
+     "at": 0.4,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 65.96,
+   "dur": 3.08,
+   "bg": "bg-uthan-new",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 640,
+     "y": 650,
+     "h": 350,
+     "anim": "jump:640",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-happy.png",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
+    },
+    {
+     "img": "arif-front",
+     "x": 340,
+     "y": 650,
+     "h": 450,
+     "anim": "laugh",
+     "emotion": "laughing",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.62,
+      "mouthY": 0.365,
+      "scale": 1.1,
+      "rot": -2
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.545,
+       0.695
+      ],
+      "eyeY": 0.285
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-hari-pot.png",
+     "x": 640,
+     "y": 640,
+     "h": 170,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "stars",
+    "sparkle"
+   ],
+   "camera": {
+    "preset": "medium",
+    "cx": 640,
+    "cy": 350
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "দেখে বিশ্বাস, শুনে নয়!",
+    "files": [
+     "021_puchu.wav"
+    ],
+    "dur": 2.18,
+    "index": 20
+   },
+   "sfx": [
+    {
+     "file": "crash.wav",
+     "at": 0.5,
+     "vol": 0.7
+    },
+    {
+     "file": "ding.wav",
+     "at": 0.9,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 69.04,
+   "dur": 4.42,
+   "bg": "bg-uthan-new",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 640,
+     "y": 650,
+     "h": 360,
+     "anim": "kabil",
+     "emotion": "laughing",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.68,
+      "mouthY": 0.45,
+      "scale": 1.0,
+      "rot": -3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.58,
+       0.78
+      ],
+      "eyeY": 0.32
+     }
+    },
+    {
+     "img": "arif-front",
+     "x": 340,
+     "y": 650,
+     "h": 450,
+     "anim": "laugh",
+     "emotion": "laughing",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-laughing.png",
+     "mouthAnchor": {
+      "mouthX": 0.62,
+      "mouthY": 0.365,
+      "scale": 1.1,
+      "rot": -2
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.545,
+       0.695
+      ],
+      "eyeY": 0.285
+     }
+    },
+    {
+     "img": "mini-front",
+     "x": 980,
+     "y": 650,
+     "h": 220,
+     "anim": "hop",
+     "emotion": "idle",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle",
+    "paw"
+   ],
+   "camera": {
+    "preset": "closeup",
+    "cx": 640,
+    "cy": 350
+   },
+   "hook": null,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "সোজাসুজি বুঝলে কি আর পুচু হতাম?!",
+    "files": [
+     "022_puchu.wav"
+    ],
+    "dur": 3.02,
+    "index": 21
+   },
+   "sfx": [
+    {
+     "file": "applause.wav",
+     "at": 0.5,
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 73.46,
+   "dur": 3.8,
+   "bg": "bg-uthan-new",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 480,
+     "y": 650,
+     "h": 450,
+     "anim": "wave",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/arif-happy.png",
+     "mouthAnchor": {
+      "mouthX": 0.6,
+      "mouthY": 0.36,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.525,
+       0.675
+      ],
+      "eyeY": 0.28
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 820,
+     "y": 650,
+     "h": 330,
+     "anim": "wave",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "expressionImg": "expressions/puchu-happy.png",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
+    },
+    {
+     "img": "mini-front",
+     "x": 1060,
+     "y": 650,
+     "h": 220,
+     "anim": "hop",
+     "emotion": "idle",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "camera": {
+    "preset": "wide",
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": "আবার দেখা হবে!",
+   "dialogue": {
+    "speaker": "arif",
+    "text": "লাইক দাও, আবার দেখা হবে!",
+    "files": [
+     "023_arif.wav"
+    ],
+    "dur": 2.6,
+    "index": 22
+   },
+   "sfx": [
+    {
+     "file": "sparkle.wav",
+     "at": 0.2,
+     "vol": 0.7
+    }
+   ]
+  }
+ ]
+}

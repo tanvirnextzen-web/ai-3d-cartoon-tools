@@ -1,6 +1,6 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
-import {actorWidth, blinkActive, charOf, contactShadow, followThroughOffset, mouthShapeForAmp, mouthShapeStyle, resolveActorPose, walkCycleFrame} from './pure';
+import {actorWidth, blinkActive, charOf, contactShadow, deriveEyeAnchor, followThroughOffset, mouthShapeForAmp, mouthShapeStyle, resolveActorPose, tailSway, walkCycleFrame} from './pure';
 import type {Actor, MouthShape} from './types';
 
 export {charOf, mouthShapeForAmp};
@@ -66,8 +66,11 @@ const Mouth: React.FC<{a: Actor; w: number; h: number; shape: MouthShape}> = ({a
 const Blink: React.FC<{a: Actor; w: number; h: number; tSec: number; seed: number}> = ({a, w, h, tSec, seed}) => {
   const f = FACE[charOf(a.img)];
   if (!f) return null;
-  const eyeX = a.eyeAnchor?.eyeX ?? f.ex;
-  const eyeY = a.eyeAnchor?.eyeY ?? f.ey;
+  // eyeY derive: explicit eyeAnchor wins; else derive from this pose's
+  // mouthAnchor (expression geometry), not the front-pose default.
+  const derived = deriveEyeAnchor(a.mouthAnchor, charOf(a.img), {eyeX: f.ex, eyeY: f.ey});
+  const eyeX = a.eyeAnchor?.eyeX ?? derived.eyeX;
+  const eyeY = a.eyeAnchor?.eyeY ?? derived.eyeY;
   if (!blinkActive(Math.round(tSec * 24), seed)) return null; // 2 frames / 72-96
   // Blueprint 1.4: eyes_closed overlay sprite (tools/make-eyes-closed.py),
   // aligned to the front pose canvas; CSS lids remain fallback for
@@ -176,6 +179,14 @@ export const CharacterRig: React.FC<{
             WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 9%, transparent 17%)',
             maskImage: 'linear-gradient(to bottom, black 0%, black 9%, transparent 17%)'}} />
         )}
+        {charOf(a.img) === 'puchu' && (() => { const ts = tailSway(tSec, a.anim || 'idle'); return (
+          <Img src={staticFile(src)} style={{position: 'absolute', left: 0, top: 0,
+            width: '100%', height: '100%', objectFit: 'contain',
+            transform: `translate(${ts.dx}px, 0px) rotate(${ts.rot}deg)`,
+            transformOrigin: '76% 90%',
+            WebkitMaskImage: 'radial-gradient(ellipse 34% 42% at 86% 74%, black 55%, transparent 78%)',
+            maskImage: 'radial-gradient(ellipse 34% 42% at 86% 74%, black 55%, transparent 78%)'}} />
+        ); })()}
         {a.speaking && <Mouth a={a} w={w} h={h} shape={shape} />}
         <Blink a={a} w={w} h={h} tSec={tSec} seed={seed} />
       </div>

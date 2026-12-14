@@ -66,6 +66,9 @@ export interface Prop {
   layer?: 'mid' | 'fg'; // fg renders in front of actors (3-layer depth)
   /** Bind prop to an actor's hand anchor instead of floating at x/y. */
   handAnchor?: {actorIndex: number; handX: number; handY: number; offsetX?: number; offsetY?: number; rot?: number};
+  /** Grip point (fraction of prop image) pinned to the hand + image aspect
+   *  (w/h). Defaults from pure.PROP_GRIPS (bat handle top-right). */
+  gripX?: number; gripY?: number; aspect?: number;
 }
 
 export interface Dialogue {

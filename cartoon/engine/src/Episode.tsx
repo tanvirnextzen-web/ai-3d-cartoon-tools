@@ -4,7 +4,7 @@ import {resolveCamera} from './Camera';
 import {CharacterRig} from './CharacterRig';
 import {Fx} from './Fx';
 import {Stage} from './Stage';
-import {animatedHandAnchorPos, dialogueAmp, isSubtitleVisible, subtitleProgress} from './pure';
+import {animatedHandAnchorPos, dialogueAmp, isSubtitleVisible, propGripTopLeft, subtitleProgress} from './pure';
 import {Subtitle} from './Subtitle';
 import type {Actor, EpisodeProps, Prop} from './types';
 
@@ -18,18 +18,22 @@ const PropView: React.FC<{pr: Prop; tSec: number; fg?: boolean; actors?: Actor[]
     ? animatedHandAnchorPos(actors[pr.handAnchor.actorIndex], pr.handAnchor, local, dur, tSec, amp, stageWidth) : null;
   const cx = bound ? bound.x : pr.x;
   const cy = bound ? bound.y : pr.y;
+  // Bat grip tune: pin the prop's grip point (bat handle) on the hand and
+  // rotate about it, instead of centring the whole image on the fist.
+  const grip = bound ? propGripTopLeft(cx, cy, pr.h, pr.img, pr.gripX, pr.gripY, pr.aspect) : null;
   return (
     <Img
       src={staticFile(pr.img)}
       style={{
         position: 'absolute',
-        left: cx - pr.h * (fg ? 0.45 : 0.4),
-        top: cy - pr.h / 2 + (pr.anim === 'float' && !bound ? Math.sin(tSec * 30 / 8) * 8 : 0),
+        left: grip ? grip.left : cx - pr.h * (fg ? 0.45 : 0.4),
+        top: (grip ? grip.top : cy - pr.h / 2) + (pr.anim === 'float' && !bound ? Math.sin(tSec * 30 / 8) * 8 : 0),
         height: pr.h,
+        width: grip ? grip.width : undefined,
         objectFit: 'contain',
         zIndex: bound ? 5 : undefined,
         transform: bound ? `rotate(${bound.rot}deg)` : undefined,
-        transformOrigin: '50% 50%',
+        transformOrigin: grip ? `${grip.originX}% ${grip.originY}%` : '50% 50%',
       }}
     />
   );

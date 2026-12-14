@@ -275,3 +275,59 @@ export function mouthShapeStyle(shape: string) {
   };
   return table[shape] ?? table.X;
 }
+
+/** Eye anchor derived from a pose's mouth anchor (validated smoothness):
+ *  anchors.json eyeY is pixel-measured where present; when a shot only
+ *  carries mouthAnchor, derive eyeY = mouthY - per-character gap measured
+ *  across anchors.json poses (arif .08, puchu .13, rasel .065, karim .05)
+ *  instead of falling back to the front-pose FACE default, which put lids
+ *  on the forehead/nose on expression poses. */
+export const EYE_MOUTH_GAP: Record<string, number> = {
+  arif: 0.08, puchu: 0.13, rasel: 0.065, 'karim-chacha': 0.05,
+};
+export function deriveEyeY(mouthY: number, char: string): number {
+  const gap = EYE_MOUTH_GAP[char] ?? 0.08;
+  return Math.min(0.6, Math.max(0.05, mouthY - gap));
+}
+export function deriveEyeAnchor(
+  mouthAnchor: {mouthX: number; mouthY: number} | undefined,
+  char: string,
+  fallback: {eyeX: number[]; eyeY: number},
+): {eyeX: number[]; eyeY: number} {
+  if (!mouthAnchor) return fallback;
+  const spread = char === 'puchu' ? 0.1 : 0.075;
+  return {eyeX: [mouthAnchor.mouthX - spread, mouthAnchor.mouthX + spread],
+          eyeY: deriveEyeY(mouthAnchor.mouthY, char)};
+}
+
+/** Puchu tail secondary motion: clipped tail layer sways with lag behind
+ *  body motion; amplitude grows on walk/run/jump, gentle idle wag. */
+export function tailSway(tSec: number, anim = 'idle'): {rot: number; dx: number} {
+  const active = /^(walk|run|sneak|jump)/.test(anim);
+  const amp = anim.startsWith('run') ? 9 : active ? 6.5 : 3.5;
+  const speed = anim.startsWith('run') ? 7.5 : active ? 5.5 : 3.2;
+  const ph = tSec * speed - 0.45; // lag behind body
+  return {rot: Math.sin(ph) * amp, dx: Math.sin(ph) * amp * 0.35};
+}
+
+/** Prop grip point (fraction of prop image) that must land on the hand.
+ *  Cricket bat art: handle grip top-right ~(0.86,0.16), blade down-left,
+ *  aspect 900/757. Old PropView centred the image on the hand, so the
+ *  handle floated ~0.36w right / 0.34h above the fist (grip approximate). */
+export const PROP_GRIPS: Record<string, {gripX: number; gripY: number; aspect: number}> = {
+  'props/prop-cricket-bat.png': {gripX: 0.86, gripY: 0.16, aspect: 900 / 757},
+  'props/prop-red-ball.png': {gripX: 0.5, gripY: 0.5, aspect: 1},
+  'props/prop-white-ball.png': {gripX: 0.5, gripY: 0.5, aspect: 1},
+};
+export function propGrip(img: string, gripX?: number, gripY?: number, aspect?: number) {
+  const g = PROP_GRIPS[img] ?? {gripX: 0.5, gripY: 0.5, aspect: 0.8};
+  return {gripX: gripX ?? g.gripX, gripY: gripY ?? g.gripY, aspect: aspect ?? g.aspect};
+}
+/** Top-left for a hand-bound prop so its grip point sits on (cx,cy). */
+export function propGripTopLeft(cx: number, cy: number, h: number, img: string,
+  gripX?: number, gripY?: number, aspect?: number) {
+  const g = propGrip(img, gripX, gripY, aspect);
+  const w = h * g.aspect;
+  return {left: cx - g.gripX * w, top: cy - g.gripY * h, width: w,
+          originX: g.gripX * 100, originY: g.gripY * 100};
+}
