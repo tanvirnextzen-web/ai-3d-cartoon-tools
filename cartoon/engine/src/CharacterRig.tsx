@@ -24,7 +24,7 @@ const Mouth: React.FC<{a: Actor; w: number; h: number; shape: MouthShape}> = ({a
   // Sprite swap when a phoneme mouth pack is supplied for this actor.
   const sprite = a.mouthImgs?.[shape] ?? a.mouthImgs?.X;
   if (sprite) {
-    const mw = w * f.mw * 1.6;
+    const mw = w * f.mw * 0.95;
     return (
       <Img
         src={staticFile(sprite)}
@@ -59,6 +59,17 @@ const Blink: React.FC<{a: Actor; w: number; h: number; tSec: number; seed: numbe
   const f = FACE[charOf(a.img)];
   if (!f || !a.img.endsWith('-front')) return null;
   if (!blinkActive(Math.round(tSec * 24), seed)) return null; // 2 frames / 72-96
+  // Blueprint 1.4: eyes_closed overlay sprite (tools/make-eyes-closed.py),
+  // aligned to the front pose canvas; CSS lids remain fallback for
+  // expression poses whose geometry differs.
+  if (!a.expressionImg) {
+    return (
+      <Img
+        src={staticFile(`eyes/${charOf(a.img)}-eyes-closed.png`)}
+        style={{position: 'absolute', left: 0, top: 0, width: w, height: h, objectFit: 'contain'}}
+      />
+    );
+  }
   return (
     <>
       {f.ex.map((ex, i) => (

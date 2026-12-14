@@ -62,9 +62,9 @@ Rule: "Verified sob gulo task Neo" — [x] only with evidence below (file/test/c
 | 1.1 Lock model sheets | [x] | 14 model-sheet files: characters/profile/*/model-sheet.webp (9) + backgrounds/props/branding/subtitles/effects; puchur-ulta-bujh-locked-images.zip |
 | 1.2 Clean cutouts | [x] | assets-library/characters 46 PNG, props+effects+backgrounds 46 PNG, transparent, no runtime crop |
 | 1.3 Mouthless base + per-pose anchors.json | [x] | tools/make-mouthless.py -> assets-library/mouthless/ 24 PNG (arif/puchu/rasel/karim x front+5 expr) + assets-library/characters/anchors.json (mouthX/mouthY/scale/rot/handX/handY per pose); contact-sheet visually checked, anchors grid-verified (arif-front .335, puchu-front .43). Limit: PIL patch, not inpainted art |
-| 1.4 Mouth A-E/X + eyes_closed | [~] | assets-library/mouths/ 24 PNG (4 chars x A,B,C,D,E,X) [x]; eyes_closed overlay PNG nai — blink CSS lid + blinkActive() 2f/72-96f in CharacterRig/pure.ts, expression *-blink.png 4 ta ache |
-| 1.5 Rasel expressions + 3-frame walk/run | [ ] | Rasel/karim expression = same front pose + FX overlay (music note/?/!) — TRUE angry/laughing/shocked sheet lagbe (generated art). Walk frames: puchu/mini/bhulu move-1..4 ache, arif/rasel/karim walk pose nai — generated art lagbe. Engine walkFrames swap ready (walkCycleFrame, test pass) |
-| 1.6 Layered BG + real audio | [~] | backgrounds 8 + fg-*.png 6 plates [x]; sfx 34 WAV (32 SFX + 2 BGM) — BGM target 4-5, aro 2-3 BGM lagbe |
+| 1.4 Mouth A-E/X + eyes_closed | [x] | mouths/ 24 PNG + eyes/{arif,puchu,rasel,karim-chacha}-eyes-closed.png (tools/make-eyes-closed.py, contact-sheet-blink.jpg verified); CharacterRig Blink renders sprite on front pose, CSS fallback on expression poses |
+| 1.5 Rasel expressions + 3-frame walk/run | [x] candidate, lock pending | Generated sheets from locked model sheets -> rembg cutouts assets-library/candidates/poses/ 21 PNG: rasel+karim 6 true expressions each (angry/laughing/shocked/confused/happy/teasing-or-worried, no FX overlay) + arif/rasel/karim 3-frame walk; mouthless+anchors updated (26 poses, anchor contact sheet verified). Limit: generator gave stride variants only — rasel/karim walk-2 = locked side pose (passing), no opposite-leg stride. Show/lock: candidates/README.md, locked refs untouched |
+| 1.6 Layered BG + real audio | [x] | backgrounds 8 + fg plates 6; sfx 37 WAV = 32 SFX/ambience + 5 BGM (quirky-loop, comedy-sting, pizzicato-loop 28.8s CC0, chase 49.3s CC-BY credit in SOURCES.md, happy-ukulele-loop 29.4s CC0) |
 | 2.1 Shared engine/ refactor | [x] | engine/src/{Stage,Camera,CharacterRig,Subtitle,Fx,Episode,Root,pure,types}.tsx/ts; episode = shot-list.json only |
 | 2.2 CharacterRig pro-motion | [x] | jumpPhysics anticipation(.85/1.12)->arc(-4ht(1-t),1.12/.90)->landing(.82/1.15), walkCycleFrame+walkBounce, blinkActive, breathingScale 1.0-1.02, contactShadow opacity .25 blur4, transformOrigin 50% 100%, mouthless+mouthAnchor — pure.ts, 10 new unit tests pass |
 | 2.3 Stage/Camera + safe margin + hand-anchor | [x] | Stage 3-layer parallax; Camera wide/medium/closeup/pan/shake + cx clamp 10-90%; CharacterRig clampSafeX 10-90%; Prop.handAnchor -> handAnchorPos (Episode PropView), tests pass |
@@ -76,12 +76,10 @@ Rule: "Verified sob gulo task Neo" — [x] only with evidence below (file/test/c
 | 4.2 Validator incl. anchors | [x] | tools/validate-shotlist.py: anchors.json entry, mouthless file, walkFrames, handAnchor index, safe-margin warn; yt03 PASS 27 shots 0 warn; yt02 PASS 26 shots 13 anchor warns (teasing/excited/etc pose anchor nai) |
 | 5.1 Fast render.mjs | [x] | engine/render.mjs concurrency=50% cores, gl=angle, crf20 (hardware-accel incompatible w/ crf, noted in code) |
 | 5.2 One-command + QA preview | [x] | tools/make-episode.mjs, npm run make-episode; --scale=0.5 preview |
-| 5.3 Pilot yt04 benchmark vs yt03 | [ ] | yt04 episode ekhono banano hoyni — next episode ei engine e render kore side-by-side verify korte hobe |
-| Unit tests | [x] | tools/tests pytest: 231 passed (221 ager + 10 blueprint physics/anchor/safe-margin/hand/shadow) |
+| 5.3 Pilot yt04 benchmark vs yt03 | [x] | yt03 story re-rendered through completed engine (same audio, no new TTS): episodes/yt04-pilot/yt04-pilot-final.mp4 134.36s 960x540 (full-res 1280x720 render on InstaBox 303s, /data/cartoon/yt04-video-only.mp4); validator PASS 27 shots 0 warn; side-by-side stills compare-side-by-side-{1,2}.jpg @1.2/3/5/25/55/131s prove Rasel true laughing pose, walk cycle, Karim cameo, hand-anchored bat/ball. Limits: bat/ball anchor approximate, Rasel jump still crops at frame top (camera), mouthless patch visible in closeup, pilot is benchmark not new story |
+| Unit tests | [x] | tools/tests pytest: 234 passed (231 + 3 blueprint asset tests: eyes/candidate poses/BGM count+sources) |
 
-### Remaining exact needs (generated art / content, code ready)
-1. Rasel + Karim Chacha true expression sheets (angry/laughing/shocked/confused, music-note/?/! chara) — tarpor make-mouthless.py rerun.
-2. Arif/Rasel/Karim 3-frame walk/run poses (left_step/mid_pass/right_step).
-3. Aro 2-3 BGM WAV (ekhon 2, target 4-5).
-4. eyes_closed overlay PNG per character (ekhon CSS blink).
-5. yt04 pilot render + yt03 side-by-side (5.3), "ডিম পাড়বি" phonetic re-gen yt03 fix chaile.
+### Remaining exact needs
+1. Tanvir lock decision on candidate poses (assets-library/candidates/) — on lock, install over expressions/ + walk frames.
+2. True opposite-leg walk stride art (generator limitation, see 1.5).
+3. New yt04 story + TTS voices (pilot was yt03-story benchmark), "ডিম পাড়বি" phonetic re-gen if wanted.

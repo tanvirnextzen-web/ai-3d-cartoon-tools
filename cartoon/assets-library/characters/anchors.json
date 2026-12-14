@@ -185,72 +185,100 @@
   },
   "rasel-angry": {
    "mouthX": 0.5,
-   "mouthY": 0.37,
-   "scale": 1.0,
+   "mouthY": 0.34,
+   "scale": 0.9,
    "rot": 0,
-   "handX": 0.82,
-   "handY": 0.58,
+   "handX": 0.88,
+   "handY": 0.42,
    "mouthless": "mouthless/rasel-angry.png",
-   "source": "expressions/rasel-angry.png",
+   "source": "candidates/poses/rasel-angry.png",
    "size": [
-    442,
-    822
+    326,
+    588
    ]
   },
   "rasel-confused": {
-   "mouthX": 0.5,
+   "mouthX": 0.52,
    "mouthY": 0.37,
-   "scale": 1.0,
+   "scale": 0.8,
    "rot": 0,
    "handX": 0.82,
-   "handY": 0.58,
+   "handY": 0.3,
    "mouthless": "mouthless/rasel-confused.png",
-   "source": "expressions/rasel-confused.png",
+   "source": "candidates/poses/rasel-confused.png",
    "size": [
-    442,
-    822
+    313,
+    584
    ]
   },
   "rasel-happy": {
-   "mouthX": 0.5,
-   "mouthY": 0.37,
-   "scale": 1.0,
+   "mouthX": 0.52,
+   "mouthY": 0.345,
+   "scale": 0.85,
    "rot": 0,
-   "handX": 0.82,
-   "handY": 0.58,
+   "handX": 0.18,
+   "handY": 0.12,
    "mouthless": "mouthless/rasel-happy.png",
-   "source": "expressions/rasel-happy.png",
+   "source": "candidates/poses/rasel-happy.png",
    "size": [
-    442,
-    822
+    351,
+    581
    ]
   },
   "rasel-laughing": {
    "mouthX": 0.5,
-   "mouthY": 0.37,
-   "scale": 1.0,
+   "mouthY": 0.33,
+   "scale": 0.9,
    "rot": 0,
-   "handX": 0.82,
-   "handY": 0.58,
+   "handX": 0.8,
+   "handY": 0.48,
    "mouthless": "mouthless/rasel-laughing.png",
-   "source": "expressions/rasel-laughing.png",
+   "source": "candidates/poses/rasel-laughing.png",
    "size": [
-    442,
-    822
+    318,
+    591
    ]
   },
   "rasel-shocked": {
    "mouthX": 0.5,
-   "mouthY": 0.37,
-   "scale": 1.0,
+   "mouthY": 0.345,
+   "scale": 0.7,
    "rot": 0,
-   "handX": 0.82,
-   "handY": 0.58,
+   "handX": 0.78,
+   "handY": 0.32,
    "mouthless": "mouthless/rasel-shocked.png",
-   "source": "expressions/rasel-shocked.png",
+   "source": "candidates/poses/rasel-shocked.png",
    "size": [
-    442,
-    822
+    305,
+    590
+   ]
+  },
+  "rasel-teasing": {
+   "mouthX": 0.42,
+   "mouthY": 0.345,
+   "scale": 0.7,
+   "rot": 0,
+   "handX": 0.95,
+   "handY": 0.42,
+   "mouthless": "mouthless/rasel-teasing.png",
+   "source": "candidates/poses/rasel-teasing.png",
+   "size": [
+    432,
+    583
+   ]
+  },
+  "karim-chacha-worried": {
+   "mouthX": 0.55,
+   "mouthY": 0.3,
+   "scale": 0.75,
+   "rot": 0,
+   "handX": 0.88,
+   "handY": 0.62,
+   "mouthless": "mouthless/karim-chacha-worried.png",
+   "source": "candidates/poses/karim-chacha-worried.png",
+   "size": [
+    371,
+    595
    ]
   },
   "karim-chacha-front": {
@@ -268,73 +296,73 @@
    ]
   },
   "karim-chacha-angry": {
-   "mouthX": 0.5,
-   "mouthY": 0.355,
-   "scale": 0.9,
+   "mouthX": 0.42,
+   "mouthY": 0.27,
+   "scale": 0.65,
    "rot": 0,
-   "handX": 0.84,
-   "handY": 0.65,
+   "handX": 0.95,
+   "handY": 0.3,
    "mouthless": "mouthless/karim-chacha-angry.png",
-   "source": "expressions/karim-chacha-angry.png",
+   "source": "candidates/poses/karim-chacha-angry.png",
    "size": [
-    550,
-    894
+    503,
+    591
    ]
   },
   "karim-chacha-confused": {
-   "mouthX": 0.5,
-   "mouthY": 0.355,
-   "scale": 0.9,
+   "mouthX": 0.55,
+   "mouthY": 0.31,
+   "scale": 0.8,
    "rot": 0,
-   "handX": 0.84,
-   "handY": 0.65,
+   "handX": 0.85,
+   "handY": 0.62,
    "mouthless": "mouthless/karim-chacha-confused.png",
-   "source": "expressions/karim-chacha-confused.png",
+   "source": "candidates/poses/karim-chacha-confused.png",
    "size": [
-    550,
-    894
+    351,
+    595
    ]
   },
   "karim-chacha-happy": {
    "mouthX": 0.5,
-   "mouthY": 0.355,
-   "scale": 0.9,
+   "mouthY": 0.27,
+   "scale": 0.6,
    "rot": 0,
-   "handX": 0.84,
-   "handY": 0.65,
+   "handX": 0.95,
+   "handY": 0.48,
    "mouthless": "mouthless/karim-chacha-happy.png",
-   "source": "expressions/karim-chacha-happy.png",
+   "source": "candidates/poses/karim-chacha-happy.png",
    "size": [
-    550,
-    894
+    604,
+    591
    ]
   },
   "karim-chacha-laughing": {
-   "mouthX": 0.5,
-   "mouthY": 0.355,
-   "scale": 0.9,
+   "mouthX": 0.52,
+   "mouthY": 0.28,
+   "scale": 0.85,
    "rot": 0,
-   "handX": 0.84,
-   "handY": 0.65,
+   "handX": 0.82,
+   "handY": 0.5,
    "mouthless": "mouthless/karim-chacha-laughing.png",
-   "source": "expressions/karim-chacha-laughing.png",
+   "source": "candidates/poses/karim-chacha-laughing.png",
    "size": [
-    550,
-    894
+    314,
+    597
    ]
   },
   "karim-chacha-shocked": {
    "mouthX": 0.5,
-   "mouthY": 0.355,
-   "scale": 0.9,
+   "mouthY": 0.295,
+   "scale": 0.75,
    "rot": 0,
-   "handX": 0.84,
-   "handY": 0.65,
+   "handX": 0.85,
+   "handY": 0.2,
    "mouthless": "mouthless/karim-chacha-shocked.png",
-   "source": "expressions/karim-chacha-shocked.png",
+   "source": "candidates/poses/karim-chacha-shocked.png",
    "size": [
-    550,
-    894
+    383,
+    593
    ]
   }
  }
