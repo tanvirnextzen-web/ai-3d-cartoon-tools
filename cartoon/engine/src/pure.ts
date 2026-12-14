@@ -130,3 +130,148 @@ export function poseAnchor(anchors: Record<string, PoseAnchor>, poseKey: string)
   const char = poseKey.replace(/-(front|angry|confused|happy|laughing|shocked|idle|left|right|back)$/, '');
   return anchors[`${char}-front`] ?? null;
 }
+
+/** Sprite width from height, shared by rig + prop anchor (single source). */
+export function actorWidth(a: {img: string; h: number}): number {
+  return a.h * (a.img.includes('-move-') ? 1.45
+    : a.img.includes('puchu') || a.img.includes('mini') ? 0.72 : 0.52);
+}
+/** Deterministic damped spring 0->1 (analytic), replaces Remotion spring()
+ *  in the rig so PropView can compute the IDENTICAL pose in pure code. */
+export function springValue(tSec: number, damping = 9, mass = 0.55, stiffness = 190): number {
+  if (tSec <= 0) return 0;
+  const w0 = Math.sqrt(stiffness / mass);
+  const zeta = damping / (2 * Math.sqrt(stiffness * mass));
+  if (zeta >= 1) return 1 - Math.exp(-w0 * tSec) * (1 + w0 * tSec);
+  const wd = w0 * Math.sqrt(1 - zeta * zeta);
+  return 1 - Math.exp(-zeta * w0 * tSec) *
+    (Math.cos(wd * tSec) + (zeta * w0 / wd) * Math.sin(wd * tSec));
+}
+/** Walk travel fraction: 10% anticipation wind-up (steps back), eased
+ *  travel, overshoot past target then settle back in the last 10%. */
+export function walkProgress(p: number): number {
+  const t = Math.min(1, Math.max(0, p));
+  if (t < 0.1) return -0.035 * Math.sin((t / 0.1) * Math.PI * 0.5);
+  if (t > 0.9) { const k = (t - 0.9) / 0.1; return 1 + 0.022 * Math.sin(k * Math.PI); }
+  const u = (t - 0.1) / 0.8;
+  return -0.035 + 1.035 * (u * u * (3 - 2 * u));
+}
+export interface ActorPose {x: number; y: number; rot: number; sx: number; sy: number; groundY: number}
+/**
+ * THE shared actor pose resolver (iteration 2). CharacterRig renders the
+ * sprite with this; PropView's animatedHandAnchorPos uses the same call,
+ * so a hand-bound prop tracks walk/jump/hop exactly — no static-x/y lag
+ * (Gemini-missed gap #1, verified: old PropView passed raw actor x/y).
+ * Includes pop-in spring + jump-landing spring so prop and body agree.
+ */
+export function resolveActorPose(
+  a: {img: string; x: number; y: number; h: number; anim?: string; flip?: number | boolean; speaking?: boolean; groundY?: number},
+  local: number, dur: number, tSec: number, amp = 0, stageWidth = 1280,
+): ActorPose {
+  const f30 = tSec * 30;
+  let x = a.x; let y = a.y; let rot = 0;
+  let sx = a.flip ? -1 : 1; let sy = 1;
+  const p = dur > 0 ? Math.min(1, Math.max(0, local / dur)) : 0;
+  const ease = (v: number) => v * v * (3 - 2 * v);
+  const anim = a.anim || 'idle';
+  const br = breathingScale(tSec);
+  sy *= br.scaleY; sx *= br.scaleX;
+  if (/^(walk|run|sneak):/.test(anim)) {
+    const x1 = parseFloat(anim.split(':')[1]);
+    const run = anim.startsWith('run');
+    x = a.x + (x1 - a.x) * walkProgress(p);
+    const sp = run ? 5 : anim.startsWith('sneak') ? 9 : 7;
+    if (p >= 0.1) y += walkBounce(tSec, run);
+    else { sy *= 1 - 0.07 * Math.sin((p / 0.1) * Math.PI * 0.5); } // wind-up crouch
+    rot = (p < 0.1 ? -walkLean(run, x1 - a.x) * 0.6 : walkLean(run, x1 - a.x))
+      + Math.sin((f30 / sp) * Math.PI) * 1.5;
+    if (anim.startsWith('sneak')) { sy *= 0.88; rot += 4; }
+  } else if (anim.startsWith('jump:')) {
+    const x1 = parseFloat(anim.split(':')[1]);
+    const jp = jumpPhysics(p, 135);
+    x = a.x + (x1 - a.x) * ease(p);
+    y += jp.offsetY; sx *= jp.scaleX; sy *= jp.scaleY;
+    rot = jp.phase === 'airborne' ? -6 : 0;
+  } else if (anim === 'hop') {
+    y -= Math.abs(Math.sin((f30 / 9) * Math.PI)) * 26;
+    sy *= 1 + Math.sin((f30 / 9) * Math.PI) * 0.03;
+  } else if (anim === 'shake') {
+    x += Math.sin(f30 * 1.7) * 3; rot = Math.sin(f30 * 1.7) * 1.6;
+  } else if (anim === 'kabil') {
+    sy *= 1 + Math.sin(f30 / 11) * 0.025; rot = Math.sin(f30 / 11) * 2.2;
+    y -= Math.abs(Math.sin(f30 / 11)) * 6;
+  } else if (anim === 'laugh') {
+    y -= Math.abs(Math.sin((f30 / 6) * Math.PI)) * 14;
+    rot = Math.sin((f30 / 6) * Math.PI) * 4;
+  } else if (anim === 'fall') {
+    const fp = ease(Math.min(1, p * 1.6));
+    rot = fp * -72; y += fp * 40; x += fp * 60;
+  } else if (anim === 'crouch') {
+    sy *= 0.82;
+  } else if (anim === 'wave') {
+    rot = Math.sin(f30 / 8) * 3;
+  } else if (anim === 'fist') {
+    y -= Math.abs(Math.sin(f30 / 10)) * 8;
+  } else if (anim === 'facepalm') {
+    rot = 5 + Math.sin(f30 / 16) * 1.5;
+  } else if (anim === 'talk') {
+    y += talkHeadBob(amp) - Math.abs(Math.sin(f30 / 7)) * 2;
+  }
+  if (a.speaking && anim !== 'talk') y += talkHeadBob(amp);
+  // Pop-in spring squash (was Remotion spring in rig only -> prop desync).
+  const pop = springValue(local, 9, 0.55, 190);
+  sy *= 0.94 + 0.06 * pop; sx *= 1.04 - 0.04 * pop;
+  if (anim.startsWith('jump:') && dur > 0 && local > dur * 0.87) {
+    const land = springValue(local - dur * 0.87, 7, 0.6, 220);
+    sy *= 1 - 0.1 * (1 - land); sx *= 1 + 0.08 * (1 - land);
+  }
+  return {x: clampSafeX(x, stageWidth), y, rot, sx, sy, groundY: a.groundY ?? a.y};
+}
+/** Hand anchor in stage space for the ANIMATED pose: hand point rotated/
+ *  scaled about the feet-centre origin exactly like the sprite transform. */
+export function animatedHandAnchorPos(
+  a: {img: string; x: number; y: number; h: number; anim?: string; flip?: number | boolean; speaking?: boolean; groundY?: number},
+  hand: {handX: number; handY: number; offsetX?: number; offsetY?: number; rot?: number},
+  local: number, dur: number, tSec: number, amp = 0, stageWidth = 1280,
+) {
+  const pose = resolveActorPose(a, local, dur, tSec, amp, stageWidth);
+  const w = actorWidth(a);
+  const dx = (hand.handX - 0.5) * w * pose.sx;
+  const dy = (-a.h + hand.handY * a.h) * pose.sy;
+  const r = (pose.rot * Math.PI) / 180;
+  const dir = a.flip ? -1 : 1;
+  return {
+    x: pose.x + dx * Math.cos(r) - dy * Math.sin(r) + (hand.offsetX ?? 0) * dir,
+    y: pose.y + dx * Math.sin(r) + dy * Math.cos(r) + (hand.offsetY ?? 0),
+    rot: (hand.rot ?? 0) * dir + pose.rot,
+  };
+}
+/** Follow-through lag offset: where the pose was `lagSec` ago vs now,
+ *  capped so a clipped hair/ear/tail layer trails without ghosting. */
+export function followThroughOffset(
+  a: Parameters<typeof resolveActorPose>[0], local: number, dur: number,
+  tSec: number, amp = 0, stageWidth = 1280, lagSec = 0.125, cap = 7,
+) {
+  const now = resolveActorPose(a, local, dur, tSec, amp, stageWidth);
+  const past = resolveActorPose(a, Math.max(0, local - lagSec), dur, Math.max(0, tSec - lagSec), amp, stageWidth);
+  const clamp = (v: number) => Math.max(-cap, Math.min(cap, v));
+  return {dx: clamp(past.x - now.x), dy: clamp(past.y - now.y),
+          drot: Math.max(-3, Math.min(3, past.rot - now.rot))};
+}
+/** Cartoon CSS mouth geometry per phoneme: width scale, openness (frac of
+ *  sprite h), teeth strip + tongue visibility. Dark inside, white teeth
+ *  on top, pink tongue at bottom — TV-cartoon mouth, not a flat oval. */
+export function mouthShapeStyle(shape: string) {
+  const table: Record<string, {widthScale: number; open: number; teeth: number; tongue: number}> = {
+    X: {widthScale: 0.55, open: 0, teeth: 0, tongue: 0},
+    A: {widthScale: 0.8, open: 0.006, teeth: 0.3, tongue: 0},
+    B: {widthScale: 0.95, open: 0.02, teeth: 0.45, tongue: 0.15},
+    C: {widthScale: 1, open: 0.042, teeth: 0.32, tongue: 0.4},
+    D: {widthScale: 0.78, open: 0.052, teeth: 0.22, tongue: 0.5},
+    E: {widthScale: 0.62, open: 0.034, teeth: 0.25, tongue: 0.3},
+    F: {widthScale: 0.55, open: 0.024, teeth: 0.5, tongue: 0.1},
+    G: {widthScale: 1.05, open: 0.026, teeth: 0.7, tongue: 0.05},
+    H: {widthScale: 0.9, open: 0.045, teeth: 0.18, tongue: 0.65},
+  };
+  return table[shape] ?? table.X;
+}

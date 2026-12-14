@@ -253,3 +253,69 @@ def test_hand_anchor_rot_and_flip(pure):
     assert p["rot"] == -25
     pf = pure("handAnchorPos", {**a, "flip": 1}, {"handX": .85, "handY": .55, "rot": -25})
     assert pf["rot"] == 25
+
+# ------------------------------------------- iteration 2 (2026-12-14)
+def test_walk_progress_anticipation_and_overshoot(pure):
+    assert pure("walkProgress", 0) == 0
+    assert pure("walkProgress", 0.05) < 0          # wind-up steps back
+    assert abs(pure("walkProgress", 0.1) + 0.035) < 1e-9
+    assert pure("walkProgress", 0.95) > 1          # overshoot
+    assert abs(pure("walkProgress", 1) - 1) < 1e-9  # settle on target
+
+def test_spring_value_overshoots_and_settles(pure):
+    assert pure("springValue", 0) == 0
+    assert max(pure("springValue", t / 100) for t in range(1, 60)) > 1
+    assert abs(pure("springValue", 3) - 1) < 0.01
+
+def test_resolve_actor_pose_walk_anticipation(pure):
+    a = {"img": "arif-front", "x": 220, "y": 650, "h": 470, "anim": "walk:560"}
+    wind = pure("resolveActorPose", a, 0.2, 4, 0.2)   # p=0.05 wind-up
+    assert wind["x"] < 220 and wind["sy"] < 1
+    mid = pure("resolveActorPose", a, 2, 4, 2)
+    assert 220 < mid["x"] < 560
+    over = pure("resolveActorPose", a, 3.8, 4, 3.8)   # p=0.95 overshoot
+    assert over["x"] > 560
+    end = pure("resolveActorPose", a, 4, 4, 4)
+    assert abs(end["x"] - 560) < 1
+
+def test_animated_hand_anchor_tracks_walk_and_jump(pure):
+    hand = {"handX": 0.85, "handY": 0.55, "offsetX": 12, "offsetY": -35, "rot": -25}
+    walker = {"img": "arif-front", "x": 220, "y": 650, "h": 470, "anim": "walk:560"}
+    p0 = pure("animatedHandAnchorPos", walker, hand, 0.4, 4, 0.4)
+    p1 = pure("animatedHandAnchorPos", walker, hand, 2, 4, 2)
+    p2 = pure("animatedHandAnchorPos", walker, hand, 4, 4, 4)
+    assert p0["x"] < p1["x"] < p2["x"]               # prop travels with actor
+    jumper = {"img": "rasel-front", "x": 640, "y": 650, "h": 470, "anim": "jump:640"}
+    ground = pure("animatedHandAnchorPos", jumper, hand, 0, 2, 0)
+    air = pure("animatedHandAnchorPos", jumper, hand, 1, 2, 1)
+    assert air["y"] < ground["y"] - 80               # prop rises on arc
+
+def test_prop_and_rig_share_pose(pure):
+    """Hand point derived from resolveActorPose == animatedHandAnchorPos."""
+    a = {"img": "arif-front", "x": 300, "y": 650, "h": 400, "anim": "hop"}
+    pose = pure("resolveActorPose", a, 0.5, 2, 0.5)
+    hand = pure("animatedHandAnchorPos", a, {"handX": 0.5, "handY": 1}, 0.5, 2, 0.5)
+    assert abs(hand["x"] - pose["x"]) < 2 and abs(hand["y"] - pose["y"]) < 2
+
+def test_follow_through_lag_capped(pure):
+    a = {"img": "puchu-front", "x": 200, "y": 650, "h": 300, "anim": "run:900"}
+    ft = pure("followThroughOffset", a, 1, 2, 1)
+    assert ft["dx"] < 0 and abs(ft["dx"]) <= 7 and abs(ft["dy"]) <= 7
+    idle = pure("followThroughOffset", {**a, "anim": "idle"}, 1, 2, 1)
+    assert abs(idle["dx"]) < 0.6
+
+def test_mouth_shape_style_cartoon(pure):
+    d = pure("mouthShapeStyle", "D"); c = pure("mouthShapeStyle", "C")
+    g = pure("mouthShapeStyle", "G"); h = pure("mouthShapeStyle", "H")
+    x = pure("mouthShapeStyle", "X")
+    assert d["open"] > c["open"] > x["open"] == 0
+    assert d["widthScale"] < c["widthScale"]         # D tall+narrow
+    assert g["teeth"] > c["teeth"]                   # G clenched teeth
+    assert h["tongue"] > c["tongue"] > 0             # H tongue out
+
+def test_iteration2_wiring():
+    rig = (ENGINE_SRC / "CharacterRig.tsx").read_text(encoding="utf-8")
+    ep = (ENGINE_SRC / "Episode.tsx").read_text(encoding="utf-8")
+    assert "resolveActorPose" in rig and "followThroughOffset" in rig
+    assert "animatedHandAnchorPos" in ep and "handAnchorPos(actors" not in ep
+    assert "actorTransform" not in rig               # single shared resolver

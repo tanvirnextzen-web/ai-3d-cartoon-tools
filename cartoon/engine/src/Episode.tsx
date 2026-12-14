@@ -4,16 +4,18 @@ import {resolveCamera} from './Camera';
 import {CharacterRig} from './CharacterRig';
 import {Fx} from './Fx';
 import {Stage} from './Stage';
-import {dialogueAmp, handAnchorPos, isSubtitleVisible, subtitleProgress} from './pure';
+import {animatedHandAnchorPos, dialogueAmp, isSubtitleVisible, subtitleProgress} from './pure';
 import {Subtitle} from './Subtitle';
 import type {Actor, EpisodeProps, Prop} from './types';
 
 export {dialogueAmp};
 
-const PropView: React.FC<{pr: Prop; tSec: number; fg?: boolean; actors?: Actor[]}> = ({pr, tSec, fg, actors}) => {
-  // Hand-anchor binding: prop follows the actor's hand, never floats.
+const PropView: React.FC<{pr: Prop; tSec: number; fg?: boolean; actors?: Actor[]; local?: number; dur?: number; amp?: number; stageWidth?: number}> =
+  ({pr, tSec, fg, actors, local = 0, dur = 0, amp = 0, stageWidth = 1280}) => {
+  // Animated hand-anchor (iteration 2): same resolveActorPose as the rig,
+  // so the prop tracks walk/jump/hop with zero lag (was static actor x/y).
   const bound = pr.handAnchor && actors?.[pr.handAnchor.actorIndex]
-    ? handAnchorPos(actors[pr.handAnchor.actorIndex], pr.handAnchor) : null;
+    ? animatedHandAnchorPos(actors[pr.handAnchor.actorIndex], pr.handAnchor, local, dur, tSec, amp, stageWidth) : null;
   const cx = bound ? bound.x : pr.x;
   const cy = bound ? bound.y : pr.y;
   return (
@@ -56,7 +58,7 @@ export const Episode: React.FC<EpisodeProps> = ({shotData, envelopes}) => {
       {shot.props
         .filter((pr) => pr.layer !== 'fg')
         .map((pr, i) => (
-          <PropView key={'m' + i} pr={pr} tSec={t} actors={shot.actors} />
+          <PropView key={'m' + i} pr={pr} tSec={t} actors={shot.actors} local={local} dur={shot.dur} amp={amp} stageWidth={width} />
         ))}
       <Fx fx={shot.fx.filter((f) => f !== 'thought')} tSec={t} local={local} />
       {shot.fx.includes('thought') && <Fx fx={['thought']} tSec={t} local={local} />}
@@ -79,7 +81,7 @@ export const Episode: React.FC<EpisodeProps> = ({shotData, envelopes}) => {
       {shot.props
         .filter((pr) => pr.layer === 'fg')
         .map((pr, i) => (
-          <PropView key={'f' + i} pr={pr} tSec={t} fg actors={shot.actors} />
+          <PropView key={'f' + i} pr={pr} tSec={t} fg actors={shot.actors} local={local} dur={shot.dur} amp={amp} stageWidth={width} />
         ))}
     </>
   );

@@ -1,6 +1,6 @@
 import React from 'react';
-import {Img, spring, staticFile, useVideoConfig} from 'remotion';
-import {blinkActive, breathingScale, charOf, clampSafeX, contactShadow, jumpPhysics, mouthShapeForAmp, talkHeadBob, walkBounce, walkCycleFrame, walkLean} from './pure';
+import {Img, staticFile} from 'remotion';
+import {actorWidth, blinkActive, charOf, contactShadow, followThroughOffset, mouthShapeForAmp, mouthShapeStyle, resolveActorPose, walkCycleFrame} from './pure';
 import type {Actor, MouthShape} from './types';
 
 export {charOf, mouthShapeForAmp};
@@ -32,26 +32,34 @@ const Mouth: React.FC<{a: Actor; w: number; h: number; shape: MouthShape}> = ({a
       />
     );
   }
-  // CSS mouth per shape: X/A closed line, B slight, C open, D wide-open
-  // round, E/F rounded narrow, G teeth, H tongue.
-  const open = {X: 0, A: 0.004, B: 0.018, C: 0.038, D: 0.045, E: 0.03, F: 0.02, G: 0.022, H: 0.04}[shape];
-  const narrow = shape === 'D' || shape === 'E' || shape === 'F';
-  const mw = w * f.mw * (narrow ? 0.72 : 1);
-  const mh = Math.max(h * open, 2);
+  // Cartoon CSS mouth (iteration 2): dark inside + white teeth strip on
+  // top + pink tongue at bottom, per-phoneme widths from pure.ts. The old
+  // single flat oval read fake in closeup (verified on v2 stills).
+  const ms = mouthShapeStyle(shape);
+  const mw = w * f.mw * ms.widthScale;
+  const mh = Math.max(h * ms.open, 2);
+  if (ms.open === 0) {
+    return <div style={{position: 'absolute', left: w * f.mx - mw / 2, top: h * f.my - 1,
+      width: mw, height: 3, borderRadius: 2, background: '#8a4a2b'}} />;
+  }
   return (
-    <div
-      style={{
-        position: 'absolute',
-        left: w * f.mx - mw / 2,
-        top: h * f.my - mh / 2,
-        width: mw,
-        height: mh,
-        borderRadius: narrow ? '50%' : '0 0 50% 50%/0 0 100% 100%',
-        background: open === 0 ? 'transparent' : shape === 'H' ? '#c65b4e' : '#7a2e22',
-        borderBottom: open === 0 ? '3px solid #8a4a2b' : '2px solid #5d2015',
-        boxShadow: shape === 'C' || shape === 'D' || shape === 'G' ? 'inset 0 4px 0 #fff' : undefined,
-      }}
-    />
+    <div style={{position: 'absolute', left: w * f.mx - mw / 2, top: h * f.my - mh / 2,
+      width: mw, height: mh, overflow: 'hidden',
+      borderRadius: '18% 18% 50% 50% / 30% 30% 100% 100%',
+      background: 'radial-gradient(ellipse at 50% 30%, #6e2418, #3d100a 78%)',
+      border: '2px solid #4a1c10', boxShadow: 'inset 0 -3px 5px rgba(0,0,0,0.55)'}}>
+      {ms.teeth > 0 && (
+        <div style={{position: 'absolute', left: '6%', top: 0, width: '88%',
+          height: `${ms.teeth * 100}%`, background: 'linear-gradient(#ffffff,#e8e2d4)',
+          borderRadius: '0 0 45% 45% / 0 0 100% 100%'}} />
+      )}
+      {ms.tongue > 0 && (
+        <div style={{position: 'absolute', left: '18%', bottom: '-18%', width: '64%',
+          height: `${ms.tongue * 100}%`,
+          background: 'radial-gradient(ellipse at 50% 20%, #f28b82, #c65b4e 80%)',
+          borderRadius: '50% 50% 0 0 / 100% 100% 0 0'}} />
+      )}
+    </div>
   );
 };
 
@@ -93,72 +101,6 @@ const Blink: React.FC<{a: Actor; w: number; h: number; tSec: number; seed: numbe
   );
 };
 
-/**
- * Actor transform. All frequencies are time-based (seconds), so motion
- * speed is identical at any render fps — the v3 monolith's frame counts
- * assumed 30fps, reproduced here via f30 = tSec * 30.
- */
-function actorTransform(a: Actor, local: number, dur: number, tSec: number, amp = 0) {
-  const f30 = tSec * 30;
-  let x = a.x;
-  let y = a.y;
-  let rot = 0;
-  let sx = a.flip ? -1 : 1;
-  let sy = 1;
-  const p = dur > 0 ? Math.min(1, local / dur) : 0;
-  const ease = (v: number) => v * v * (3 - 2 * v);
-  const anim = a.anim || 'idle';
-  const br = breathingScale(tSec); // slow breathing 1.0 -> 1.02
-  sy *= br.scaleY; sx *= br.scaleX;
-  if (anim.startsWith('walk:') || anim.startsWith('run:') || anim.startsWith('sneak:')) {
-    const x1 = parseFloat(anim.split(':')[1]);
-    x = a.x + (x1 - a.x) * ease(p);
-    const sp = anim.startsWith('run') ? 5 : anim.startsWith('sneak') ? 9 : 7;
-    y += walkBounce(tSec, anim.startsWith('run'));
-    rot = walkLean(anim.startsWith('run'), x1 - a.x) + Math.sin((f30 / sp) * Math.PI) * 1.5;
-    if (anim.startsWith('sneak')) {
-      sy *= 0.88;
-      rot += 4;
-    }
-  } else if (anim.startsWith('jump:')) {
-    const x1 = parseFloat(anim.split(':')[1]);
-    const jp = jumpPhysics(p, 135); // anticipation -> parabolic arc -> landing squash
-    x = a.x + (x1 - a.x) * ease(p);
-    y += jp.offsetY; sx *= jp.scaleX; sy *= jp.scaleY;
-    rot = jp.phase === 'airborne' ? -6 : 0;
-  } else if (anim === 'hop') {
-    y -= Math.abs(Math.sin((f30 / 9) * Math.PI)) * 26;
-    sy *= 1 + Math.sin((f30 / 9) * Math.PI) * 0.03;
-  } else if (anim === 'shake') {
-    x += Math.sin(f30 * 1.7) * 3;
-    rot = Math.sin(f30 * 1.7) * 1.6;
-  } else if (anim === 'kabil') {
-    sy *= 1 + Math.sin(f30 / 11) * 0.025;
-    rot = Math.sin(f30 / 11) * 2.2;
-    y -= Math.abs(Math.sin(f30 / 11)) * 6;
-  } else if (anim === 'laugh') {
-    y -= Math.abs(Math.sin((f30 / 6) * Math.PI)) * 14;
-    rot = Math.sin((f30 / 6) * Math.PI) * 4;
-  } else if (anim === 'fall') {
-    const fp = ease(Math.min(1, p * 1.6));
-    rot = fp * -72;
-    y += fp * 40;
-    x += fp * 60;
-  } else if (anim === 'crouch') {
-    sy *= 0.82;
-  } else if (anim === 'wave') {
-    rot = Math.sin(f30 / 8) * 3;
-  } else if (anim === 'fist') {
-    y -= Math.abs(Math.sin(f30 / 10)) * 8;
-  } else if (anim === 'facepalm') {
-    rot = 5 + Math.sin(f30 / 16) * 1.5;
-  } else if (anim === 'talk') {
-    y += talkHeadBob(amp) - Math.abs(Math.sin(f30 / 7)) * 2;
-  }
-  if (a.speaking && anim !== 'talk') y += talkHeadBob(amp); // head-bob, not body scale
-  return {x, y, rot, sx, sy};
-}
-
 export const CharacterRig: React.FC<{
   a: Actor;
   /** seconds into the shot */
@@ -173,30 +115,12 @@ export const CharacterRig: React.FC<{
   seed?: number;
   stageWidth?: number;
 }> = ({a, local, dur, tSec, amp = 0, phoneme, seed = 0, stageWidth = 1280}) => {
-  const {fps} = useVideoConfig();
-  const tr = actorTransform(a, local, dur, tSec, amp);
-  const x = clampSafeX(tr.x, stageWidth); // safe margin 10%-90%
-  const {y, rot, sx, sy} = tr;
+  const pose = resolveActorPose(a, local, dur, tSec, amp, stageWidth);
+  const {x, y, rot, sx, sy} = pose;
   const h = a.h;
-  const w = h * (a.img.includes('-move-') ? 1.45 : a.img.includes('puchu') || a.img.includes('mini') ? 0.72 : 0.52);
-
-  // Spring squash & stretch: pop-in on the cut, extra squash on jump
-  // landing. spring() overshoots, giving the cartoon settle.
-  const pop = spring({frame: local * fps, fps, config: {damping: 9, mass: 0.55, stiffness: 190}});
-  let springSy = 0.94 + 0.06 * pop;
-  let springSx = 1.04 - 0.04 * pop;
-  if ((a.anim || '').startsWith('jump:') && dur > 0) {
-    const land = spring({
-      frame: Math.max(0, (local - dur * 0.87) * fps),
-      fps,
-      config: {damping: 7, mass: 0.6, stiffness: 220},
-    });
-    if (local > dur * 0.87) {
-      springSy *= 1 - 0.1 * (1 - land);
-      springSx *= 1 + 0.08 * (1 - land);
-    }
-  }
-  // Speaking = head-bob y-=amp*3 in actorTransform (no body-scale pulse).
+  const w = actorWidth(a);
+  // Follow-through: clipped top strip (hair/ears) trailing 0.125s behind.
+  const ft = followThroughOffset(a, local, dur, tSec, amp, stageWidth);
 
   // Expression sprite swap: explicit img > per-emotion img > base img.
   const walking = /^(walk|run|sneak):/.test(a.anim || '');
@@ -239,11 +163,19 @@ export const CharacterRig: React.FC<{
           top: y - h,
           width: w,
           height: h,
-          transform: `rotate(${rot}deg) scale(${sx * springSx}, ${sy * springSy})`,
+          transform: `rotate(${rot}deg) scale(${sx}, ${sy})`,
           transformOrigin: '50% 100%',
         }}
       >
         <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+        {(Math.abs(ft.dx) > 0.6 || Math.abs(ft.dy) > 0.6) && (
+          <Img src={staticFile(src)} style={{position: 'absolute', left: 0, top: 0,
+            width: '100%', height: '100%', objectFit: 'contain',
+            transform: `translate(${ft.dx / Math.max(0.2, Math.abs(sx))}px, ${ft.dy / Math.max(0.2, sy)}px) rotate(${ft.drot}deg)`,
+            transformOrigin: '50% 8%',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 9%, transparent 17%)',
+            maskImage: 'linear-gradient(to bottom, black 0%, black 9%, transparent 17%)'}} />
+        )}
         {a.speaking && <Mouth a={a} w={w} h={h} shape={shape} />}
         <Blink a={a} w={w} h={h} tSec={tSec} seed={seed} />
       </div>
