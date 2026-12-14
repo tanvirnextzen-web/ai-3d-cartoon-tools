@@ -82,3 +82,19 @@ Write findings under Lessons with episode + fix applied in next episode. A repea
 4. Per-line TTS WAV, silenceremove, ffprobe duration auto timeline, 0.2-0.4s gap; real SFX/BGM library.
 5. Subtitle compact bottom safe area, never cover faces.
 Note: Karim Chacha voice missing ~01:40 in yt02 final per critique — verify/fix.
+
+## Professional natural script rules (Gemini iteration, Tanvir 2026-12-14)
+- Show, don't tell: dialogue diye explain na kore action/reaction diye bojhao; idiom meaning lecture na, visual gag diye clear koro.
+- Proti line 5-8 word max; chhoto line, fast cut, bacchader jonno easy.
+- Cholti Bangla (spoken Dhaka Bangla), boi-er bhasha na; natural kotha, jemon real bacchara bole.
+- Rule of three: ek-i gag 3 bar escalate kore punchline; prottek bar ager cheye boro.
+- Max 2 speaking character ek scene-e; 3rd character shudhu react korbe (expression/SFX), kotha bolbe na.
+- Hook first 2-3s, want-vs-obstacle, no moral lecture, tag punchline ending (COMEDY-RESEARCH formula).
+
+## Gemini feedback validation (Tanvir rule 2026-12-14: verify, don't follow blindly)
+- P1 mouthless white blob: VALID. Evidence: make-pilot.py excluded Puchu from mouthless ("white blob on stills"); old make-mouthless.py flat ring-median ellipse. Fix applied, but cv2 INPAINT_TELEA claim NOT usable (no cv2 on VM, verified import fail) and pure diffusion/horizontal/vertical fills tested WORSE on contact sheet (dark mouth/shirt bleed) — final = skin-filtered ring median at rx*1.05/ry*1.15 + vertical shade gradient + feather. Contact sheet verified.
+- P2 jump head crop: VALID. Evidence: jumpPhysics default 190 (pure.ts) + CharacterRig jumpPhysics(p,190); shot 10 Rasel h=470,y=650, head top 180, peak 180-190=-10px above stage, camera shake cy=380. 135 + wide/cy360 + cy clamp applied. Caution: cy clamp 0.42-0.62*height can fight intentional closeup framing — watch stills.
+- P3 prop rot: VALID. Evidence: types.ts handAnchor had no rot; make-pilot offsetX70/offsetY30 floated bat/ball right-down. rot added + per-prop anchors applied.
+- P4 walk/talk: VALID. Evidence: walkCycleFrame modulo 0,1,2,0 snap; rot=sin*3 no lean; speaking springSy/Sx body pulse. Ping-pong, lean 4/10, head-bob y-=amp*3 applied.
+- P5 blink: VALID. Evidence: Blink returned null unless img ends -front, so expression poses never blinked. Eye anchors + curved lid all expressions applied. Limit: eyeX/eyeY derived from mouth anchor offsets, not pixel-measured per pose — verify on stills.
+- Gemini missed (own review, ask Gemini next): (1) PropView handAnchor uses actor STATIC x/y, not animated transform — prop lags during walk/jump; needs animated actor pos passed through. (2) Several mouth anchors were wrong (arif-happy/laughing, puchu-laughing, rasel-angry, karim laughing/happy) — corrected from contact sheet, Gemini didn't flag. (3) Walk frames lack true opposite-leg stride (known limit). (4) Mouth sprite is CSS shape, not art-style phoneme PNG in pilot. (5) No anticipation on walk start/stop, no overlap/follow-through on ears/tail/gamchha.

@@ -52,6 +52,7 @@ export interface Actor {
   pose?: string;
   /** Per-pose mouth anchor override (fractions of sprite). */
   mouthAnchor?: {mouthX: number; mouthY: number; scale?: number; rot?: number};
+  eyeAnchor?: {eyeX: number[]; eyeY: number};
   /** Fixed ground baseline (stage px); defaults to y. Shadow sits here. */
   groundY?: number;
 }
@@ -64,7 +65,7 @@ export interface Prop {
   anim?: string; // 'float' bobs gently
   layer?: 'mid' | 'fg'; // fg renders in front of actors (3-layer depth)
   /** Bind prop to an actor's hand anchor instead of floating at x/y. */
-  handAnchor?: {actorIndex: number; handX: number; handY: number; offsetX?: number; offsetY?: number};
+  handAnchor?: {actorIndex: number; handX: number; handY: number; offsetX?: number; offsetY?: number; rot?: number};
 }
 
 export interface Dialogue {

@@ -1,6 +1,6 @@
 import React from 'react';
 import {Img, spring, staticFile, useVideoConfig} from 'remotion';
-import {blinkActive, breathingScale, charOf, clampSafeX, contactShadow, jumpPhysics, mouthShapeForAmp, walkBounce, walkCycleFrame} from './pure';
+import {blinkActive, breathingScale, charOf, clampSafeX, contactShadow, jumpPhysics, mouthShapeForAmp, talkHeadBob, walkBounce, walkCycleFrame, walkLean} from './pure';
 import type {Actor, MouthShape} from './types';
 
 export {charOf, mouthShapeForAmp};
@@ -57,12 +57,14 @@ const Mouth: React.FC<{a: Actor; w: number; h: number; shape: MouthShape}> = ({a
 
 const Blink: React.FC<{a: Actor; w: number; h: number; tSec: number; seed: number}> = ({a, w, h, tSec, seed}) => {
   const f = FACE[charOf(a.img)];
-  if (!f || !a.img.endsWith('-front')) return null;
+  if (!f) return null;
+  const eyeX = a.eyeAnchor?.eyeX ?? f.ex;
+  const eyeY = a.eyeAnchor?.eyeY ?? f.ey;
   if (!blinkActive(Math.round(tSec * 24), seed)) return null; // 2 frames / 72-96
   // Blueprint 1.4: eyes_closed overlay sprite (tools/make-eyes-closed.py),
   // aligned to the front pose canvas; CSS lids remain fallback for
   // expression poses whose geometry differs.
-  if (!a.expressionImg) {
+  if (!a.expressionImg && a.img.endsWith('-front') && !a.mouthless) {
     return (
       <Img
         src={staticFile(`eyes/${charOf(a.img)}-eyes-closed.png`)}
@@ -72,17 +74,17 @@ const Blink: React.FC<{a: Actor; w: number; h: number; tSec: number; seed: numbe
   }
   return (
     <>
-      {f.ex.map((ex, i) => (
+      {eyeX.map((ex, i) => (
         <div
           key={i}
           style={{
             position: 'absolute',
             left: w * ex - w * 0.055,
-            top: h * f.ey - h * 0.012,
+            top: h * eyeY - h * 0.014,
             width: w * 0.11,
-            height: h * 0.026,
+            height: h * 0.03,
             background: f.skin,
-            borderRadius: '50%',
+            borderRadius: '50% 50% 50% 50% / 85% 85% 15% 15%',
             borderBottom: '3px solid #4a2c17',
           }}
         />
@@ -96,7 +98,7 @@ const Blink: React.FC<{a: Actor; w: number; h: number; tSec: number; seed: numbe
  * speed is identical at any render fps — the v3 monolith's frame counts
  * assumed 30fps, reproduced here via f30 = tSec * 30.
  */
-function actorTransform(a: Actor, local: number, dur: number, tSec: number) {
+function actorTransform(a: Actor, local: number, dur: number, tSec: number, amp = 0) {
   const f30 = tSec * 30;
   let x = a.x;
   let y = a.y;
@@ -113,14 +115,14 @@ function actorTransform(a: Actor, local: number, dur: number, tSec: number) {
     x = a.x + (x1 - a.x) * ease(p);
     const sp = anim.startsWith('run') ? 5 : anim.startsWith('sneak') ? 9 : 7;
     y += walkBounce(tSec, anim.startsWith('run'));
-    rot = Math.sin((f30 / sp) * Math.PI) * 3;
+    rot = walkLean(anim.startsWith('run'), x1 - a.x) + Math.sin((f30 / sp) * Math.PI) * 1.5;
     if (anim.startsWith('sneak')) {
       sy *= 0.88;
       rot += 4;
     }
   } else if (anim.startsWith('jump:')) {
     const x1 = parseFloat(anim.split(':')[1]);
-    const jp = jumpPhysics(p, 190); // anticipation -> parabolic arc -> landing squash
+    const jp = jumpPhysics(p, 135); // anticipation -> parabolic arc -> landing squash
     x = a.x + (x1 - a.x) * ease(p);
     y += jp.offsetY; sx *= jp.scaleX; sy *= jp.scaleY;
     rot = jp.phase === 'airborne' ? -6 : 0;
@@ -151,8 +153,9 @@ function actorTransform(a: Actor, local: number, dur: number, tSec: number) {
   } else if (anim === 'facepalm') {
     rot = 5 + Math.sin(f30 / 16) * 1.5;
   } else if (anim === 'talk') {
-    y -= Math.abs(Math.sin(f30 / 7)) * 5;
+    y += talkHeadBob(amp) - Math.abs(Math.sin(f30 / 7)) * 2;
   }
+  if (a.speaking && anim !== 'talk') y += talkHeadBob(amp); // head-bob, not body scale
   return {x, y, rot, sx, sy};
 }
 
@@ -171,7 +174,7 @@ export const CharacterRig: React.FC<{
   stageWidth?: number;
 }> = ({a, local, dur, tSec, amp = 0, phoneme, seed = 0, stageWidth = 1280}) => {
   const {fps} = useVideoConfig();
-  const tr = actorTransform(a, local, dur, tSec);
+  const tr = actorTransform(a, local, dur, tSec, amp);
   const x = clampSafeX(tr.x, stageWidth); // safe margin 10%-90%
   const {y, rot, sx, sy} = tr;
   const h = a.h;
@@ -193,11 +196,7 @@ export const CharacterRig: React.FC<{
       springSx *= 1 + 0.08 * (1 - land);
     }
   }
-  // Talk bounce follows voice amplitude.
-  if (a.speaking) {
-    springSy *= 1 + amp * 0.035;
-    springSx *= 1 - amp * 0.02;
-  }
+  // Speaking = head-bob y-=amp*3 in actorTransform (no body-scale pulse).
 
   // Expression sprite swap: explicit img > per-emotion img > base img.
   const walking = /^(walk|run|sneak):/.test(a.anim || '');

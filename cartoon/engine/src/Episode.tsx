@@ -26,6 +26,8 @@ const PropView: React.FC<{pr: Prop; tSec: number; fg?: boolean; actors?: Actor[]
         height: pr.h,
         objectFit: 'contain',
         zIndex: bound ? 5 : undefined,
+        transform: bound ? `rotate(${bound.rot}deg)` : undefined,
+        transformOrigin: '50% 50%',
       }}
     />
   );

@@ -1,5 +1,6 @@
 import React from 'react';
 import {Easing, interpolate} from 'remotion';
+import {clampCameraCy} from './pure';
 import type {CameraPreset, CameraSpec} from './types';
 
 export interface ResolvedCamera {
@@ -61,6 +62,7 @@ export function resolveCamera(
 
   // Safe margin: camera centre stays inside 10%-90% stage width.
   cx = Math.min(width * 0.9, Math.max(width * 0.1, cx));
+  cy = clampCameraCy(cy, height); // headroom: jump heads stay in frame
   return {zoom, cx, cy, shakeX, shakeY};
 }
 

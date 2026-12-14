@@ -191,7 +191,7 @@ def test_jump_landing_squash_and_rest(pure):
     assert end["offsetY"] == 0 and abs(end["scaleY"] - 1) < 1e-9
 
 def test_walk_cycle_swaps_every_3_frames(pure):
-    assert [pure("walkCycleFrame", t / 24, 3) for t in (0, 2, 3, 6, 9)] == [0, 0, 1, 2, 0]
+    assert [pure("walkCycleFrame", t / 24, 3) for t in (0, 3, 6, 9, 12)] == [0, 1, 2, 1, 0]  # ping-pong 1,2,3,2
     assert pure("walkCycleFrame", 0, 0) == 0
 
 def test_breathing_range(pure):
@@ -229,3 +229,27 @@ def test_pose_anchor_fallback(pure):
     assert pure("poseAnchor", anchors, "arif-angry")["rot"] == -3
     assert pure("poseAnchor", anchors, "arif-happy")["mouthY"] == .335
     assert pure("poseAnchor", anchors, "mitu-front") is None
+
+
+# ------------------------------------------- Gemini iteration P2-P5 (2026-12-14)
+def test_jump_default_height_135(pure):
+    assert abs(pure("jumpPhysics", 0.5)["offsetY"] + 135) < 1e-6
+
+def test_walk_lean_and_talk_bob(pure):
+    assert pure("walkLean", False, 1) == 4
+    assert pure("walkLean", True, 1) == 10
+    assert pure("walkLean", True, -5) == -10
+    assert pure("talkHeadBob", 1) == -3
+    assert pure("talkHeadBob", 0) == 0
+
+def test_camera_cy_headroom_clamp(pure):
+    assert pure("clampCameraCy", 100, 720) == 720 * 0.42
+    assert pure("clampCameraCy", 360, 720) == 360
+    assert pure("clampCameraCy", 700, 720) == 720 * 0.62
+
+def test_hand_anchor_rot_and_flip(pure):
+    a = {"x": 640, "y": 650, "h": 400, "w": 208}
+    p = pure("handAnchorPos", a, {"handX": .85, "handY": .55, "offsetX": 12, "offsetY": -35, "rot": -25})
+    assert p["rot"] == -25
+    pf = pure("handAnchorPos", {**a, "flip": 1}, {"handX": .85, "handY": .55, "rot": -25})
+    assert pf["rot"] == 25

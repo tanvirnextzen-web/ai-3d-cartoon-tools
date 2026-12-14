@@ -33,7 +33,7 @@ for shot in data["shots"]:
         pose = f"{c}-{emo}" if emo in EMOTIONS else None
         if c == "rasel" and pose and pose in anchors:
             a["expressionImg"] = f"candidates/poses/{pose}.png"
-        if a.get("speaking") and pose and pose in anchors and c in ("arif", "rasel"):  # puchu mouthless patch reads as white blob on stills
+        if a.get("speaking") and pose and pose in anchors:  # P1 inpaint: puchu white blob fixed
             # mouthless base + anchored phoneme sprite = single mouth
             a.pop("expressionImg", None)
             a["mouthless"] = True
@@ -41,8 +41,11 @@ for shot in data["shots"]:
             an = anchors[pose]
             a["mouthAnchor"] = {"mouthX": an["mouthX"], "mouthY": an["mouthY"],
                                 "scale": an["scale"], "rot": an["rot"]}
+            a["eyeAnchor"] = {"eyeX": an["eyeX"], "eyeY": an["eyeY"]}
             # CSS phoneme mouth on mouthless base (sprite pack reads as
             # a teeth rectangle at this scale; verified on stills)
+        if pose and pose in anchors and "eyeAnchor" not in a:
+            a["eyeAnchor"] = {"eyeX": anchors[pose]["eyeX"], "eyeY": anchors[pose]["eyeY"]}
         if a.get("emotion") == "idle" and c in ("arif", "rasel"):
             a.pop("expressionImg", None)  # front pose -> eyes_closed blink sprite
     # hand-anchor floating props to their owner actor
@@ -52,15 +55,14 @@ for shot in data["shots"]:
         if "cricket-bat" in img:
             owner = next((i for i, a in enumerate(shot["actors"])
                           if char(a["img"]) == "arif"), None)
-            hand = (0.88, 0.52)
+            hand = {"handX": 0.85, "handY": 0.55, "offsetX": 12, "offsetY": -35, "rot": -25}
         elif "red-ball" in img or "white-ball" in img:
             owner = next((i for i, a in enumerate(shot["actors"])
                           if char(a["img"]) in ("rasel", "puchu")), None)
-            hand = (0.82, 0.55)
+            hand = {"handX": 0.88, "handY": 0.52, "offsetX": 4, "offsetY": 4, "rot": 0}
         if owner is not None and pr.get("layer") != "fg":
             pr["h"] = min(pr["h"], 150) if "cricket-bat" in img else pr["h"]
-            pr["handAnchor"] = {"actorIndex": owner, "handX": hand[0],
-                                "handY": hand[1], "offsetY": 30, "offsetX": 70}
+            pr["handAnchor"] = {"actorIndex": owner, **hand}
             pr.pop("anim", None)
 
 # Walk-cycle proof: Arif walks in on the intro, Rasel walks across shot 5.
@@ -77,6 +79,9 @@ data["shots"][26]["actors"].append({
     "groundY": 650, "walkFrames": WALK["karim-chacha"],
 })
 
+for shot in data["shots"]:
+    if any(str(a.get("anim", "")).startswith("jump:") for a in shot["actors"]):
+        shot["camera"] = {"preset": "wide", "cx": shot["camera"].get("cx", 640), "cy": 360}
 out = ROOT / "engine/episodes/yt04"
 out.mkdir(parents=True, exist_ok=True)
 (out / "shot-list.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
