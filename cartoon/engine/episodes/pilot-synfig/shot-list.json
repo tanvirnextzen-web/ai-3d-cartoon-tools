@@ -1,0 +1,4360 @@
+{
+ "fps": 24,
+ "width": 1280,
+ "height": 720,
+ "totalDur": 60.0,
+ "shots": [
+  {
+   "start": 0.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "wide",
+    "cx": 640,
+    "cy": 370
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "excited",
+     "anim": "wave",
+     "acting": {
+      "intent": "establish",
+      "emotion": {
+       "primary": "excited",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "wave",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "raise-hand",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "পুচু! আমার বলটা কই?",
+    "files": [
+     "pilot-01.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 0
+   },
+   "beatId": "hook-wave",
+   "acting": {
+    "intent": "establish",
+    "emotion": {
+     "primary": "excited",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "confused",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "hook": "বলটা কই?!",
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 0.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 1.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "wide",
+    "cx": 640,
+    "cy": 370
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "excited",
+     "anim": "wave",
+     "acting": {
+      "intent": "establish",
+      "emotion": {
+       "primary": "excited",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "wave",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "raise-hand",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "confused",
+     "anim": "shake",
+     "acting": {
+      "listenerReaction": "confused",
+      "intensity": 0.8
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "পুচু! আমার বলটা কই?",
+    "files": [
+     "pilot-01.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 0
+   },
+   "beatId": "hook-wave",
+   "acting": {
+    "intent": "establish",
+    "emotion": {
+     "primary": "excited",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "confused",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 1.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 3.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 830,
+    "cy": 430
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "confused",
+     "anim": "idle",
+     "acting": {
+      "intent": "ask",
+      "emotion": {
+       "primary": "confused",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "idle",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "scratch-head",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    "question"
+   ],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "উমম... বল? কোন বল?",
+    "files": [
+     "pilot-02.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 1
+   },
+   "beatId": "puchu-think",
+   "acting": {
+    "intent": "ask",
+    "emotion": {
+     "primary": "confused",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "confused",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 3.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 4.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 830,
+    "cy": 430
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "confused",
+     "anim": "shake",
+     "acting": {
+      "listenerReaction": "confused",
+      "intensity": 0.8
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "confused",
+     "anim": "idle",
+     "acting": {
+      "intent": "ask",
+      "emotion": {
+       "primary": "confused",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "idle",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "scratch-head",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "উমম... বল? কোন বল?",
+    "files": [
+     "pilot-02.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 1
+   },
+   "beatId": "puchu-think",
+   "acting": {
+    "intent": "ask",
+    "emotion": {
+     "primary": "confused",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "confused",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 4.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 6.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "medium",
+    "cx": 500,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "confident",
+     "anim": "talk",
+     "acting": {
+      "intent": "explain",
+      "emotion": {
+       "primary": "confident",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "talk",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "point",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "ওইদিকে দেখো তো!",
+    "files": [
+     "pilot-03.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 2
+   },
+   "beatId": "point-sneak",
+   "acting": {
+    "intent": "explain",
+    "emotion": {
+     "primary": "confident",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "freeze",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 6.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 7.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "medium",
+    "cx": 500,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "confident",
+     "anim": "talk",
+     "acting": {
+      "intent": "explain",
+      "emotion": {
+       "primary": "confident",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "talk",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "point",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "shocked",
+     "anim": "idle",
+     "acting": {
+      "listenerReaction": "freeze",
+      "intensity": 0.8
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "ওইদিকে দেখো তো!",
+    "files": [
+     "pilot-03.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 2
+   },
+   "beatId": "point-sneak",
+   "acting": {
+    "intent": "explain",
+    "emotion": {
+     "primary": "confident",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "freeze",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 7.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 9.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "pan",
+    "cx": 640,
+    "cy": 400,
+    "panFromX": 500,
+    "panToX": 820
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "excited",
+     "anim": "idle",
+     "acting": {
+      "intent": "chase",
+      "emotion": {
+       "primary": "excited",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "idle",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "reach",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "dust"
+   ],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "দাঁড়াও পুচু, দাঁড়াও!",
+    "files": [
+     "pilot-04.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 3
+   },
+   "beatId": "chase",
+   "acting": {
+    "intent": "chase",
+    "emotion": {
+     "primary": "excited",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "delighted",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 9.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 10.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "pan",
+    "cx": 640,
+    "cy": 400,
+    "panFromX": 500,
+    "panToX": 820
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "excited",
+     "anim": "idle",
+     "acting": {
+      "intent": "chase",
+      "emotion": {
+       "primary": "excited",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "idle",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "reach",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "happy",
+     "anim": "hop",
+     "acting": {
+      "listenerReaction": "delighted",
+      "intensity": 0.8
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "দাঁড়াও পুচু, দাঁড়াও!",
+    "files": [
+     "pilot-04.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 3
+   },
+   "beatId": "chase",
+   "acting": {
+    "intent": "chase",
+    "emotion": {
+     "primary": "excited",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "delighted",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 10.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 12.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "medium",
+    "cx": 760,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "happy",
+     "anim": "hop",
+     "acting": {
+      "intent": "ask",
+      "emotion": {
+       "primary": "happy",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "hop",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "open-palms",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "grin"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "ঝোপের নিচে নাকি?",
+    "files": [
+     "pilot-05.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 4
+   },
+   "beatId": "crouch-hop",
+   "acting": {
+    "intent": "ask",
+    "emotion": {
+     "primary": "happy",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "hop",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 12.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 13.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "medium",
+    "cx": 760,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "excited",
+     "anim": "hop",
+     "acting": {
+      "listenerReaction": "hop",
+      "intensity": 0.8
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "happy",
+     "anim": "hop",
+     "acting": {
+      "intent": "ask",
+      "emotion": {
+       "primary": "happy",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "hop",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "open-palms",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "grin"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "ঝোপের নিচে নাকি?",
+    "files": [
+     "pilot-05.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 4
+   },
+   "beatId": "crouch-hop",
+   "acting": {
+    "intent": "ask",
+    "emotion": {
+     "primary": "happy",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "hop",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 13.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 15.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 580,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "shocked",
+     "anim": "hop",
+     "acting": {
+      "intent": "realize",
+      "emotion": {
+       "primary": "shocked",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "hop",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "both-hands-up",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "wide",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "stars"
+   ],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "আরে! এটা কী?!",
+    "files": [
+     "pilot-06.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 5
+   },
+   "beatId": "jump-startle",
+   "acting": {
+    "intent": "realize",
+    "emotion": {
+     "primary": "shocked",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "gasp",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 15.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 16.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 580,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "shocked",
+     "anim": "hop",
+     "acting": {
+      "intent": "realize",
+      "emotion": {
+       "primary": "shocked",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "hop",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "both-hands-up",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "wide",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "shocked",
+     "anim": "shake",
+     "acting": {
+      "listenerReaction": "gasp",
+      "intensity": 0.8
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "আরে! এটা কী?!",
+    "files": [
+     "pilot-06.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 5
+   },
+   "beatId": "jump-startle",
+   "acting": {
+    "intent": "realize",
+    "emotion": {
+     "primary": "shocked",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "gasp",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 16.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 18.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 940,
+    "cy": 430
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "excited",
+     "anim": "kabil",
+     "acting": {
+      "intent": "celebrate",
+      "emotion": {
+       "primary": "excited",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "kabil",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "fist-pump",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "পাইছি! পাইছি!",
+    "files": [
+     "pilot-07.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 6
+   },
+   "beatId": "found-clap",
+   "acting": {
+    "intent": "celebrate",
+    "emotion": {
+     "primary": "excited",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "delighted",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 18.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 19.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 940,
+    "cy": 430
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "happy",
+     "anim": "hop",
+     "acting": {
+      "listenerReaction": "delighted",
+      "intensity": 0.8
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "excited",
+     "anim": "kabil",
+     "acting": {
+      "intent": "celebrate",
+      "emotion": {
+       "primary": "excited",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "kabil",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "fist-pump",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "পাইছি! পাইছি!",
+    "files": [
+     "pilot-07.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 6
+   },
+   "beatId": "found-clap",
+   "acting": {
+    "intent": "celebrate",
+    "emotion": {
+     "primary": "excited",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "delighted",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 19.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 21.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 580,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "disappointed",
+     "anim": "idle",
+     "acting": {
+      "intent": "react",
+      "emotion": {
+       "primary": "disappointed",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "idle",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "shrug",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "এটা তো পাথর! বল না।",
+    "files": [
+     "pilot-08.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 7
+   },
+   "beatId": "stone-shrug",
+   "acting": {
+    "intent": "react",
+    "emotion": {
+     "primary": "disappointed",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "nod",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 21.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 22.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 580,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "disappointed",
+     "anim": "idle",
+     "acting": {
+      "intent": "react",
+      "emotion": {
+       "primary": "disappointed",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "idle",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "shrug",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "happy",
+     "anim": "idle",
+     "acting": {
+      "listenerReaction": "nod",
+      "intensity": 0.8
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "এটা তো পাথর! বল না।",
+    "files": [
+     "pilot-08.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 7
+   },
+   "beatId": "stone-shrug",
+   "acting": {
+    "intent": "react",
+    "emotion": {
+     "primary": "disappointed",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "nod",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 22.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 24.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 940,
+    "cy": 430
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "sad",
+     "anim": "crouch",
+     "acting": {
+      "intent": "apologize",
+      "emotion": {
+       "primary": "sad",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "crouch",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "arms-crossed",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "সরি আরিফ...",
+    "files": [
+     "pilot-09.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 8
+   },
+   "beatId": "sorry-bow",
+   "acting": {
+    "intent": "apologize",
+    "emotion": {
+     "primary": "sad",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "facepalm",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 24.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 25.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 940,
+    "cy": 430
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "frustrated",
+     "anim": "facepalm",
+     "acting": {
+      "listenerReaction": "facepalm",
+      "intensity": 0.8
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "sad",
+     "anim": "crouch",
+     "acting": {
+      "intent": "apologize",
+      "emotion": {
+       "primary": "sad",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "crouch",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "arms-crossed",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "সরি আরিফ...",
+    "files": [
+     "pilot-09.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 8
+   },
+   "beatId": "sorry-bow",
+   "acting": {
+    "intent": "apologize",
+    "emotion": {
+     "primary": "sad",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "facepalm",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 25.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 27.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "medium",
+    "cx": 760,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "happy",
+     "anim": "talk",
+     "acting": {
+      "intent": "comfort",
+      "emotion": {
+       "primary": "happy",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "talk",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "hold-prop",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "grin"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "আগে বিস্কুট খাই।",
+    "files": [
+     "pilot-10.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 9
+   },
+   "beatId": "biscuit-break",
+   "acting": {
+    "intent": "comfort",
+    "emotion": {
+     "primary": "happy",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "laugh",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 27.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 28.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "medium",
+    "cx": 760,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "happy",
+     "anim": "talk",
+     "acting": {
+      "intent": "comfort",
+      "emotion": {
+       "primary": "happy",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "talk",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "hold-prop",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "grin"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "laughing",
+     "anim": "laugh",
+     "acting": {
+      "listenerReaction": "laugh",
+      "intensity": 0.8
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "আগে বিস্কুট খাই।",
+    "files": [
+     "pilot-10.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 9
+   },
+   "beatId": "biscuit-break",
+   "acting": {
+    "intent": "comfort",
+    "emotion": {
+     "primary": "happy",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "laugh",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 28.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 30.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 580,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "sad",
+     "anim": "idle",
+     "acting": {
+      "intent": "plead",
+      "emotion": {
+       "primary": "sad",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "idle",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "open-palms",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "tears"
+   ],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "বল ছাড়া খেলা হবে না!",
+    "files": [
+     "pilot-11.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 10
+   },
+   "beatId": "sad-angry",
+   "acting": {
+    "intent": "plead",
+    "emotion": {
+     "primary": "sad",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "angry",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 30.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 31.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 580,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "sad",
+     "anim": "idle",
+     "acting": {
+      "intent": "plead",
+      "emotion": {
+       "primary": "sad",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "idle",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "open-palms",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "angry",
+     "anim": "fist",
+     "acting": {
+      "listenerReaction": "angry",
+      "intensity": 0.8
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "বল ছাড়া খেলা হবে না!",
+    "files": [
+     "pilot-11.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 10
+   },
+   "beatId": "sad-angry",
+   "acting": {
+    "intent": "plead",
+    "emotion": {
+     "primary": "sad",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "angry",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 31.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 33.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "medium",
+    "cx": 760,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "scared",
+     "anim": "shake",
+     "acting": {
+      "intent": "warn",
+      "emotion": {
+       "primary": "scared",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "shake",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "both-hands-up",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "wide",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "steam"
+   ],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "পুচু! ঘুমাইও না!",
+    "files": [
+     "pilot-12.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 11
+   },
+   "beatId": "scared-sleep",
+   "acting": {
+    "intent": "warn",
+    "emotion": {
+     "primary": "scared",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "freeze",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 33.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 34.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "medium",
+    "cx": 760,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "scared",
+     "anim": "shake",
+     "acting": {
+      "intent": "warn",
+      "emotion": {
+       "primary": "scared",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "shake",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "both-hands-up",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "wide",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "shocked",
+     "anim": "idle",
+     "acting": {
+      "listenerReaction": "freeze",
+      "intensity": 0.8
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "পুচু! ঘুমাইও না!",
+    "files": [
+     "pilot-12.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 11
+   },
+   "beatId": "scared-sleep",
+   "acting": {
+    "intent": "warn",
+    "emotion": {
+     "primary": "scared",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "freeze",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 34.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 36.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "wide",
+    "cx": 700,
+    "cy": 380
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "excited",
+     "anim": "hop",
+     "acting": {
+      "intent": "tease",
+      "emotion": {
+       "primary": "excited",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "hop",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "both-hands-up",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "নাচলে বল আসবে!",
+    "files": [
+     "pilot-13.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 12
+   },
+   "beatId": "dance-spin",
+   "acting": {
+    "intent": "tease",
+    "emotion": {
+     "primary": "excited",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "delighted",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 36.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 37.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "wide",
+    "cx": 700,
+    "cy": 380
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "happy",
+     "anim": "hop",
+     "acting": {
+      "listenerReaction": "delighted",
+      "intensity": 0.8
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "excited",
+     "anim": "hop",
+     "acting": {
+      "intent": "tease",
+      "emotion": {
+       "primary": "excited",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "hop",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "both-hands-up",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "নাচলে বল আসবে!",
+    "files": [
+     "pilot-13.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 12
+   },
+   "beatId": "dance-spin",
+   "acting": {
+    "intent": "tease",
+    "emotion": {
+     "primary": "excited",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "delighted",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 37.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 39.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "shake",
+    "cx": 700,
+    "cy": 420
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "dizzy",
+     "anim": "fall",
+     "acting": {
+      "intent": "react",
+      "emotion": {
+       "primary": "dizzy",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "fall",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "open-palms",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "stars"
+   ],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "উফ! পইড়া গেলাম!",
+    "files": [
+     "pilot-14.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 13
+   },
+   "beatId": "fall-sit",
+   "acting": {
+    "intent": "react",
+    "emotion": {
+     "primary": "dizzy",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "gasp",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 39.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 40.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "shake",
+    "cx": 700,
+    "cy": 420
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "dizzy",
+     "anim": "fall",
+     "acting": {
+      "intent": "react",
+      "emotion": {
+       "primary": "dizzy",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "fall",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "open-palms",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "shocked",
+     "anim": "shake",
+     "acting": {
+      "listenerReaction": "gasp",
+      "intensity": 0.8
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "উফ! পইড়া গেলাম!",
+    "files": [
+     "pilot-14.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 13
+   },
+   "beatId": "fall-sit",
+   "acting": {
+    "intent": "react",
+    "emotion": {
+     "primary": "dizzy",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "gasp",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 40.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 42.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "medium",
+    "cx": 760,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "excited",
+     "anim": "talk",
+     "acting": {
+      "intent": "punchline",
+      "emotion": {
+       "primary": "excited",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "talk",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "reach",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "এই তো বল! ধরো!",
+    "files": [
+     "pilot-15.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 14
+   },
+   "beatId": "throw-kick",
+   "acting": {
+    "intent": "punchline",
+    "emotion": {
+     "primary": "excited",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "delighted",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 42.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 43.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "medium",
+    "cx": 760,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "excited",
+     "anim": "talk",
+     "acting": {
+      "intent": "punchline",
+      "emotion": {
+       "primary": "excited",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "talk",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "reach",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "raised",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "happy",
+     "anim": "hop",
+     "acting": {
+      "listenerReaction": "delighted",
+      "intensity": 0.8
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "এই তো বল! ধরো!",
+    "files": [
+     "pilot-15.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 14
+   },
+   "beatId": "throw-kick",
+   "acting": {
+    "intent": "punchline",
+    "emotion": {
+     "primary": "excited",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "delighted",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 43.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 45.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 940,
+    "cy": 430
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "laughing",
+     "anim": "kabil",
+     "acting": {
+      "intent": "punchline",
+      "emotion": {
+       "primary": "laughing",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "kabil",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "cover-mouth",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "grin"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "বল তো সামনেই ছিল!",
+    "files": [
+     "pilot-16.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 15
+   },
+   "beatId": "pocket-laugh",
+   "acting": {
+    "intent": "punchline",
+    "emotion": {
+     "primary": "laughing",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "laugh",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 45.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 46.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 940,
+    "cy": 430
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "laughing",
+     "anim": "laugh",
+     "acting": {
+      "listenerReaction": "laugh",
+      "intensity": 0.8
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "laughing",
+     "anim": "kabil",
+     "acting": {
+      "intent": "punchline",
+      "emotion": {
+       "primary": "laughing",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "kabil",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "cover-mouth",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "grin"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "বল তো সামনেই ছিল!",
+    "files": [
+     "pilot-16.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 15
+   },
+   "beatId": "pocket-laugh",
+   "acting": {
+    "intent": "punchline",
+    "emotion": {
+     "primary": "laughing",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "laugh",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 46.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 48.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "wide",
+    "cx": 700,
+    "cy": 380
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "happy",
+     "anim": "wave",
+     "acting": {
+      "intent": "celebrate",
+      "emotion": {
+       "primary": "happy",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "wave",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "raise-hand",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "grin"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "খেলা শুরু!",
+    "files": [
+     "pilot-17.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 16
+   },
+   "beatId": "celebrate",
+   "acting": {
+    "intent": "celebrate",
+    "emotion": {
+     "primary": "happy",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "delighted",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 48.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 49.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "wide",
+    "cx": 700,
+    "cy": 380
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "happy",
+     "anim": "wave",
+     "acting": {
+      "intent": "celebrate",
+      "emotion": {
+       "primary": "happy",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "wave",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "raise-hand",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "grin"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "happy",
+     "anim": "hop",
+     "acting": {
+      "listenerReaction": "delighted",
+      "intensity": 0.8
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "খেলা শুরু!",
+    "files": [
+     "pilot-17.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 16
+   },
+   "beatId": "celebrate",
+   "acting": {
+    "intent": "celebrate",
+    "emotion": {
+     "primary": "happy",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "delighted",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 49.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 51.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "medium",
+    "cx": 730,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "happy",
+     "anim": "crouch",
+     "acting": {
+      "intent": "comfort",
+      "emotion": {
+       "primary": "happy",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "crouch",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "open-palms",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "grin"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "ধন্যবাদ পুচু!",
+    "files": [
+     "pilot-18.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 17
+   },
+   "beatId": "thanks-bow",
+   "acting": {
+    "intent": "comfort",
+    "emotion": {
+     "primary": "happy",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "hop",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 51.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 52.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "medium",
+    "cx": 730,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "happy",
+     "anim": "crouch",
+     "acting": {
+      "intent": "comfort",
+      "emotion": {
+       "primary": "happy",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "crouch",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "open-palms",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "grin"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "excited",
+     "anim": "hop",
+     "acting": {
+      "listenerReaction": "hop",
+      "intensity": 0.8
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "ধন্যবাদ পুচু!",
+    "files": [
+     "pilot-18.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 17
+   },
+   "beatId": "thanks-bow",
+   "acting": {
+    "intent": "comfort",
+    "emotion": {
+     "primary": "happy",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "hop",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 52.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 54.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 580,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "confident",
+     "anim": "talk",
+     "acting": {
+      "intent": "explain",
+      "emotion": {
+       "primary": "confident",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "talk",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "point",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "আর হারাবো না, প্রমিস!",
+    "files": [
+     "pilot-19.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 18
+   },
+   "beatId": "promise-talk",
+   "acting": {
+    "intent": "explain",
+    "emotion": {
+     "primary": "confident",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "laugh",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 54.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 55.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "closeup",
+    "cx": 580,
+    "cy": 400
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": true,
+     "emotion": "confident",
+     "anim": "talk",
+     "acting": {
+      "intent": "explain",
+      "emotion": {
+       "primary": "confident",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "talk",
+       "energy": 0.85,
+       "facing": "right"
+      },
+      "upper": {
+       "gesture": "point",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": -4,
+       "lookAt": "puchu",
+       "lookTarget": {
+        "actor": "puchu",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "auto"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "laughing",
+     "anim": "laugh",
+     "acting": {
+      "listenerReaction": "laugh",
+      "intensity": 0.8
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "আর হারাবো না, প্রমিস!",
+    "files": [
+     "pilot-19.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 18
+   },
+   "beatId": "promise-talk",
+   "acting": {
+    "intent": "explain",
+    "emotion": {
+     "primary": "confident",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "puchu",
+     "reaction": "laugh",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 55.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 57.0,
+   "dur": 1.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "wide",
+    "cx": 700,
+    "cy": 380
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "idle",
+     "anim": "idle"
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "happy",
+     "anim": "idle",
+     "acting": {
+      "intent": "react",
+      "emotion": {
+       "primary": "happy",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "idle",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "none",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "grin"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "এবার একটু ঘুমাই...",
+    "files": [
+     "pilot-20.wav"
+    ],
+    "dur": 2.4,
+    "continues": true,
+    "index": 19
+   },
+   "beatId": "outro-sleep",
+   "acting": {
+    "intent": "react",
+    "emotion": {
+     "primary": "happy",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "nod",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "hook": "পুচুর উল্টা বুঝ",
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 57.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  },
+  {
+   "start": 58.0,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "wide",
+    "cx": 700,
+    "cy": 380
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 460,
+     "flip": 0,
+     "speaking": false,
+     "emotion": "happy",
+     "anim": "idle",
+     "acting": {
+      "listenerReaction": "nod",
+      "intensity": 0.8
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 830,
+     "y": 655,
+     "h": 280,
+     "flip": 1,
+     "speaking": true,
+     "emotion": "happy",
+     "anim": "idle",
+     "acting": {
+      "intent": "react",
+      "emotion": {
+       "primary": "happy",
+       "intensity": 0.85
+      },
+      "body": {
+       "action": "idle",
+       "energy": 0.85,
+       "facing": "left"
+      },
+      "upper": {
+       "gesture": "none",
+       "intensity": 0.85
+      },
+      "head": {
+       "tiltDeg": 4,
+       "lookAt": "arif",
+       "lookTarget": {
+        "actor": "arif",
+        "kind": "actor"
+       }
+      },
+      "face": {
+       "brow": "neutral",
+       "mouth": "grin"
+      },
+      "eyes": {
+       "gaze": "listener",
+       "eyelids": "open",
+       "blink": "normal"
+      }
+     }
+    }
+   ],
+   "props": [],
+   "fx": [],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "এবার একটু ঘুমাই...",
+    "files": [
+     "pilot-20.wav"
+    ],
+    "dur": 2.4,
+    "startOffset": 1.0,
+    "index": 19
+   },
+   "beatId": "outro-sleep",
+   "acting": {
+    "intent": "react",
+    "emotion": {
+     "primary": "happy",
+     "intensity": 0.85
+    },
+    "listener": {
+     "actor": "arif",
+     "reaction": "nod",
+     "delaySec": 1.0,
+     "intensity": 0.8
+    }
+   },
+   "synfig": {
+    "mode": "replace-actors",
+    "startFrom": 58.0,
+    "sequence": {
+     "pattern": "clips/pilot-synfig/frame-{frame}.png",
+     "fps": 24,
+     "frames": 1440,
+     "startFrame": 1,
+     "loop": false
+    },
+    "x": 640,
+    "y": 360,
+    "w": 1280,
+    "h": 720
+   }
+  }
+ ]
+}

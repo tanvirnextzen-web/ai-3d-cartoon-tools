@@ -1,0 +1,1703 @@
+{
+ "fps": 24,
+ "width": 1280,
+ "height": 720,
+ "totalDur": 106.379,
+ "shots": [
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 470,
+     "y": 650,
+     "h": 460,
+     "anim": "wave",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "puchu-front",
+     "x": 760,
+     "y": 650,
+     "h": 330,
+     "anim": "kabil",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "mini-front",
+     "x": 980,
+     "y": 650,
+     "h": 220,
+     "anim": "hop",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 2.6,
+   "dialogue": null,
+   "camera": {
+    "zoomFrom": 1.15,
+    "zoomTo": 1.0,
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": "পুচুর উল্টা বুঝ",
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": [
+    {
+     "file": "sparkle.wav",
+     "at": 0.2,
+     "vol": 0.5
+    },
+    {
+     "file": "pop.wav",
+     "at": 0.6,
+     "vol": 0.6
+    }
+   ],
+   "start": 0
+  },
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "rasel-front",
+     "x": 880,
+     "y": 650,
+     "h": 480,
+     "anim": "fist",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "arif-front",
+     "x": 330,
+     "y": 650,
+     "h": 450,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "shocked",
+     "speaking": false
+    },
+    {
+     "img": "puchu-front",
+     "x": 600,
+     "y": 650,
+     "h": 320,
+     "anim": "hop",
+     "flip": 0,
+     "emotion": "excited",
+     "speaking": false
+    }
+   ],
+   "dur": 1.4,
+   "dialogue": null,
+   "camera": {
+    "zoomFrom": 1.0,
+    "zoomTo": 1.45,
+    "cx": 760,
+    "cy": 330
+   },
+   "hook": "রাসেলের হাতে কী লুকানো?!",
+   "props": [],
+   "fx": [
+    "speed"
+   ],
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at": 0.1,
+     "vol": 0.7
+    },
+    {
+     "file": "pop.wav",
+     "at": 0.9,
+     "vol": 0.7
+    }
+   ],
+   "start": 2.6
+  },
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "rasel-front",
+     "x": 880,
+     "y": 650,
+     "h": 480,
+     "anim": "talk",
+     "flip": 0,
+     "emotion": "teasing",
+     "speaking": true
+    },
+    {
+     "img": "arif-front",
+     "x": 330,
+     "y": 650,
+     "h": 450,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "shocked",
+     "speaking": false
+    },
+    {
+     "img": "puchu-front",
+     "x": 600,
+     "y": 650,
+     "h": 320,
+     "anim": "idle",
+     "flip": 0,
+     "emotion": "excited",
+     "speaking": false
+    }
+   ],
+   "dur": 6.342,
+   "dialogue": {
+    "speaker": "rasel",
+    "text": "আরিফ, আমার হাতের পাঁচটা এখনো বের করিনি! বের করলে তোর খেলা শেষ!",
+    "files": [
+     "rasel-1.wav"
+    ],
+    "dur": 5.992,
+    "index": 0
+   },
+   "camera": {
+    "zoomFrom": 1.25,
+    "zoomTo": 1.35,
+    "cx": 760,
+    "cy": 340
+   },
+   "hook": "রাসেলের হাতে কী লুকানো?!",
+   "props": [],
+   "fx": [],
+   "sfx": [],
+   "start": 4.0
+  },
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 640,
+     "y": 660,
+     "h": 340,
+     "anim": "talk",
+     "flip": 0,
+     "emotion": "excited",
+     "speaking": true
+    },
+    {
+     "img": "arif-left",
+     "x": 300,
+     "y": 650,
+     "h": 450,
+     "anim": "idle",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "rasel-front",
+     "x": 980,
+     "y": 650,
+     "h": 460,
+     "anim": "fist",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 4.187,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "হাতের পাঁচটা?! নিশ্চয়ই পাঁচটা মচমচে ভাজা মাছ!",
+    "files": [
+     "puchu-1.wav"
+    ],
+    "dur": 3.837,
+    "index": 1
+   },
+   "camera": {
+    "zoomFrom": 1.3,
+    "zoomTo": 1.7,
+    "cx": 640,
+    "cy": 430
+   },
+   "hook": null,
+   "props": [
+    {
+     "img": "props/prop-fish-plate-1.png",
+     "x": 850,
+     "y": 270,
+     "h": 150,
+     "anim": "float",
+     "flip": 0,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": [],
+   "start": 10.342
+  },
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "arif-right",
+     "x": 300,
+     "y": 650,
+     "h": 450,
+     "anim": "walk:480",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "puchu-move-1",
+     "x": 520,
+     "y": 650,
+     "h": 348,
+     "anim": "run:760",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "rasel-front",
+     "x": 980,
+     "y": 650,
+     "h": 470,
+     "anim": "fist",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 2.2,
+   "dialogue": null,
+   "camera": {
+    "zoomFrom": 1.0,
+    "zoomTo": 1.08,
+    "cx": 640,
+    "cy": 380
+   },
+   "hook": null,
+   "props": [
+    {
+     "img": "props/prop-marbles.png",
+     "x": 700,
+     "y": 665,
+     "h": 90,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "dust"
+   ],
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at": 0.3,
+     "vol": 0.5
+    },
+    {
+     "file": "pop.wav",
+     "at": 1.6,
+     "vol": 0.6
+    }
+   ],
+   "start": 14.529
+  },
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 430,
+     "y": 650,
+     "h": 470,
+     "anim": "talk",
+     "flip": 0,
+     "emotion": "planning",
+     "speaking": true
+    },
+    {
+     "img": "puchu-front",
+     "x": 760,
+     "y": 650,
+     "h": 330,
+     "anim": "idle",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "rasel-front",
+     "x": 1050,
+     "y": 650,
+     "h": 440,
+     "anim": "fist",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 9.132,
+   "dialogue": {
+    "speaker": "arif",
+    "text": "পুচু, রাসেল খুব চালাক। ও বলছে ওর কাছে নাকি হাতের পাঁচ আছে। তুই নজর রাখিস, ও যেন কোনো চিটিং না করে!",
+    "files": [
+     "arif-1.wav"
+    ],
+    "dur": 8.782,
+    "index": 2
+   },
+   "camera": {
+    "zoomFrom": 1.15,
+    "zoomTo": 1.3,
+    "cx": 560,
+    "cy": 360
+   },
+   "hook": null,
+   "props": [],
+   "fx": [],
+   "sfx": [],
+   "start": 16.729
+  },
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 640,
+     "y": 660,
+     "h": 350,
+     "anim": "kabil",
+     "flip": 0,
+     "emotion": "confident",
+     "speaking": true
+    },
+    {
+     "img": "arif-front",
+     "x": 320,
+     "y": 650,
+     "h": 450,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "rasel-front",
+     "x": 980,
+     "y": 650,
+     "h": 450,
+     "anim": "fist",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 6.314,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "চিন্তা করিস না আরিফ! আমি সব বুঝে গেছি! ও হাতের ভেতর পাঁচটা খাবার লুকিয়ে রেখেছে!",
+    "files": [
+     "puchu-2.wav"
+    ],
+    "dur": 5.964,
+    "index": 3
+   },
+   "camera": {
+    "zoomFrom": 1.25,
+    "zoomTo": 1.55,
+    "cx": 640,
+    "cy": 430
+   },
+   "hook": null,
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": [],
+   "start": 25.861
+  },
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 500,
+     "y": 650,
+     "h": 480,
+     "anim": "talk",
+     "flip": 0,
+     "emotion": "angry",
+     "speaking": true
+    },
+    {
+     "img": "puchu-front",
+     "x": 820,
+     "y": 650,
+     "h": 320,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "confused",
+     "speaking": false
+    }
+   ],
+   "dur": 6.204,
+   "dialogue": {
+    "speaker": "arif",
+    "text": "আরে না রে গাধা! হাতের পাঁচ মানে শেষ চাল বা গোপন বুদ্ধি! তুই চুপচাপ দেখ!",
+    "files": [
+     "arif-2.wav"
+    ],
+    "dur": 5.854,
+    "index": 4
+   },
+   "camera": {
+    "zoomFrom": 1.2,
+    "zoomTo": 1.45,
+    "cx": 540,
+    "cy": 350
+   },
+   "hook": null,
+   "props": [],
+   "fx": [
+    "steam:500"
+   ],
+   "sfx": [
+    {
+     "file": "pop.wav",
+     "at": 0.2,
+     "vol": 0.5
+    }
+   ],
+   "start": 32.175
+  },
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "rasel-left",
+     "x": 920,
+     "y": 650,
+     "h": 470,
+     "anim": "crouch",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "puchu-move-3",
+     "x": 260,
+     "y": 650,
+     "h": 333,
+     "anim": "sneak:700",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "arif-front",
+     "x": 180,
+     "y": 650,
+     "h": 430,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 3.0,
+   "dialogue": null,
+   "camera": {
+    "zoomFrom": 1.05,
+    "zoomTo": 1.25,
+    "cx": 700,
+    "cy": 400
+   },
+   "hook": null,
+   "props": [
+    {
+     "img": "props/prop-marbles.png",
+     "x": 820,
+     "y": 665,
+     "h": 80,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "speed"
+   ],
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at": 1.8,
+     "vol": 0.6
+    }
+   ],
+   "start": 38.379
+  },
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "puchu-move-2",
+     "x": 760,
+     "y": 600,
+     "h": 377,
+     "anim": "jump:880",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "rasel-front",
+     "x": 980,
+     "y": 650,
+     "h": 470,
+     "anim": "fall",
+     "flip": 0,
+     "emotion": "shocked",
+     "speaking": false
+    },
+    {
+     "img": "arif-front",
+     "x": 300,
+     "y": 650,
+     "h": 440,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 1.6,
+   "dialogue": null,
+   "camera": {
+    "zoomFrom": 1.2,
+    "zoomTo": 1.4,
+    "cx": 860,
+    "cy": 380
+   },
+   "hook": null,
+   "props": [],
+   "fx": [
+    "stars",
+    "dust"
+   ],
+   "sfx": [
+    {
+     "file": "boing.wav",
+     "at": 0.1,
+     "vol": 0.7
+    },
+    {
+     "file": "crash.wav",
+     "at": 0.8,
+     "vol": 0.6
+    },
+    {
+     "file": "thud.wav",
+     "at": 0.85,
+     "vol": 0.7
+    }
+   ],
+   "start": 41.379
+  },
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "rasel-front",
+     "x": 820,
+     "y": 650,
+     "h": 480,
+     "anim": "talk",
+     "flip": 0,
+     "emotion": "shocked",
+     "speaking": true
+    },
+    {
+     "img": "puchu-front",
+     "x": 520,
+     "y": 650,
+     "h": 320,
+     "anim": "idle",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "arif-front",
+     "x": 240,
+     "y": 650,
+     "h": 430,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 2.735,
+   "dialogue": {
+    "speaker": "rasel",
+    "text": "ওরে বাবা! এই বিড়াল আমার হাত টানছে কেন?!",
+    "files": [
+     "rasel-2.wav"
+    ],
+    "dur": 2.385,
+    "index": 5
+   },
+   "camera": {
+    "zoomFrom": 1.25,
+    "zoomTo": 1.45,
+    "cx": 760,
+    "cy": 350
+   },
+   "hook": null,
+   "props": [],
+   "fx": [
+    "question:820"
+   ],
+   "sfx": [],
+   "start": 42.979
+  },
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 640,
+     "y": 660,
+     "h": 350,
+     "anim": "talk",
+     "flip": 0,
+     "emotion": "disappointed",
+     "speaking": true
+    },
+    {
+     "img": "rasel-front",
+     "x": 960,
+     "y": 650,
+     "h": 450,
+     "anim": "laugh",
+     "flip": 0,
+     "emotion": "laughing",
+     "speaking": false
+    },
+    {
+     "img": "arif-front",
+     "x": 300,
+     "y": 650,
+     "h": 440,
+     "anim": "facepalm",
+     "flip": 0,
+     "emotion": "frustrated",
+     "speaking": false
+    }
+   ],
+   "dur": 3.035,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "অ্যাঁ?! এখানে তো কিচ্ছু নেই! খালি হাত!",
+    "files": [
+     "puchu-3.wav"
+    ],
+    "dur": 2.685,
+    "index": 6
+   },
+   "camera": {
+    "zoomFrom": 1.3,
+    "zoomTo": 1.6,
+    "cx": 640,
+    "cy": 430
+   },
+   "hook": null,
+   "props": [],
+   "fx": [
+    "question:640"
+   ],
+   "sfx": [
+    {
+     "file": "slide-whistle.wav",
+     "at": 2.0,
+     "vol": 0.4
+    }
+   ],
+   "start": 45.714
+  },
+  {
+   "bg": "bg-chadokan",
+   "actors": [
+    {
+     "img": "karim-chacha-front",
+     "x": 880,
+     "y": 610,
+     "h": 470,
+     "anim": "idle",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "arif-right",
+     "x": 240,
+     "y": 650,
+     "h": 450,
+     "anim": "walk:420",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "puchu-move-1",
+     "x": 420,
+     "y": 650,
+     "h": 333,
+     "anim": "run:600",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 2.0,
+   "dialogue": null,
+   "camera": {
+    "zoomFrom": 1.0,
+    "zoomTo": 1.12,
+    "cx": 640,
+    "cy": 380
+   },
+   "hook": null,
+   "props": [
+    {
+     "img": "props/prop-bench.png",
+     "x": 880,
+     "y": 680,
+     "h": 190,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "fg"
+    },
+    {
+     "img": "props/prop-kettle.png",
+     "x": 760,
+     "y": 560,
+     "h": 130,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "fg"
+    },
+    {
+     "img": "props/prop-biscuit-jar.png",
+     "x": 1010,
+     "y": 545,
+     "h": 170,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "fg"
+    }
+   ],
+   "fx": [
+    "paw:1010,500"
+   ],
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at": 0.4,
+     "vol": 0.4
+    },
+    {
+     "file": "pop.wav",
+     "at": 1.5,
+     "vol": 0.5
+    }
+   ],
+   "start": 48.749
+  },
+  {
+   "bg": "bg-chadokan",
+   "actors": [
+    {
+     "img": "karim-chacha-front",
+     "x": 880,
+     "y": 610,
+     "h": 480,
+     "anim": "talk",
+     "flip": 0,
+     "emotion": "teasing",
+     "speaking": true
+    },
+    {
+     "img": "arif-front",
+     "x": 400,
+     "y": 650,
+     "h": 460,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "puchu-front",
+     "x": 640,
+     "y": 650,
+     "h": 310,
+     "anim": "idle",
+     "flip": 0,
+     "emotion": "excited",
+     "speaking": false
+    }
+   ],
+   "dur": 6.843,
+   "dialogue": {
+    "speaker": "karim",
+    "text": "কিরে আরিফ, শুনলাম রাসেলের সাথে নাকি হেরে যাচ্ছিস? তোর কি আর কোনো হাতের পাঁচ বাকি নেই?",
+    "files": [
+     "karim-1.wav"
+    ],
+    "dur": 6.493,
+    "index": 7
+   },
+   "camera": {
+    "zoomFrom": 1.1,
+    "zoomTo": 1.3,
+    "cx": 780,
+    "cy": 350
+   },
+   "hook": null,
+   "props": [
+    {
+     "img": "props/prop-bench.png",
+     "x": 880,
+     "y": 680,
+     "h": 190,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "fg"
+    },
+    {
+     "img": "props/prop-kettle.png",
+     "x": 740,
+     "y": 565,
+     "h": 120,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "fg"
+    },
+    {
+     "img": "props/prop-biscuit-jar.png",
+     "x": 1030,
+     "y": 540,
+     "h": 180,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "fg"
+    }
+   ],
+   "fx": [
+    "paw:1030,495"
+   ],
+   "sfx": [],
+   "start": 50.749
+  },
+  {
+   "bg": "bg-chadokan",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 640,
+     "y": 660,
+     "h": 350,
+     "anim": "hop",
+     "flip": 0,
+     "emotion": "excited",
+     "speaking": true
+    },
+    {
+     "img": "arif-front",
+     "x": 330,
+     "y": 650,
+     "h": 450,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "karim-chacha-front",
+     "x": 980,
+     "y": 610,
+     "h": 450,
+     "anim": "idle",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 5.689,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "এই তো! চাচাও জানে! রাসেল বয়াম থেকে পাঁচটা বিস্কুট হাতের মুঠোয় লুকিয়েছে!",
+    "files": [
+     "puchu-4.wav"
+    ],
+    "dur": 5.339,
+    "index": 8
+   },
+   "camera": {
+    "zoomFrom": 1.25,
+    "zoomTo": 1.55,
+    "cx": 640,
+    "cy": 420
+   },
+   "hook": null,
+   "props": [
+    {
+     "img": "props/prop-biscuit-jar.png",
+     "x": 1030,
+     "y": 540,
+     "h": 180,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "fg"
+    },
+    {
+     "img": "props/prop-bench.png",
+     "x": 900,
+     "y": 680,
+     "h": 180,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "fg"
+    }
+   ],
+   "fx": [
+    "sparkle",
+    "paw:1030,495"
+   ],
+   "sfx": [],
+   "start": 57.592
+  },
+  {
+   "bg": "bg-chadokan",
+   "actors": [
+    {
+     "img": "puchu-move-2",
+     "x": 600,
+     "y": 560,
+     "h": 391,
+     "anim": "jump:960",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "arif-front",
+     "x": 300,
+     "y": 650,
+     "h": 450,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "shocked",
+     "speaking": false
+    },
+    {
+     "img": "karim-chacha-front",
+     "x": 1080,
+     "y": 610,
+     "h": 440,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 2.4,
+   "dialogue": null,
+   "camera": {
+    "zoomFrom": 1.15,
+    "zoomTo": 1.35,
+    "cx": 800,
+    "cy": 400
+   },
+   "hook": null,
+   "props": [
+    {
+     "img": "props/prop-biscuit-jar.png",
+     "x": 1030,
+     "y": 540,
+     "h": 180,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "fg"
+    },
+    {
+     "img": "props/prop-kolshi-basket.png",
+     "x": 960,
+     "y": 665,
+     "h": 200,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "fg"
+    }
+   ],
+   "fx": [
+    "dust",
+    "stars"
+   ],
+   "sfx": [
+    {
+     "file": "whoosh.wav",
+     "at": 0.1,
+     "vol": 0.7
+    },
+    {
+     "file": "crash.wav",
+     "at": 1.0,
+     "vol": 0.8
+    },
+    {
+     "file": "boing.wav",
+     "at": 1.05,
+     "vol": 0.6
+    }
+   ],
+   "start": 63.281
+  },
+  {
+   "bg": "bg-chadokan",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 520,
+     "y": 650,
+     "h": 490,
+     "anim": "talk",
+     "flip": 0,
+     "emotion": "angry",
+     "speaking": true
+    },
+    {
+     "img": "puchu-front",
+     "x": 850,
+     "y": 650,
+     "h": 300,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "confused",
+     "speaking": false
+    }
+   ],
+   "dur": 3.493,
+   "dialogue": {
+    "speaker": "arif",
+    "text": "পুচু!! তোর জন্য আজকে আমার মানসম্মান সব গেল!",
+    "files": [
+     "arif-3.wav"
+    ],
+    "dur": 3.143,
+    "index": 9
+   },
+   "camera": {
+    "zoomFrom": 1.25,
+    "zoomTo": 1.55,
+    "cx": 560,
+    "cy": 350
+   },
+   "hook": null,
+   "props": [],
+   "fx": [
+    "steam:520"
+   ],
+   "sfx": [
+    {
+     "file": "record-scratch.wav",
+     "at": 0.1,
+     "vol": 0.35
+    }
+   ],
+   "start": 65.681
+  },
+  {
+   "bg": "bg-rasta",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 450,
+     "y": 650,
+     "h": 470,
+     "anim": "talk",
+     "flip": 0,
+     "emotion": "planning",
+     "speaking": true
+    },
+    {
+     "img": "puchu-front",
+     "x": 780,
+     "y": 650,
+     "h": 330,
+     "anim": "idle",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 8.222,
+   "dialogue": {
+    "speaker": "arif",
+    "text": "শোন পুচু, এবার আমি ওকে কথায় আটকাব। তুই শুধু আমার ইশারায় ওর সামনের কলসিটা সরিয়ে দিবি, যাতে ও হোঁচট খায়।",
+    "files": [
+     "arif-4.wav"
+    ],
+    "dur": 7.872,
+    "index": 10
+   },
+   "camera": {
+    "zoomFrom": 1.1,
+    "zoomTo": 1.3,
+    "cx": 580,
+    "cy": 360
+   },
+   "hook": null,
+   "props": [
+    {
+     "img": "props/prop-kolshi-basket.png",
+     "x": 1020,
+     "y": 660,
+     "h": 190,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "mid"
+    }
+   ],
+   "fx": [],
+   "sfx": [],
+   "start": 69.174
+  },
+  {
+   "bg": "bg-rasta",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 640,
+     "y": 660,
+     "h": 350,
+     "anim": "kabil",
+     "flip": 0,
+     "emotion": "confident",
+     "speaking": true
+    },
+    {
+     "img": "arif-front",
+     "x": 320,
+     "y": 650,
+     "h": 450,
+     "anim": "idle",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 4.274,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "একদম রেডি! এবার ওর হাতের পাঁচটা বের করেই ছাড়ব!",
+    "files": [
+     "puchu-5.wav"
+    ],
+    "dur": 3.924,
+    "index": 11
+   },
+   "camera": {
+    "zoomFrom": 1.3,
+    "zoomTo": 1.6,
+    "cx": 640,
+    "cy": 430
+   },
+   "hook": null,
+   "props": [
+    {
+     "img": "props/prop-kolshi-basket.png",
+     "x": 1020,
+     "y": 660,
+     "h": 190,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": [],
+   "start": 77.396
+  },
+  {
+   "bg": "bg-rasta",
+   "actors": [
+    {
+     "img": "rasel-right",
+     "x": 180,
+     "y": 650,
+     "h": 470,
+     "anim": "walk:640",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "puchu-move-3",
+     "x": 900,
+     "y": 650,
+     "h": 348,
+     "anim": "sneak:700",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "arif-left",
+     "x": 1120,
+     "y": 650,
+     "h": 430,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 3.0,
+   "dialogue": null,
+   "camera": {
+    "zoomFrom": 1.0,
+    "zoomTo": 1.15,
+    "cx": 640,
+    "cy": 390
+   },
+   "hook": null,
+   "props": [
+    {
+     "img": "props/prop-kolshi-basket.png",
+     "x": 1020,
+     "y": 660,
+     "h": 190,
+     "anim": "idle",
+     "flip": 0,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "speed"
+   ],
+   "sfx": [
+    {
+     "file": "birds-chirp.wav",
+     "at": 0.2,
+     "vol": 0.25
+    },
+    {
+     "file": "whoosh.wav",
+     "at": 2.0,
+     "vol": 0.5
+    }
+   ],
+   "start": 81.67
+  },
+  {
+   "bg": "bg-rasta",
+   "actors": [
+    {
+     "img": "rasel-front",
+     "x": 700,
+     "y": 650,
+     "h": 470,
+     "anim": "fall",
+     "flip": 0,
+     "emotion": "shocked",
+     "speaking": false
+    },
+    {
+     "img": "puchu-front",
+     "x": 520,
+     "y": 660,
+     "h": 300,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "arif-front",
+     "x": 1020,
+     "y": 650,
+     "h": 450,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "shocked",
+     "speaking": false
+    }
+   ],
+   "dur": 2.2,
+   "dialogue": null,
+   "camera": {
+    "zoomFrom": 1.15,
+    "zoomTo": 1.4,
+    "cx": 760,
+    "cy": 400
+   },
+   "hook": null,
+   "props": [],
+   "fx": [
+    "mud",
+    "stars"
+   ],
+   "sfx": [
+    {
+     "file": "slide-whistle.wav",
+     "at": 0.1,
+     "vol": 0.5
+    },
+    {
+     "file": "splash.wav",
+     "at": 0.9,
+     "vol": 0.9
+    },
+    {
+     "file": "thud.wav",
+     "at": 0.95,
+     "vol": 0.7
+    }
+   ],
+   "start": 84.67
+  },
+  {
+   "bg": "bg-rasta",
+   "actors": [
+    {
+     "img": "rasel-front",
+     "x": 420,
+     "y": 650,
+     "h": 480,
+     "anim": "laugh",
+     "flip": 0,
+     "emotion": "laughing",
+     "speaking": true
+    },
+    {
+     "img": "arif-front",
+     "x": 820,
+     "y": 650,
+     "h": 460,
+     "anim": "shake",
+     "flip": 0,
+     "emotion": "dizzy",
+     "speaking": false
+    },
+    {
+     "img": "puchu-front",
+     "x": 1080,
+     "y": 650,
+     "h": 300,
+     "anim": "kabil",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 5.317,
+   "dialogue": {
+    "speaker": "rasel",
+    "text": "হাহা! আরিফ, আমার হাতের পাঁচ তো ছিলই না, তোর বিড়ালই তোকে হারিয়ে দিল!",
+    "files": [
+     "rasel-3.wav"
+    ],
+    "dur": 4.967,
+    "index": 12
+   },
+   "camera": {
+    "zoomFrom": 1.1,
+    "zoomTo": 1.3,
+    "cx": 600,
+    "cy": 360
+   },
+   "hook": null,
+   "props": [
+    {
+     "img": "props/prop-marbles.png",
+     "x": 560,
+     "y": 430,
+     "h": 80,
+     "anim": "float",
+     "flip": 0,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "birds:820",
+    "mudface:820"
+   ],
+   "sfx": [],
+   "start": 86.87
+  },
+  {
+   "bg": "bg-rasta",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 640,
+     "y": 650,
+     "h": 490,
+     "anim": "talk",
+     "flip": 0,
+     "emotion": "crying",
+     "speaking": true
+    },
+    {
+     "img": "puchu-front",
+     "x": 980,
+     "y": 650,
+     "h": 310,
+     "anim": "idle",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 2.428,
+   "dialogue": {
+    "speaker": "arif",
+    "text": "পুচু... তুই এটা কী করলি?!",
+    "files": [
+     "arif-5.wav"
+    ],
+    "dur": 2.078,
+    "index": 13
+   },
+   "camera": {
+    "zoomFrom": 1.3,
+    "zoomTo": 1.6,
+    "cx": 640,
+    "cy": 350
+   },
+   "hook": null,
+   "props": [],
+   "fx": [
+    "birds:640",
+    "mudface:640",
+    "tears:640"
+   ],
+   "sfx": [],
+   "start": 92.187
+  },
+  {
+   "bg": "bg-rasta",
+   "actors": [
+    {
+     "img": "puchu-front",
+     "x": 640,
+     "y": 660,
+     "h": 360,
+     "anim": "kabil",
+     "flip": 0,
+     "emotion": "confident",
+     "speaking": true
+    },
+    {
+     "img": "arif-front",
+     "x": 300,
+     "y": 650,
+     "h": 450,
+     "anim": "facepalm",
+     "flip": 0,
+     "emotion": "frustrated",
+     "speaking": false
+    },
+    {
+     "img": "rasel-front",
+     "x": 980,
+     "y": 650,
+     "h": 450,
+     "anim": "laugh",
+     "flip": 0,
+     "emotion": "laughing",
+     "speaking": false
+    }
+   ],
+   "dur": 5.289,
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "কী আর করব? ও তো বলল হাতের পাঁচটা বের করবে—আমি তো উল্টাই বুঝলাম!",
+    "files": [
+     "puchu-6.wav"
+    ],
+    "dur": 4.939,
+    "index": 14
+   },
+   "camera": {
+    "zoomFrom": 1.25,
+    "zoomTo": 1.6,
+    "cx": 640,
+    "cy": 430
+   },
+   "hook": null,
+   "props": [],
+   "fx": [
+    "sparkle",
+    "mudface:300"
+   ],
+   "sfx": [
+    {
+     "file": "record-scratch.wav",
+     "at": 3.4,
+     "vol": 0.5
+    },
+    {
+     "file": "pop.wav",
+     "at": 4.2,
+     "vol": 0.6
+    }
+   ],
+   "start": 94.615
+  },
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 470,
+     "y": 650,
+     "h": 470,
+     "anim": "wave",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": true
+    },
+    {
+     "img": "puchu-front",
+     "x": 760,
+     "y": 650,
+     "h": 340,
+     "anim": "hop",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": true
+    },
+    {
+     "img": "mini-front",
+     "x": 1020,
+     "y": 650,
+     "h": 230,
+     "anim": "hop",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 4.275,
+   "dialogue": {
+    "speaker": "both",
+    "text": "ভিডিও ভালো লাগলে লাইক দিন, সাবস্ক্রাইব করুন—আবার দেখা হবে!",
+    "files": [
+     "puchu-7.wav",
+     "arif-6.wav"
+    ],
+    "dur": 3.925,
+    "index": 15
+   },
+   "camera": {
+    "zoomFrom": 1.1,
+    "zoomTo": 1.0,
+    "cx": 640,
+    "cy": 380
+   },
+   "hook": "আবার দেখা হবে!",
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": [
+    {
+     "file": "sparkle.wav",
+     "at": 3.2,
+     "vol": 0.5
+    }
+   ],
+   "start": 99.904
+  },
+  {
+   "bg": "bg-uthan",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 470,
+     "y": 650,
+     "h": 460,
+     "anim": "wave",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "puchu-front",
+     "x": 760,
+     "y": 650,
+     "h": 330,
+     "anim": "kabil",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    },
+    {
+     "img": "mini-front",
+     "x": 980,
+     "y": 650,
+     "h": 220,
+     "anim": "hop",
+     "flip": 0,
+     "emotion": "idle",
+     "speaking": false
+    }
+   ],
+   "dur": 2.2,
+   "dialogue": null,
+   "camera": {
+    "zoomFrom": 1.0,
+    "zoomTo": 1.08,
+    "cx": 640,
+    "cy": 380
+   },
+   "hook": "পুচুর উল্টা বুঝ",
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "sfx": [
+    {
+     "file": "bgm-comedy-sting.wav",
+     "at": 0.1,
+     "vol": 0.5
+    }
+   ],
+   "start": 104.179
+  }
+ ]
+}

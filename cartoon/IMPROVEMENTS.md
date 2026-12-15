@@ -110,3 +110,73 @@ Note: Karim Chacha voice missing ~01:40 in yt02 final per critique — verify/fi
 - Fixes applied in Ep4: tighter camera baseline (1.13-1.24, camY down), hook text on dark pill with gold border, Arif travels aside twice + Puchu pot-walk across courtyard, flower crown instead of face overlay, biscuit prop big (r34 x1.15) in foreground hand.
 - Daily code improvement: Mitu rig (yellow frock, braids+ribbons, locked design; backlog #6) + reusable FlowerBurst particle (petals+sparkles; backlog #8) + Hari prop with hidden paw-print that arcs ground->head->ground.
 - Script rules applied: lines 3-5 words, cholti Bangla, show-don't-tell, want-vs-obstacle (biscuit vs silence), rule-of-three, tag punch, no moral.
+- Ep4 self-review (2026-12-14): 51.67s, 720x1280, loudnorm -15.05 LUFS. Stills caught hari at Puchu rear (inverted-pot origin + flip sign) and biscuit floating/cropped at right edge under camera zoom — fixed (hari origin puchuY-232, x follows flip; Mitu x548->508, biscuit in hand, hari x584) and re-rendered. Pot-walk displacement verified (19.6s centre -> 22.5s left). Weak: Mitu raised arm mostly hidden behind braid (biscuit sits at hand point, reads ok); inflate cheeks subtle; Arif flower crown stays whole episode (continuity gag, intentional).
+- Render route lesson: InstaBox render 1550 frames in ~3min (concurrency 3, /usr/bin/chromium, Bengali font installed to ~/.fonts) vs local ~5%/6.5min competing. Download: helper print truncates 12k, but direct API exec returns up to ~786432 raw bytes/chunk — chunk dd+base64 at 700k via instabox.call import; md5 verified. render.mjs now CHROME_PATH/RENDER_CONCURRENCY env-portable.
+
+## RULE (2026-12-14, Tanvir): New engine only
+Ekhon theke SOB episode shared engine/ + tools/ diye hobe. Old PIL/episode-duplicate code (gen-music.mjs, per-episode src/render/mix/gen scripts) delete kora hoyeche — ar use kora jabe na, notun kore bananoo jabe na. Episode folder e shudhu script, shot-list, audio, final video thakbe.
+
+## Render machine decision (2026-12-14, measured yt04-kan-patla)
+- VM: 864 frames (36s video) = 664s render (~18.4 min per video-minute, concurrency 2, shared CPU). Full-video single render crashed EPIPE at 70% because /tmp tmpfs 97% full with stale remotion bundles — always TMPDIR=~/.cache/render-tmp + clean /tmp/remotion-* before VM renders.
+- InstaBox ikri-worker: same 863 frames = 102.5s (concurrency 3, 4 vCPU), test still 13s incl bundle. Sync pruned bundle 11MB upload_par 109s (chunk 49152, conc 8; 262144 chunk = HTTP 400), part download 24MB = 44s (download_par chunk 262144 conc 8).
+- DECISION (Tanvir 2026-12-14): next render theke FULL render InstaBox-e, 50/50 split na; VM QA/Whisper/prep parallel. InstaBox path ready: /data/cartoon/engine (current src+public subset synced 2026-12-14), CHROME_EXECUTABLE=/data/cartoon/chrome-webgl.sh, TMPDIR=/data/tmp.
+
+## 2026-12-14 body-part FK rig prototype
+Arif 14 + Puchu 15 masked layers (tools/make-body-parts.py), joint pivots in
+anchors.json bodyParts, nested FK in engine/src/BodyPartRig.tsx, actor
+bodyRig/bodyPose, procedural wave/walk/talk poses. Neutral MAE arif 0.44.
+Limit: occlusion gaps at large bends (wave sleeve flap), front pose only.
+Details: assets-library/parts/README.md; clip assets-library/parts/prototype/.
+
+## yt04 Gemini feedback validation + v2 (2026-12-14)
+- VALID: Puchu h320-360 vs kids 450-470 (71-80%) -> x0.78 (250-281); fall rot-72 cropped -> -34; hari y430/h190 covered face -> head-anchored h118, eyes visible; tea cups 760,560 floating -> counter 430,432; Karim 480-490 floating -> 430 beside stall; puchu-laughing quadruped + all expression poses are bust closeups (inconsistent) -> Arif/Puchu front art + bodyRig (42 actors), front anchors; speed lines 170x6 thin white -> 210x16 tapered wedges; clipPath/body-part holes: overlap caps extended to 15-20%+ in make-body-parts.py (head .39->.46 etc), neutral MAE arif 0.35/puchu 2.91, head neck pivot already in rig.
+- REJECTED/nuanced: "tea cups ear anchor" - cups were at belly height (y560), not ear; counter placement is correct fix. Expression loss: front art neutral, emotion now via body pose/mouth only.
+- v2 render InstaBox 151.7s, 71.92s, stills contact-v2.jpg verified.
+
+## SVG vector rig (2026-12-14, Gemini spec validated)
+Cut-PNG parts tore at joints -> SvgActor.tsx drawn vector Arif+Puchu,
+joint caps fill-only (outline cap circle read as doll joints, removed),
+smear ghosts, hit-stop 0.125s, overshoot ease, emotionFace brow/lid/
+pupil, twoBoneIK, FK biscuit/hari props, 3/4 profile compress/flip.
+Demo assets-library/svg-rig/prototype/ 8s; InstaBox render 42s vs VM
+>136s. Limit: front/3-4 only, torso boxy vs locked sheet.
+
+## 2026-12-14 yt04 v3 (Gemini verdict validated)
+- Abandoned SVG redraw for episodes; restored locked illustrated art:
+  expression/action poses (50 actors), walk frames (4), front (5).
+- No mouthless skin patch, no bodyRig cut parts, no canned wave (8 removed).
+- Mouth overlay only on clean per-pose anchors (19 speaking); walk
+  side-profile speaking = no overlay (front anchor put mouth on cheek,
+  caught in still check, fixed in CharacterRig walkFrames guard).
+- pure.ts: jump anticipation crouch + asymmetric easeOut, fall
+  anticipation lean-back + accelerating drop + hit-stop squash hold.
+- v2 scale/prop fixes kept. InstaBox render 163.5s, 71.92s final.
+- Known: tea-cup prop sits on Karim torso in one shot (wide pose);
+  expression bust poses jump-cut between emotions.
+
+## 2026-12-14 yt04 v4 (Gemini remaining points validated)
+- Stationary dialogue: 4 speaking+walk shots (1,4,11,14) -> expression pose, no walkFrames.
+- Tea cups flush counter (bottom 460->475); bucket raised bottom 715->650;
+  kolshi shifted x880->1030 (off Puchu) bottom 720->650; hari same sunk fix.
+- Mouth: CSS overlay now rotates by anchor rot (was sprite-only); noMouthOverlay
+  suppresses overlay on open-mouth art poses (22 speaking, double-mouth).
+- Rasel variety: teasing 9/11 -> laughing4/happy3/teasing1/shocked1/confused1.
+- Validator PASS (1 pre-existing warn Karim y858), InstaBox render 160.3s,
+  yt04-kan-patla-v4.mp4 71.92s, contact-v4.jpg frame-checked.
+- Limit: open-mouth poses have no lip-sync overlay (art mouth static open);
+  Rasel closeup still large vs Puchu (camera zoom, pre-existing).
+
+## 2026-12-14 pilot-synfig 1-min pilot (Synfig+acting+Remotion, InstaBox)
+- "বলটা কই?!" 20 beats x3s=60.0s, Arif+Puchu pairs cover all 30 motions
+  (asserted in episodes/pilot-synfig/make_pilot.py, one table ->
+  pilot.acting.json + pilot.scene.json). Ball centre-stage gag, handR
+  attach 43.2s throw/kick payoff.
+- First REAL Synfig render of new rig (AppImage /data/synfig.appimage):
+  transparent PNG seq 1441f 1280x720, 367s, 357MB; alpha + joints verified
+  vs PIL preview (benchmark origin bug fix confirmed in Synfig itself).
+- Remotion replace-actors composite (bg/FX/hook/karaoke over Synfig seq,
+  startFrom=beat start): 1440f in 147.6s concurrency 3. Needed pixi.js
+  8.23.0 installed on InstaBox /data/video-tools (MeshActor dep).
+- Final pilot-1min.mp4 60.00s 1280x720@24, -15.93 LUFS, 38.4MB.
+  Audio = synth BGM/SFX placeholder, NO voice (subtitle-carried);
+  mouths baked in part art. Tests 323 pass. Not published (pause stands).

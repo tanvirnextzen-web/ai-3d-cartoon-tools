@@ -12,11 +12,11 @@ export interface ResolvedCamera {
 }
 
 const PRESETS: Record<CameraPreset, Required<Pick<CameraSpec, 'zoomFrom' | 'zoomTo'>> & {shakeAmp: number}> = {
-  wide: {zoomFrom: 1.0, zoomTo: 1.05, shakeAmp: 0},
-  medium: {zoomFrom: 1.2, zoomTo: 1.32, shakeAmp: 0},
-  closeup: {zoomFrom: 1.55, zoomTo: 1.68, shakeAmp: 0},
-  pan: {zoomFrom: 1.15, zoomTo: 1.15, shakeAmp: 0},
-  shake: {zoomFrom: 1.3, zoomTo: 1.38, shakeAmp: 6},
+  wide: {zoomFrom: 0.98, zoomTo: 1.0, shakeAmp: 0}, // v14 hard-cut staging
+  medium: {zoomFrom: 1.42, zoomTo: 1.48, shakeAmp: 0},
+  closeup: {zoomFrom: 1.78, zoomTo: 1.86, shakeAmp: 0}, // v14 speaker closeup, cut must READ
+  pan: {zoomFrom: 1.35, zoomTo: 1.35, shakeAmp: 0},
+  shake: {zoomFrom: 1.5, zoomTo: 1.56, shakeAmp: 7},
 };
 
 /**
@@ -91,3 +91,5 @@ export const Camera: React.FC<{
     {children}
   </div>
 );
+
+export const CameraRig = Camera; // Gemini CameraRig naming, validated alias

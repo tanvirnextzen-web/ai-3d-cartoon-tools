@@ -1,11 +1,12 @@
 import React from 'react';
-import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {resolveCamera} from './Camera';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Camera, resolveCamera} from './Camera';
 import {CharacterRig} from './CharacterRig';
 import {Fx} from './Fx';
 import {Stage} from './Stage';
 import {animatedHandAnchorPos, dialogueAmp, isSubtitleVisible, propGripTopLeft, subtitleProgress} from './pure';
 import {Subtitle} from './Subtitle';
+import {SynfigLayer} from './SynfigLayer';
 import type {Actor, EpisodeProps, Prop} from './types';
 
 export {dialogueAmp};
@@ -56,15 +57,27 @@ export const Episode: React.FC<EpisodeProps> = ({shotData, envelopes}) => {
   const cam = resolveCamera(shot.camera, local, shot.dur, width, height, impactShake);
   const dlg = shot.dialogue;
   const amp = dlg ? dialogueAmp(envelopes, dlg, local) : 0;
+  // Listener-reaction split: line continues across the cut (acting.py).
+  const dlgLocal = local + (dlg?.startOffset ?? 0);
+  const synfig = shot.synfig ? (
+    <SynfigLayer spec={shot.synfig} local={local} shotStart={shot.start}
+      shotDur={shot.dur} width={width} height={height} />
+  ) : null;
+  const replaceActors = shot.synfig?.mode === 'replace-actors';
 
-  const mid = (
+  const mid = replaceActors ? (
+    <>
+      {synfig}
+      <Fx fx={shot.fx} tSec={t} local={local} />
+    </>
+  ) : (
     <>
       {shot.props
         .filter((pr) => pr.layer !== 'fg')
         .map((pr, i) => (
           <PropView key={'m' + i} pr={pr} tSec={t} actors={shot.actors} local={local} dur={shot.dur} amp={amp} stageWidth={width} />
         ))}
-      <Fx fx={shot.fx.filter((f) => f !== 'thought')} tSec={t} local={local} />
+      <Fx fx={shot.fx.filter((f) => f !== 'thought' && !f.startsWith('flower:'))} tSec={t} local={local} />
       {shot.fx.includes('thought') && <Fx fx={['thought']} tSec={t} local={local} />}
       {shot.actors.map((a, i) => (
         <CharacterRig
@@ -78,6 +91,8 @@ export const Episode: React.FC<EpisodeProps> = ({shotData, envelopes}) => {
           stageWidth={width}
         />
       ))}
+      {shot.synfig?.mode !== 'full-frame' && synfig}
+      <Fx fx={shot.fx.filter((f) => f.startsWith('flower:'))} tSec={t} local={local} />
     </>
   );
   const fg = (
@@ -95,7 +110,38 @@ export const Episode: React.FC<EpisodeProps> = ({shotData, envelopes}) => {
       <style>
         {`@font-face{font-family:'NotoSansBengali';src:url(${staticFile('NotoSansBengali-Bold.ttf')});font-weight:700;}`}
       </style>
-      <Stage bg={shot.bg} cam={cam} width={width} height={height} mid={mid} fg={fg} />
+      {shot.videoClip ? (
+        <>
+          <Sequence from={Math.round(shot.start * fps)} durationInFrames={Math.round(shot.dur * fps)}>
+            {shot.videoClip.applyCamera ? (
+              <Camera cam={cam} width={width} height={height}>
+                <OffthreadVideo
+                  src={staticFile(shot.videoClip.src)}
+                  startFrom={Math.round((shot.videoClip.startFrom ?? 0) * fps)}
+                  volume={shot.videoClip.volume ?? 0}
+                  style={{width, height, objectFit: 'cover'}}
+                />
+              </Camera>
+            ) : (
+              <OffthreadVideo
+                src={staticFile(shot.videoClip.src)}
+                startFrom={Math.round((shot.videoClip.startFrom ?? 0) * fps)}
+                volume={shot.videoClip.volume ?? 0}
+                style={{width, height, objectFit: 'cover'}}
+              />
+            )}
+          </Sequence>
+          {/* FX over the clip; hook/subtitles below render over both. */}
+          <Fx fx={shot.fx} tSec={t} local={local} />
+        </>
+      ) : shot.synfig?.mode === 'full-frame' ? (
+        <Camera cam={cam} width={width} height={height}>
+          {synfig}
+          <Fx fx={shot.fx} tSec={t} local={local} />
+        </Camera>
+      ) : (
+        <Stage bg={shot.bg} cam={cam} width={width} height={height} mid={mid} fg={fg} />
+      )}
       {shot.hook && (
         <div
           style={{
@@ -115,10 +161,10 @@ export const Episode: React.FC<EpisodeProps> = ({shotData, envelopes}) => {
           {shot.hook}
         </div>
       )}
-      {dlg && isSubtitleVisible(local, dlg.dur) && (
+      {dlg && isSubtitleVisible(dlgLocal, dlg.dur) && (
         <Subtitle
           text={dlg.text}
-          progress={subtitleProgress(local, dlg.dur)}
+          progress={subtitleProgress(dlgLocal, dlg.dur)}
           width={width}
           height={height}
         />

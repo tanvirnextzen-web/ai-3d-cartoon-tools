@@ -83,3 +83,6 @@ Rule: "Verified sob gulo task Neo" — [x] only with evidence below (file/test/c
 1. Tanvir lock decision on candidate poses (assets-library/candidates/) — on lock, install over expressions/ + walk frames.
 2. True opposite-leg walk stride art (generator limitation, see 1.5).
 3. New yt04 story + TTS voices (pilot was yt03-story benchmark), "ডিম পাড়বি" phonetic re-gen if wanted.
+
+## RULE (2026-12-14, Tanvir): New engine only
+All episodes from now use shared engine/ + tools/ only. Old code removed 2026-12-14: root src/ + gen-music/gen-audio/mix/render.mjs, ep01-ep04 + yt01 per-episode src/gen-music/gen-audio/mix/render, yt02 render.py/mix-audio.py + v3 duplicate remotion/render/mix/make-shotlist. Kept: engine/, tools/, assets-library, locked docs, episode script/shot-list/audio/final videos.

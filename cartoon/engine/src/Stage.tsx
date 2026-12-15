@@ -11,6 +11,9 @@ import {Camera, type ResolvedCamera} from './Camera';
  * background image is oversized (~10% bleed each side) so zoom + parallax
  * never exposes an edge at the zooms used in shot-lists (<= ~1.7).
  */
+export const ParallaxLayer: React.FC<{depth:number;cam:ResolvedCamera;width:number;height:number;children:React.ReactNode}> = ({depth,cam,width,height,children}) => (
+  <div style={{position:'absolute',inset:0,transform:`translate(${(cam.cx-width/2)*depth}px, ${(cam.cy-height/2)*depth*0.5}px)`}}>{children}</div>
+);
 export const Stage: React.FC<{
   bg: string;
   cam: ResolvedCamera;
@@ -20,10 +23,10 @@ export const Stage: React.FC<{
   fg?: React.ReactNode;
 }> = ({bg, cam, width, height, mid, fg}) => {
   // Background moves at ~72% of camera travel, foreground at ~106%.
-  const bgParX = (cam.cx - width / 2) * 0.28;
-  const bgParY = (cam.cy - height / 2) * 0.18;
-  const fgParX = -(cam.cx - width / 2) * 0.06;
-  const bleedX = width * 0.055;
+  const bgParX = (cam.cx - width / 2) * 0.38; // v14 visible parallax on cuts
+  const bgParY = (cam.cy - height / 2) * 0.2;
+  const fgParX = -(cam.cx - width / 2) * 0.16; // FG drifts most
+  const bleedX = width * 0.09; // v15 closeup 1.86 edge-safe
   const bleedY = height * 0.055;
   return (
     <Camera cam={cam} width={width} height={height}>
@@ -43,7 +46,7 @@ export const Stage: React.FC<{
       {mid}
       {/* layer 3: foreground props, in front of actors */}
       {fg ? (
-        <div style={{position: 'absolute', inset: 0, transform: `translateX(${fgParX}px)`}}>
+        <div style={{position: 'absolute', inset: 0, transform: `translate(${fgParX}px, ${-(cam.cy - height / 2) * 0.08}px)`}}>
           {fg}
         </div>
       ) : null}

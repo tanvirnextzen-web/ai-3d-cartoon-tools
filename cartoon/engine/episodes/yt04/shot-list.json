@@ -87,7 +87,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "candidates/poses/rasel-laughing.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
     },
     {
      "img": "arif-front",
@@ -99,7 +106,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-shocked.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.485,
+       0.635
+      ],
+      "eyeY": 0.31
+     }
     },
     {
      "img": "puchu-front",
@@ -111,7 +125,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-shocked.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.34
+     }
     }
    ],
    "props": [
@@ -123,10 +144,11 @@
      "layer": "mid",
      "handAnchor": {
       "actorIndex": 1,
-      "handX": 0.88,
-      "handY": 0.52,
-      "offsetY": 30,
-      "offsetX": 70
+      "handX": 0.85,
+      "handY": 0.55,
+      "offsetX": 12,
+      "offsetY": -35,
+      "rot": -25
      }
     },
     {
@@ -144,10 +166,11 @@
      "layer": "mid",
      "handAnchor": {
       "actorIndex": 0,
-      "handX": 0.82,
-      "handY": 0.55,
-      "offsetY": 30,
-      "offsetX": 70
+      "handX": 0.88,
+      "handY": 0.52,
+      "offsetX": 4,
+      "offsetY": 4,
+      "rot": 0
      }
     }
    ],
@@ -192,6 +215,13 @@
       "mouthY": 0.33,
       "scale": 0.9,
       "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
      }
     },
     {
@@ -204,7 +234,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-shocked.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.485,
+       0.635
+      ],
+      "eyeY": 0.31
+     }
     },
     {
      "img": "puchu-front",
@@ -216,7 +253,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-shocked.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.34
+     }
     }
    ],
    "props": [
@@ -228,10 +272,11 @@
      "layer": "mid",
      "handAnchor": {
       "actorIndex": 1,
-      "handX": 0.88,
-      "handY": 0.52,
-      "offsetY": 30,
-      "offsetX": 70
+      "handX": 0.85,
+      "handY": 0.55,
+      "offsetX": 12,
+      "offsetY": -35,
+      "rot": -25
      }
     },
     {
@@ -274,8 +319,22 @@
      "emotion": "happy",
      "speaking": true,
      "flip": 0,
-     "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "mouthless": true,
+     "pose": "puchu-happy",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     },
     {
      "img": "arif-front",
@@ -287,7 +346,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-confused.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.365,
+       0.515
+      ],
+      "eyeY": 0.305
+     }
     }
    ],
    "props": [
@@ -299,10 +365,11 @@
      "layer": "mid",
      "handAnchor": {
       "actorIndex": 0,
-      "handX": 0.82,
-      "handY": 0.55,
-      "offsetY": 30,
-      "offsetX": 70
+      "handX": 0.88,
+      "handY": 0.52,
+      "offsetX": 4,
+      "offsetY": 4,
+      "rot": 0
      }
     }
    ],
@@ -354,6 +421,13 @@
       "mouthY": 0.385,
       "scale": 0.8,
       "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.365,
+       0.515
+      ],
+      "eyeY": 0.305
      }
     },
     {
@@ -366,7 +440,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     },
     {
      "img": "rasel-front",
@@ -389,10 +470,11 @@
      "layer": "mid",
      "handAnchor": {
       "actorIndex": 0,
-      "handX": 0.88,
-      "handY": 0.52,
-      "offsetY": 30,
-      "offsetX": 70
+      "handX": 0.85,
+      "handY": 0.55,
+      "offsetX": 12,
+      "offsetY": -35,
+      "rot": -25
      }
     },
     {
@@ -435,8 +517,22 @@
      "emotion": "happy",
      "speaking": true,
      "flip": 0,
-     "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "mouthless": true,
+     "pose": "puchu-happy",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     },
     {
      "img": "arif-front",
@@ -448,7 +544,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-shocked.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.485,
+       0.635
+      ],
+      "eyeY": 0.31
+     }
     },
     {
      "img": "rasel-front",
@@ -476,10 +579,11 @@
      "layer": "mid",
      "handAnchor": {
       "actorIndex": 1,
-      "handX": 0.88,
-      "handY": 0.52,
-      "offsetY": 30,
-      "offsetX": 70
+      "handX": 0.85,
+      "handY": 0.55,
+      "offsetX": 12,
+      "offsetY": -35,
+      "rot": -25
      }
     },
     {
@@ -536,6 +640,13 @@
       "mouthY": 0.41,
       "scale": 1.15,
       "rot": -3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.445,
+       0.595
+      ],
+      "eyeY": 0.33
      }
     },
     {
@@ -548,7 +659,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     }
    ],
    "props": [],
@@ -586,8 +704,22 @@
      "emotion": "happy",
      "speaking": true,
      "flip": 0,
-     "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "mouthless": true,
+     "pose": "puchu-happy",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     },
     {
      "img": "arif-front",
@@ -599,7 +731,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-angry.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.445,
+       0.595
+      ],
+      "eyeY": 0.33
+     }
     }
    ],
    "props": [],
@@ -642,7 +781,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     }
    ],
    "props": [
@@ -692,8 +838,22 @@
      "emotion": "happy",
      "speaking": true,
      "flip": 0,
-     "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "mouthless": true,
+     "pose": "puchu-happy",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     },
     {
      "img": "arif-front",
@@ -705,7 +865,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-confused.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.365,
+       0.515
+      ],
+      "eyeY": 0.305
+     }
     }
    ],
    "props": [
@@ -717,10 +884,11 @@
      "layer": "mid",
      "handAnchor": {
       "actorIndex": 1,
-      "handX": 0.88,
-      "handY": 0.52,
-      "offsetY": 30,
-      "offsetX": 70
+      "handX": 0.85,
+      "handY": 0.55,
+      "offsetX": 12,
+      "offsetY": -35,
+      "rot": -25
      }
     },
     {
@@ -771,7 +939,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "candidates/poses/rasel-laughing.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
     },
     {
      "img": "arif-front",
@@ -783,7 +958,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-shocked.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.485,
+       0.635
+      ],
+      "eyeY": 0.31
+     }
     },
     {
      "img": "puchu-front",
@@ -795,7 +977,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     }
    ],
    "props": [
@@ -814,10 +1003,11 @@
      "layer": "mid",
      "handAnchor": {
       "actorIndex": 0,
-      "handX": 0.82,
-      "handY": 0.55,
-      "offsetY": 30,
-      "offsetX": 70
+      "handX": 0.88,
+      "handY": 0.52,
+      "offsetX": 4,
+      "offsetY": 4,
+      "rot": 0
      }
     },
     {
@@ -833,9 +1023,9 @@
     "stars"
    ],
    "camera": {
-    "preset": "shake",
+    "preset": "wide",
     "cx": 560,
-    "cy": 380
+    "cy": 360
    },
    "hook": null,
    "sfx": [
@@ -879,6 +1069,13 @@
       "mouthY": 0.33,
       "scale": 0.9,
       "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
      }
     },
     {
@@ -891,7 +1088,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-angry.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.445,
+       0.595
+      ],
+      "eyeY": 0.33
+     }
     },
     {
      "img": "puchu-front",
@@ -903,7 +1107,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     }
    ],
    "props": [
@@ -955,6 +1166,13 @@
       "mouthY": 0.41,
       "scale": 1.15,
       "rot": -3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.445,
+       0.595
+      ],
+      "eyeY": 0.33
      }
     },
     {
@@ -967,7 +1185,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-confused.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.28,
+       0.48
+      ],
+      "eyeY": 0.32
+     }
     }
    ],
    "props": [
@@ -1013,8 +1238,22 @@
      "emotion": "happy",
      "speaking": true,
      "flip": 0,
-     "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "mouthless": true,
+     "pose": "puchu-happy",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     },
     {
      "img": "arif-front",
@@ -1026,7 +1265,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-angry.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.445,
+       0.595
+      ],
+      "eyeY": 0.33
+     }
     }
    ],
    "props": [
@@ -1086,6 +1332,13 @@
       "mouthY": 0.41,
       "scale": 1.15,
       "rot": -3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.445,
+       0.595
+      ],
+      "eyeY": 0.33
      }
     },
     {
@@ -1098,7 +1351,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-shocked.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.34
+     }
     }
    ],
    "props": [
@@ -1152,7 +1412,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-shocked.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.34
+     }
     },
     {
      "img": "arif-front",
@@ -1164,7 +1431,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-angry.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.445,
+       0.595
+      ],
+      "eyeY": 0.33
+     }
     }
    ],
    "props": [
@@ -1214,8 +1488,22 @@
      "emotion": "confused",
      "speaking": true,
      "flip": 0,
-     "expressionImg": "expressions/puchu-confused.png",
-     "groundY": 650
+     "groundY": 650,
+     "mouthless": true,
+     "pose": "puchu-confused",
+     "mouthAnchor": {
+      "mouthX": 0.38,
+      "mouthY": 0.45,
+      "scale": 1.05,
+      "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.28,
+       0.48
+      ],
+      "eyeY": 0.32
+     }
     },
     {
      "img": "arif-front",
@@ -1227,7 +1515,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-angry.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.445,
+       0.595
+      ],
+      "eyeY": 0.33
+     }
     }
    ],
    "props": [],
@@ -1265,8 +1560,22 @@
      "emotion": "happy",
      "speaking": true,
      "flip": 0,
-     "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "mouthless": true,
+     "pose": "puchu-happy",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     },
     {
      "img": "arif-front",
@@ -1278,7 +1587,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-confused.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.365,
+       0.515
+      ],
+      "eyeY": 0.305
+     }
     },
     {
      "img": "rasel-front",
@@ -1297,7 +1613,7 @@
     "dust"
    ],
    "camera": {
-    "preset": "medium",
+    "preset": "wide",
     "cx": 620,
     "cy": 360
    },
@@ -1346,6 +1662,13 @@
       "mouthY": 0.385,
       "scale": 0.8,
       "rot": 3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.365,
+       0.515
+      ],
+      "eyeY": 0.305
      }
     },
     {
@@ -1358,7 +1681,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     },
     {
      "img": "rasel-front",
@@ -1381,10 +1711,11 @@
      "layer": "mid",
      "handAnchor": {
       "actorIndex": 1,
-      "handX": 0.82,
-      "handY": 0.55,
-      "offsetY": 30,
-      "offsetX": 70
+      "handX": 0.88,
+      "handY": 0.52,
+      "offsetX": 4,
+      "offsetY": 4,
+      "rot": 0
      }
     }
    ],
@@ -1429,7 +1760,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-confused.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.365,
+       0.515
+      ],
+      "eyeY": 0.305
+     }
     },
     {
      "img": "puchu-front",
@@ -1441,7 +1779,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-shocked.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.34
+     }
     }
    ],
    "props": [
@@ -1453,10 +1798,11 @@
      "layer": "mid",
      "handAnchor": {
       "actorIndex": 1,
-      "handX": 0.82,
-      "handY": 0.55,
-      "offsetY": 30,
-      "offsetX": 70
+      "handX": 0.88,
+      "handY": 0.52,
+      "offsetX": 4,
+      "offsetY": 4,
+      "rot": 0
      }
     }
    ],
@@ -1504,8 +1850,22 @@
      "emotion": "shocked",
      "speaking": true,
      "flip": 0,
-     "expressionImg": "expressions/puchu-shocked.png",
-     "groundY": 650
+     "groundY": 650,
+     "mouthless": true,
+     "pose": "puchu-shocked",
+     "mouthAnchor": {
+      "mouthX": 0.42,
+      "mouthY": 0.47,
+      "scale": 0.7,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.34
+     }
     },
     {
      "img": "arif-front",
@@ -1517,7 +1877,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-confused.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.365,
+       0.515
+      ],
+      "eyeY": 0.305
+     }
     }
    ],
    "props": [
@@ -1529,10 +1896,11 @@
      "layer": "mid",
      "handAnchor": {
       "actorIndex": 0,
-      "handX": 0.82,
-      "handY": 0.55,
-      "offsetY": 30,
-      "offsetX": 70
+      "handX": 0.88,
+      "handY": 0.52,
+      "offsetX": 4,
+      "offsetY": 4,
+      "rot": 0
      }
     }
    ],
@@ -1589,6 +1957,13 @@
       "mouthY": 0.33,
       "scale": 0.9,
       "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
      }
     },
     {
@@ -1601,7 +1976,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-angry.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.27
+     }
     },
     {
      "img": "arif-front",
@@ -1613,7 +1995,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-confused.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.365,
+       0.515
+      ],
+      "eyeY": 0.305
+     }
     }
    ],
    "props": [
@@ -1659,8 +2048,22 @@
      "emotion": "angry",
      "speaking": true,
      "flip": 0,
-     "expressionImg": "expressions/puchu-angry.png",
-     "groundY": 650
+     "groundY": 650,
+     "mouthless": true,
+     "pose": "puchu-angry",
+     "mouthAnchor": {
+      "mouthX": 0.42,
+      "mouthY": 0.4,
+      "scale": 1.2,
+      "rot": -4
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.27
+     }
     },
     {
      "img": "rasel-front",
@@ -1672,7 +2075,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "candidates/poses/rasel-laughing.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
     },
     {
      "img": "arif-front",
@@ -1684,7 +2094,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-confused.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.365,
+       0.515
+      ],
+      "eyeY": 0.305
+     }
     }
    ],
    "props": [
@@ -1735,7 +2152,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-shocked.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.32,
+       0.52
+      ],
+      "eyeY": 0.34
+     }
     },
     {
      "img": "arif-front",
@@ -1747,7 +2171,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-angry.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.445,
+       0.595
+      ],
+      "eyeY": 0.33
+     }
     },
     {
      "img": "rasel-front",
@@ -1759,7 +2190,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "candidates/poses/rasel-laughing.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
     }
    ],
    "props": [
@@ -1816,6 +2254,13 @@
       "mouthY": 0.41,
       "scale": 1.15,
       "rot": -3
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.445,
+       0.595
+      ],
+      "eyeY": 0.33
      }
     },
     {
@@ -1828,7 +2273,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     },
     {
      "img": "rasel-front",
@@ -1840,7 +2292,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "candidates/poses/rasel-laughing.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
     }
    ],
    "props": [
@@ -1852,10 +2311,11 @@
      "layer": "mid",
      "handAnchor": {
       "actorIndex": 1,
-      "handX": 0.82,
-      "handY": 0.55,
-      "offsetY": 30,
-      "offsetX": 70
+      "handX": 0.88,
+      "handY": 0.52,
+      "offsetX": 4,
+      "offsetY": 4,
+      "rot": 0
      }
     }
    ],
@@ -1897,8 +2357,22 @@
      "emotion": "happy",
      "speaking": true,
      "flip": 0,
-     "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "mouthless": true,
+     "pose": "puchu-happy",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     },
     {
      "img": "arif-front",
@@ -1910,7 +2384,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "expressions/arif-angry.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.445,
+       0.595
+      ],
+      "eyeY": 0.33
+     }
     },
     {
      "img": "rasel-front",
@@ -1922,7 +2403,14 @@
      "speaking": false,
      "flip": 0,
      "expressionImg": "candidates/poses/rasel-laughing.png",
-     "groundY": 650
+     "groundY": 650,
+     "eyeAnchor": {
+      "eyeX": [
+       0.43,
+       0.57
+      ],
+      "eyeY": 0.265
+     }
     }
    ],
    "props": [
@@ -1934,10 +2422,11 @@
      "layer": "mid",
      "handAnchor": {
       "actorIndex": 0,
-      "handX": 0.82,
-      "handY": 0.55,
-      "offsetY": 30,
-      "offsetX": 70
+      "handX": 0.88,
+      "handY": 0.52,
+      "offsetX": 4,
+      "offsetY": 4,
+      "rot": 0
      }
     }
    ],
@@ -1990,10 +2479,17 @@
      "mouthless": true,
      "pose": "arif-happy",
      "mouthAnchor": {
-      "mouthX": 0.5,
+      "mouthX": 0.6,
       "mouthY": 0.36,
       "scale": 1.0,
       "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.525,
+       0.675
+      ],
+      "eyeY": 0.28
      }
     },
     {
@@ -2005,8 +2501,22 @@
      "emotion": "happy",
      "speaking": true,
      "flip": 0,
-     "expressionImg": "expressions/puchu-happy.png",
-     "groundY": 650
+     "groundY": 650,
+     "mouthless": true,
+     "pose": "puchu-happy",
+     "mouthAnchor": {
+      "mouthX": 0.52,
+      "mouthY": 0.48,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.42,
+       0.62
+      ],
+      "eyeY": 0.35
+     }
     },
     {
      "img": "mini-front",

@@ -22,5 +22,13 @@ python3 -m pytest            # needs pytest + node on PATH
   envelope lookup/sequencing. Run through Node's type-stripping against
   the real TS source, so tests cannot drift from render behaviour.
 
+- `test_acting.py` — acting beats: validator enums/ranges/listener/
+  synfig rules, compiler timeline (listener-delay split + dialogue
+  startOffset, position continuity, intent camera, emotion FX,
+  bodyPose gestures, synfig/videoClip passthrough), schema↔python
+  enum sync, shot-list synfig frame checks, CLI exit codes.
+- `test_synfig_pure.py` — pure.ts PNG-sequence frame/pattern +
+  dialogue startOffset via Node type-stripping.
+
 No telemetry (opt-out env in conftest), no video rendering, no network,
 no real assets: tmp asset trees of empty files, text-estimated audio.

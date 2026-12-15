@@ -1,0 +1,658 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "acting-beats.schema.json",
+ "title": "Acting beats (পুচুর উল্টা বুঝ cartoon engine)",
+ "description": "Intent-level acting direction compiled by tools/compile-acting.py into an engine shot-list.json. Enums mirror tools/acting.py (test_acting.py asserts sync).",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "version",
+  "bg",
+  "cast",
+  "beats"
+ ],
+ "properties": {
+  "version": {
+   "const": 1
+  },
+  "fps": {
+   "type": "number",
+   "minimum": 1,
+   "maximum": 60
+  },
+  "width": {
+   "type": "number",
+   "minimum": 1
+  },
+  "height": {
+   "type": "number",
+   "minimum": 1
+  },
+  "bg": {
+   "type": "string",
+   "description": "default backgrounds/<bg>.png"
+  },
+  "cast": {
+   "type": "object",
+   "minProperties": 1,
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "img",
+     "x",
+     "y",
+     "h"
+    ],
+    "properties": {
+     "img": {
+      "type": "string"
+     },
+     "x": {
+      "type": "number"
+     },
+     "y": {
+      "type": "number"
+     },
+     "h": {
+      "type": "number",
+      "minimum": 1
+     },
+     "flip": {
+      "type": [
+       "integer",
+       "boolean"
+      ]
+     },
+     "groundY": {
+      "type": "number"
+     },
+     "expressionTemplate": {
+      "type": "string",
+      "description": "e.g. expressions/{actor}-{emotion}.png"
+     },
+     "bodyRig": {
+      "type": "boolean"
+     },
+     "svg": {
+      "type": "boolean"
+     },
+     "mouthless": {
+      "type": "boolean"
+     },
+     "pose": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "beats": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "dur",
+     "actor",
+     "intent",
+     "emotion"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "dur": {
+      "type": "number",
+      "minimum": 0.01
+     },
+     "actor": {
+      "type": "string"
+     },
+     "actors": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "bg": {
+      "type": "string"
+     },
+     "hook": {
+      "type": "string"
+     },
+     "intent": {
+      "type": "string",
+      "enum": [
+       "apologize",
+       "ask",
+       "boast",
+       "celebrate",
+       "chase",
+       "comfort",
+       "establish",
+       "explain",
+       "plead",
+       "punchline",
+       "react",
+       "realize",
+       "refuse",
+       "scheme",
+       "tease",
+       "warn"
+      ]
+     },
+     "emotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "primary"
+      ],
+      "properties": {
+       "primary": {
+        "type": "string",
+        "enum": [
+         "angry",
+         "blink",
+         "confident",
+         "confused",
+         "crying",
+         "disappointed",
+         "dizzy",
+         "excited",
+         "frustrated",
+         "happy",
+         "idle",
+         "laughing",
+         "planning",
+         "sad",
+         "scared",
+         "shocked",
+         "teasing"
+        ]
+       },
+       "secondary": {
+        "type": "string",
+        "enum": [
+         "angry",
+         "blink",
+         "confident",
+         "confused",
+         "crying",
+         "disappointed",
+         "dizzy",
+         "excited",
+         "frustrated",
+         "happy",
+         "idle",
+         "laughing",
+         "planning",
+         "sad",
+         "scared",
+         "shocked",
+         "teasing"
+        ]
+       },
+       "intensity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       }
+      }
+     },
+     "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "action": {
+        "type": "string",
+        "enum": [
+         "crouch",
+         "facepalm",
+         "fall",
+         "fist",
+         "hop",
+         "idle",
+         "jump",
+         "kabil",
+         "laugh",
+         "run",
+         "shake",
+         "sneak",
+         "talk",
+         "walk",
+         "wave"
+        ]
+       },
+       "posture": {
+        "type": "string",
+        "enum": [
+         "crouch",
+         "lean-back",
+         "lean-in",
+         "puffed",
+         "slump",
+         "upright"
+        ]
+       },
+       "facing": {
+        "type": "string",
+        "enum": [
+         "away",
+         "front",
+         "left",
+         "right"
+        ]
+       },
+       "energy": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "toX": {
+        "type": "number"
+       },
+       "bodyRig": {
+        "type": "boolean"
+       }
+      }
+     },
+     "upper": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "gesture": {
+        "type": "string",
+        "enum": [
+         "arms-crossed",
+         "both-hands-up",
+         "clap",
+         "cover-mouth",
+         "fist-pump",
+         "hands-on-hips",
+         "hold-prop",
+         "none",
+         "open-palms",
+         "point",
+         "raise-hand",
+         "reach",
+         "scratch-head",
+         "shrug"
+        ]
+       },
+       "intensity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "hand": {
+        "type": "string",
+        "enum": [
+         "left",
+         "right",
+         "both"
+        ]
+       }
+      }
+     },
+     "head": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "tiltDeg": {
+        "type": "number",
+        "minimum": -45,
+        "maximum": 45
+       },
+       "pitchDeg": {
+        "type": "number",
+        "minimum": -30,
+        "maximum": 30
+       },
+       "turnDeg": {
+        "type": "number",
+        "minimum": -60,
+        "maximum": 60
+       },
+       "motion": {
+        "type": "string",
+        "enum": [
+         "dip",
+         "nod",
+         "none",
+         "shake",
+         "tilt",
+         "toss"
+        ]
+       },
+       "lookAt": {
+        "type": "string"
+       }
+      }
+     },
+     "face": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "brow": {
+        "type": "string",
+        "enum": [
+         "lowered",
+         "neutral",
+         "one-raised",
+         "raised",
+         "worried"
+        ]
+       },
+       "mouth": {
+        "type": "string",
+        "enum": [
+         "auto",
+         "flat",
+         "frown",
+         "grin",
+         "o-shape",
+         "open",
+         "smile",
+         "smirk"
+        ]
+       },
+       "cheeks": {
+        "type": "string",
+        "enum": [
+         "normal",
+         "puffed",
+         "sucked"
+        ]
+       }
+      }
+     },
+     "eyes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "gaze": {
+        "type": "string",
+        "enum": [
+         "away",
+         "camera",
+         "down",
+         "left",
+         "listener",
+         "prop",
+         "right",
+         "up"
+        ]
+       },
+       "eyelids": {
+        "type": "string",
+        "enum": [
+         "half",
+         "open",
+         "squint",
+         "wide"
+        ]
+       },
+       "blink": {
+        "type": "string",
+        "enum": [
+         "fast",
+         "none",
+         "normal"
+        ]
+       }
+      }
+     },
+     "listener": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+       "actor",
+       "reaction"
+      ],
+      "properties": {
+       "actor": {
+        "type": "string"
+       },
+       "reaction": {
+        "type": "string",
+        "enum": [
+         "angry",
+         "back-away",
+         "confused",
+         "delighted",
+         "eye-roll",
+         "facepalm",
+         "freeze",
+         "gasp",
+         "hop",
+         "laugh",
+         "nod",
+         "none",
+         "shake"
+        ]
+       },
+       "emotion": {
+        "type": "string",
+        "enum": [
+         "angry",
+         "blink",
+         "confident",
+         "confused",
+         "crying",
+         "disappointed",
+         "dizzy",
+         "excited",
+         "frustrated",
+         "happy",
+         "idle",
+         "laughing",
+         "planning",
+         "sad",
+         "scared",
+         "shocked",
+         "teasing"
+        ]
+       },
+       "intensity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "delaySec": {
+        "type": "number",
+        "minimum": 0
+       },
+       "toX": {
+        "type": "number"
+       }
+      }
+     },
+     "dialogue": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+       "text",
+       "files",
+       "dur"
+      ],
+      "properties": {
+       "speaker": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string",
+        "minLength": 1
+       },
+       "files": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "string"
+        }
+       },
+       "dur": {
+        "type": "number",
+        "minimum": 0.01
+       },
+       "index": {
+        "type": "integer"
+       }
+      }
+     },
+     "camera": {
+      "type": "object",
+      "properties": {
+       "preset": {
+        "type": "string",
+        "enum": [
+         "closeup",
+         "medium",
+         "pan",
+         "shake",
+         "wide"
+        ]
+       }
+      }
+     },
+     "fx": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sfx": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "props": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      }
+     },
+     "synfig": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "mode": {
+        "type": "string",
+        "enum": [
+         "full-frame",
+         "overlay",
+         "replace-actors"
+        ]
+       },
+       "sequence": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "pattern"
+        ],
+        "properties": {
+         "pattern": {
+          "type": "string",
+          "description": "staticFile path with {frame} or %04d, e.g. clips/puchu-run/frame-{frame}.png"
+         },
+         "fps": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60
+         },
+         "frames": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "startFrame": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "loop": {
+          "type": "boolean"
+         }
+        }
+       },
+       "videoClip": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "src"
+        ],
+        "properties": {
+         "src": {
+          "type": "string",
+          "description": "transparent clip (webm/mov alpha) under engine/public"
+         },
+         "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         }
+        }
+       },
+       "x": {
+        "type": "number"
+       },
+       "y": {
+        "type": "number"
+       },
+       "w": {
+        "type": "number",
+        "minimum": 1
+       },
+       "h": {
+        "type": "number",
+        "minimum": 1
+       },
+       "opacity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "flip": {
+        "type": "boolean"
+       },
+       "startFrom": {
+        "type": "number",
+        "minimum": 0
+       }
+      },
+      "description": "Exactly one of sequence/videoClip (validator-enforced). overlay=over actors inside camera, fg props+FX+subtitles over it; replace-actors=bg+synfig only; full-frame=fills frame inside camera."
+     },
+     "videoClip": {
+      "type": "object",
+      "required": [
+       "src"
+      ],
+      "properties": {
+       "src": {
+        "type": "string"
+       },
+       "startFrom": {
+        "type": "number",
+        "minimum": 0
+       },
+       "volume": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "applyCamera": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

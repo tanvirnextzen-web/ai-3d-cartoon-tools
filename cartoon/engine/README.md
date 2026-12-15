@@ -18,6 +18,8 @@ engine/
     Subtitle.tsx      bottom safe-area Bangla karaoke
     Fx.tsx            dust/speed/stars/sparkle/steam/birds/question/mud/tears/paw...
     Episode.tsx       generic composition: props {shotData, envelopes}
+    SynfigLayer.tsx   Synfig transparent PNG sequence / alpha clip layer,
+                      inside camera, under fg/FX/hook/subtitles (../acting/)
     Root.tsx          calculateMetadata: duration/fps/width/height from shot-list
     index.ts          registerRoot
   episodes/
@@ -29,6 +31,10 @@ engine/
   preview/            QA stills + preview mp4
   node_modules -> ../../node_modules (shared video-tools install)
 ```
+
+Acting-level authoring: write beats (intent/emotion/body/upper/head/
+face/eyes/listener) and compile to a shot-list — see `../acting/README.md`
+(`tools/compile-acting.py`, schema `../acting/acting-beats.schema.json`).
 
 ## Make a new episode
 

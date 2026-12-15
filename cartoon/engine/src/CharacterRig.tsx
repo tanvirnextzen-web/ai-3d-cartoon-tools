@@ -1,6 +1,8 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
-import {actorWidth, blinkActive, charOf, contactShadow, deriveEyeAnchor, followThroughOffset, mouthShapeForAmp, mouthShapeStyle, resolveActorPose, tailSway, walkCycleFrame} from './pure';
+import {actorWidth, blinkActive, bodyPoseForAnim, charOf, contactShadow, deriveEyeAnchor, followThroughOffset, mouthShapeForAmp, mouthShapeStyle, resolveActorPose, tailSway, walkCycleFrame} from './pure';
+import {BodyPartRig, hasBodyRig} from './BodyPartRig';
+import {SvgActor} from './SvgActor';
 import type {Actor, MouthShape} from './types';
 
 export {charOf, mouthShapeForAmp};
@@ -11,6 +13,7 @@ export {charOf, mouthShapeForAmp};
 const FACE: Record<string, {mx: number; my: number; ey: number; ex: number[]; skin: string; mw: number}> = {
   arif: {mx: 0.5, my: 0.33, ey: 0.255, ex: [0.425, 0.575], skin: '#f2b183', mw: 0.16},
   puchu: {mx: 0.5, my: 0.4, ey: 0.3, ex: [0.4, 0.6], skin: '#f7c873', mw: 0.14},
+  mitu: {mx: 0.5, my: 0.285, ey: 0.215, ex: [0.39, 0.61], skin: '#e8a878', mw: 0.13},
   rasel: {mx: 0.5, my: 0.3, ey: 0.235, ex: [0.43, 0.57], skin: '#eaa06f', mw: 0.15},
   'karim-chacha': {mx: 0.5, my: 0.235, ey: 0.185, ex: [0.44, 0.56], skin: '#d98e5f', mw: 0.13},
 };
@@ -40,14 +43,14 @@ const Mouth: React.FC<{a: Actor; w: number; h: number; shape: MouthShape}> = ({a
   const mh = Math.max(h * ms.open, 2);
   if (ms.open === 0) {
     return <div style={{position: 'absolute', left: w * f.mx - mw / 2, top: h * f.my - 1,
-      width: mw, height: 3, borderRadius: 2, background: '#8a4a2b'}} />;
+      width: mw, height: 3, borderRadius: 2, background: '#8a4a2b', transform: `rotate(${a.mouthAnchor?.rot ?? 0}deg)`}} />;
   }
   return (
     <div style={{position: 'absolute', left: w * f.mx - mw / 2, top: h * f.my - mh / 2,
       width: mw, height: mh, overflow: 'hidden',
       borderRadius: '18% 18% 50% 50% / 30% 30% 100% 100%',
       background: 'radial-gradient(ellipse at 50% 30%, #6e2418, #3d100a 78%)',
-      border: '2px solid #4a1c10', boxShadow: 'inset 0 -3px 5px rgba(0,0,0,0.55)'}}>
+      border: '2px solid #4a1c10', boxShadow: 'inset 0 -3px 5px rgba(0,0,0,0.55)', transform: `rotate(${a.mouthAnchor?.rot ?? 0}deg)`}}>
       {ms.teeth > 0 && (
         <div style={{position: 'absolute', left: '6%', top: 0, width: '88%',
           height: `${ms.teeth * 100}%`, background: 'linear-gradient(#ffffff,#e8e2d4)',
@@ -121,7 +124,9 @@ export const CharacterRig: React.FC<{
   const pose = resolveActorPose(a, local, dur, tSec, amp, stageWidth);
   const {x, y, rot, sx, sy} = pose;
   const h = a.h;
-  const w = actorWidth(a);
+  const svgChar = a.svg && ['arif','puchu','rasel'].includes(charOf(a.img))
+    ? charOf(a.img) as 'arif'|'puchu'|'rasel' : null;
+  const w = svgChar ? h * (svgChar==='puchu' ? 340/450 : 320/640) : actorWidth(a);
   // Follow-through: clipped top strip (hair/ears) trailing 0.125s behind.
   const ft = followThroughOffset(a, local, dur, tSec, amp, stageWidth);
 
@@ -170,8 +175,23 @@ export const CharacterRig: React.FC<{
           transformOrigin: '50% 100%',
         }}
       >
-        <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
-        {(Math.abs(ft.dx) > 0.6 || Math.abs(ft.dy) > 0.6) && (
+        {svgChar ? (
+          <SvgActor char={svgChar}
+            pose={a.bodyPose ?? bodyPoseForAnim(
+              a.speaking ? 'talk' : (a.anim||'idle').split(':')[0]==='sneak' ? 'walk' : (a.anim||'idle'),
+              tSec, a.speaking ? amp : 0)}
+            mouth={a.speaking ? Math.min(1, amp*1.4) : 0.08}
+            blink={blinkActive(Math.round(tSec*24), seed)}
+            emotion={a.emotion || 'idle'} anim={(a.anim||'idle').split(':')[0]} t={tSec}
+            vx={/^(walk|run|sneak):/.test(a.anim||'') ? (parseFloat((a.anim||'').split(':')[1])-a.x)/Math.max(0.5,dur) : 0}
+            lift={lift} />
+        ) : a.bodyRig && hasBodyRig(charOf(a.img)) && a.img.endsWith('-front') && !walkSrc && !a.expressionImg ? (
+          <BodyPartRig char={charOf(a.img)} mouthless={a.mouthless}
+            pose={a.bodyPose ?? bodyPoseForAnim(a.anim || 'idle', tSec, amp)} />
+        ) : (
+          <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+        )}
+        {!svgChar && (Math.abs(ft.dx) > 0.6 || Math.abs(ft.dy) > 0.6) && (
           <Img src={staticFile(src)} style={{position: 'absolute', left: 0, top: 0,
             width: '100%', height: '100%', objectFit: 'contain',
             transform: `translate(${ft.dx / Math.max(0.2, Math.abs(sx))}px, ${ft.dy / Math.max(0.2, sy)}px) rotate(${ft.drot}deg)`,
@@ -179,7 +199,7 @@ export const CharacterRig: React.FC<{
             WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 9%, transparent 17%)',
             maskImage: 'linear-gradient(to bottom, black 0%, black 9%, transparent 17%)'}} />
         )}
-        {charOf(a.img) === 'puchu' && (() => { const ts = tailSway(tSec, a.anim || 'idle'); return (
+        {!svgChar && charOf(a.img) === 'puchu' && (() => { const ts = tailSway(tSec, a.anim || 'idle'); return (
           <Img src={staticFile(src)} style={{position: 'absolute', left: 0, top: 0,
             width: '100%', height: '100%', objectFit: 'contain',
             transform: `translate(${ts.dx}px, 0px) rotate(${ts.rot}deg)`,
@@ -187,8 +207,20 @@ export const CharacterRig: React.FC<{
             WebkitMaskImage: 'radial-gradient(ellipse 34% 42% at 86% 74%, black 55%, transparent 78%)',
             maskImage: 'radial-gradient(ellipse 34% 42% at 86% 74%, black 55%, transparent 78%)'}} />
         ); })()}
-        {a.speaking && <Mouth a={a} w={w} h={h} shape={shape} />}
-        <Blink a={a} w={w} h={h} tSec={tSec} seed={seed} />
+        {!svgChar && (() => {
+          // Mouth/blink ride the head joint when the body-part rig tilts it.
+          const bp = a.bodyRig && hasBodyRig(charOf(a.img))
+            ? (a.bodyPose ?? bodyPoseForAnim(a.anim || 'idle', tSec, amp)) : null;
+          const headDeg = bp ? (bp.head ?? 0) + (bp.torso ?? bp.body ?? 0) : 0;
+          const neckY = charOf(a.img) === 'puchu' ? 52 : 36.5;
+          return (
+            <div style={{position: 'absolute', left: 0, top: 0, width: '100%', height: '100%',
+              transform: `rotate(${headDeg}deg)`, transformOrigin: `50% ${neckY}%`, pointerEvents: 'none'}}>
+              {!a.walkFrames && !a.noMouthOverlay && a.speaking && <Mouth a={a} w={w} h={h} shape={shape} />}
+              {!a.walkFrames && <Blink a={a} w={w} h={h} tSec={tSec} seed={seed} />}
+            </div>
+          );
+        })()}
       </div>
     </>
   );

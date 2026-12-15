@@ -1,0 +1,31 @@
+{
+  "name": "synfig-benchmark",
+  "width": 1280, "height": 720, "fps": 24, "duration": 15,
+  "background": "assets-library/backgrounds/bg-uthan-new.png",
+  "actors": [
+    {"char": "arif", "x": 300, "y": 640, "height": 460, "z": 1,
+     "segments": [
+       {"motion": "walk", "start": 0, "end": 3, "params": {"travel": 0.128}},
+       {"motion": "talk", "start": 3, "end": 6, "dx": 0.48},
+       {"motion": "crouch", "start": 6, "end": 10, "dx": 0.48,
+        "params": {"duration": 4}},
+       {"motion": "jump", "start": 10, "end": 12.5, "dx": 0.48,
+        "params": {"loop": true}},
+       {"motion": "laugh", "start": 12.5, "end": 15, "dx": 0.48}
+     ]},
+    {"char": "puchu", "x": 620, "y": 650, "height": 260, "z": 0,
+     "segments": [
+       {"motion": "walk", "start": 0, "end": 3, "params": {"travel": 0.205}},
+       {"motion": "talk", "start": 3, "end": 6, "dx": 0.77},
+       {"motion": "crouch", "start": 6, "end": 10, "dx": 0.77,
+        "params": {"duration": 4}},
+       {"motion": "hop", "start": 10, "end": 13, "dx": 0.77},
+       {"motion": "laugh", "start": 13, "end": 15, "dx": 0.77}
+     ]}
+  ],
+  "props": [
+    {"file": "assets-library/props/prop-red-ball.png", "desc": "ball",
+     "x": 640, "y": 655, "w": 56, "h": 56, "z": 5,
+     "attach": {"actor": 0, "joint": "handR", "dx": 25, "dy": 35, "from": 8.4}}
+  ]
+}

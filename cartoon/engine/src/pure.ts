@@ -57,7 +57,7 @@ export function isSubtitleVisible(local: number, dlgDur: number): boolean {
  */
 export function dialogueAmp(env: EnvelopeData, dlg: Dialogue, local: number): number {
   const envFps = env.fps || 30;
-  let t = local;
+  let t = local + (dlg.startOffset ?? 0); // listener-split continuation
   for (const file of dlg.files) {
     const arr = env.envelopes[file] || [];
     const dur = arr.length / envFps;
@@ -188,9 +188,14 @@ export function resolveActorPose(
     if (anim.startsWith('sneak')) { sy *= 0.88; rot += 4; }
   } else if (anim.startsWith('jump:')) {
     const x1 = parseFloat(anim.split(':')[1]);
+    // Asymmetric ease: anticipation crouch (first 12%), fast launch,
+    // slow hang at apex, fast drop — not symmetric smoothstep.
     const jp = jumpPhysics(p, 135);
-    x = a.x + (x1 - a.x) * ease(p);
+    const asym = p < 0.12 ? -0.03 * Math.sin((p / 0.12) * Math.PI * 0.5)
+      : 1 - Math.pow(1 - (p - 0.12) / 0.88, 2.2); // easeOut: quick start
+    x = a.x + (x1 - a.x) * Math.min(1, asym + 0.03);
     y += jp.offsetY; sx *= jp.scaleX; sy *= jp.scaleY;
+    if (p < 0.12) { sy *= 1 - 0.1 * Math.sin((p / 0.12) * Math.PI * 0.5); sx *= 1.05; }
     rot = jp.phase === 'airborne' ? -6 : 0;
   } else if (anim === 'hop') {
     y -= Math.abs(Math.sin((f30 / 9) * Math.PI)) * 26;
@@ -204,8 +209,17 @@ export function resolveActorPose(
     y -= Math.abs(Math.sin((f30 / 6) * Math.PI)) * 14;
     rot = Math.sin((f30 / 6) * Math.PI) * 4;
   } else if (anim === 'fall') {
-    const fp = ease(Math.min(1, p * 1.6));
-    rot = fp * -72; y += fp * 40; x += fp * 60;
+    // Anticipation lean-back (10%), fast asymmetric drop, hit-stop
+    // freeze 2 frames at impact (p .62-.70), then settle squash.
+    if (p < 0.1) { const k = Math.sin((p / 0.1) * Math.PI * 0.5); rot = 6 * k; sy *= 1 + 0.04 * k; }
+    else {
+      const q = Math.min(1, (p - 0.1) / 0.52);
+      const fp = q * q * (2 - q); // easeIn-ish: accelerates into impact
+      rot = 6 - fp * 40; y += fp * 8; x += fp * 22; // gentler: no bottom/edge crop
+      if (p >= 0.62 && p < 0.7) { sy *= 0.88; sx *= 1.1; } // hit-stop squash hold
+      else if (p >= 0.7) { const s = springValue(local - dur * 0.7, 7, 0.6, 220);
+        sy *= 1 - 0.08 * (1 - s); sx *= 1 + 0.06 * (1 - s); }
+    }
   } else if (anim === 'crouch') {
     sy *= 0.82;
   } else if (anim === 'wave') {
@@ -330,4 +344,236 @@ export function propGripTopLeft(cx: number, cy: number, h: number, img: string,
   const w = h * g.aspect;
   return {left: cx - g.gripX * w, top: cy - g.gripY * h, width: w,
           originX: g.gripX * 100, originY: g.gripY * 100};
+}
+
+/** --- Body-part FK rig (tools/make-body-parts.py) ---
+ * Joint angles in degrees, keyed by part name (upperArmR, lowerArmR...).
+ * Nested CSS transforms do the FK in BodyPartRig; these helpers compute
+ * the same chain analytically (prop-to-hand after a wave, tests). */
+export type BodyPose = Record<string, number>;
+export function rotatePoint(px: number, py: number, cx: number, cy: number, deg: number) {
+  const r = (deg * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
+  return {x: cx + (px - cx) * c - (py - cy) * s, y: cy + (px - cx) * s + (py - cy) * c};
+}
+/** World position of `point` (sprite fractions) after rotating through a
+ * chain of joints [{pivot:[x,y], deg}] root-first. */
+export function fkPoint(point: [number, number],
+  chain: {pivot: [number, number]; deg: number}[]) {
+  let p = {x: point[0], y: point[1]};
+  // Apply innermost joint first: a point in the child part is moved by its
+  // own joint, then carried by every ancestor joint.
+  for (let i = chain.length - 1; i >= 0; i--) {
+    p = rotatePoint(p.x, p.y, chain[i].pivot[0], chain[i].pivot[1], chain[i].deg);
+  }
+  return p;
+}
+export const clampJoint = (deg: number, limit: number) =>
+  Math.min(limit, Math.max(-limit, deg));
+/** Procedural poses for the body-part rig. wave: right arm up + elbow
+ * oscillation + head tilt; walk: opposite arm/leg swing + knee bend;
+ * talk: head bob/tilt + small hand gesture; idle: breathing sway only.
+ * Angles are modest on purpose: part art has no occluded pixels, so
+ * bends past ~50deg tear visible gaps at joints (parts/README.md). */
+export function bodyPoseForAnim(anim: string, tSec: number, amp = 0): BodyPose {
+  const s = Math.sin(tSec * Math.PI * 2);
+  if (anim === 'wave') return {
+    upperArmR: -132, lowerArmR: 18 + s * 26, handR: s * 18,
+    upperArmL: 6, lowerArmL: -8, head: 7 + s * 2, torso: -2,
+    frontUpperR: -42, frontLowerR: 16 + s * 22, pawR: s * 16,
+    earL: s * 5, earR: -s * 5, tail: s * 10,
+  };
+  if (/^(walk|run|sneak)/.test(anim)) {
+    const run = anim.startsWith('run'), f = run ? 2.6 : 1.7, a = run ? 34 : 22;
+    const sw = Math.sin(tSec * Math.PI * 2 * f), sw2 = Math.sin(tSec * Math.PI * 2 * f + Math.PI);
+    return {
+      upperLegL: sw * a, upperLegR: sw2 * a,
+      lowerLegL: Math.max(0, -sw) * (run ? 55 : 38), lowerLegR: Math.max(0, -sw2) * (run ? 55 : 38),
+      footL: sw * 10, footR: sw2 * 10,
+      upperArmL: sw2 * a * 0.8, upperArmR: sw * a * 0.8,
+      lowerArmL: -18 - Math.max(0, sw2) * 20, lowerArmR: -18 - Math.max(0, sw) * 20,
+      head: sw * 2.5, torso: run ? 6 : 3,
+      frontUpperL: sw * 16, frontUpperR: sw2 * 16, tail: sw * 8,
+    };
+  }
+  if (anim === 'laugh') return {head:-8+s*4, torso:-4+s*3, upperArmL:-30+s*14, upperArmR:-30-s*14,
+    lowerArmL:-40, lowerArmR:-40, earL:s*8, earR:-s*8, tail:s*14, frontUpperL:-20+s*10, frontUpperR:-20-s*10};
+  if (anim === 'facepalm') return {head:12, torso:5, upperArmR:-96, lowerArmR:-118, handR:-20, upperArmL:8, earL:-14, earR:-14, tail:-6};
+  if (anim === 'fist') return {head:-4, torso:-3, upperArmR:-58+s*8, lowerArmR:-92, upperArmL:14, earL:-10, earR:-10, tail:s*8};
+  if (anim === 'kabil') return {head:-7+s*2, torso:-4, upperArmL:-24, upperArmR:-24, lowerArmL:-66, lowerArmR:-66,
+    earL:-6, earR:-6, tail:s*12, frontUpperL:-26, frontUpperR:-26, frontLowerL:-30, frontLowerR:-30};
+  if (anim === 'crouch' || anim === 'fall') return {head:14, torso:12, upperLegL:-34, upperLegR:-34,
+    lowerLegL:52, lowerLegR:52, upperArmL:-44, upperArmR:-44, lowerArmL:-30, lowerArmR:-30,
+    earL:-18, earR:-18, tail:-14, frontUpperL:-30, frontUpperR:-30};
+  if (anim === 'shake') return {head:Math.sin(tSec*22)*9, torso:Math.sin(tSec*22)*3,
+    earL:Math.sin(tSec*22)*16, earR:-Math.sin(tSec*22)*16, tail:Math.sin(tSec*18)*12};
+  if (anim.startsWith('jump') || anim === 'hop') return {head:-6, torso:-4, upperArmL:-120, upperArmR:-120,
+    lowerArmL:-24, lowerArmR:-24, upperLegL:-24, upperLegR:18, lowerLegL:38, lowerLegR:22,
+    earL:-16, earR:-16, tail:-18, frontUpperL:-52, frontUpperR:-52};
+  if (anim === 'talk' || amp > 0) return {
+    head: Math.sin(tSec * 3.1) * 3.5, torso: Math.sin(tSec * 1.6) * 1.5,
+    upperArmR: -14 - amp * 22, lowerArmR: -24 - amp * 26, handR: Math.sin(tSec * 5) * 10 * amp,
+    earL: Math.sin(tSec * 4.2) * 3, tail: Math.sin(tSec * 3.2) * 6,
+  };
+  return {head: Math.sin(tSec * 1.1) * 1.6, torso: Math.sin(tSec * 0.9) * 0.8,
+    upperArmL: Math.sin(tSec * 1.3) * 2.5, upperArmR: -Math.sin(tSec * 1.3) * 2.5,
+    earL: Math.sin(tSec * 2.3) * 2, earR: -Math.sin(tSec * 2.3) * 2,
+    tail: Math.sin(tSec * 3.2) * 5};
+}
+
+/** --- SVG vector rig motion (Gemini spec, validated) ---
+ * Overshoot ease: passes target then settles (back-out). s=1.70158
+ * standard; larger s = bigger overshoot. easeOutBack(0)=0, (1)=1. */
+export function easeOutBack(t: number, s = 1.70158): number {
+  const u = Math.min(1, Math.max(0, t)) - 1;
+  return 1 + (s + 1) * u * u * u + s * u * u;
+}
+/** Overshoot interpolation from->to with back-out easing. */
+export function overshootValue(from: number, to: number, t: number, s = 1.70158): number {
+  return from + (to - from) * easeOutBack(t, s);
+}
+/** Hit-stop: freeze animation time for `holdSec` starting at `hitAt`
+ * (impact frame holds 2-4 frames @24fps), then resume shifted so no
+ * time is lost/gained overall after the hold. */
+export function hitStopTime(tSec: number, hitAt: number, holdSec = 0.125): number {
+  if (tSec < hitAt) return tSec;
+  if (tSec < hitAt + holdSec) return hitAt;
+  return tSec - holdSec;
+}
+export function isHitStop(tSec: number, hitAt: number, holdSec = 0.125): boolean {
+  return tSec >= hitAt && tSec < hitAt + holdSec;
+}
+/** Smear-frame ghosts for fast motion: copies trailing opposite the
+ * velocity, stretched along motion, fading. Below threshold: none
+ * (smear on slow motion reads as blur/ghosting defect). */
+export function smearGhosts(vx: number, vy = 0, threshold = 260) {
+  const speed = Math.hypot(vx, vy);
+  if (speed < threshold) return [] as {dx:number;dy:number;opacity:number;stretch:number}[];
+  const k = Math.min(1, (speed - threshold) / 700);
+  return [1, 2, 3].map((i) => ({
+    dx: -vx * 0.028 * i, dy: -vy * 0.028 * i,
+    opacity: (0.22 - i * 0.055) * (0.5 + k * 0.5),
+    stretch: 1 + 0.1 * k * i,
+  }));
+}
+/** Joint cap geometry: cap circle radius = limb half-width; outline cap
+ * radius adds stroke so rotating a limb never opens a seam/gap and the
+ * outline stays continuous (cap drawn same fill, no stroke seam). */
+export function jointCap(limbWidth: number, outline = 5) {
+  return {fillR: limbWidth / 2, outlineR: limbWidth / 2 + outline / 2,
+          overlap: limbWidth * 0.18};
+}
+/** SVG layer order (Gemini): far limbs < tail < torso < near leg <
+ * head < near arm. Exported so tests pin the order. */
+export const SVG_LAYER_ORDER = ['armFar','legFar','tail','torso','legNear','head','armNear'] as const;
+
+/** Procedural face emotion: brow tilt/lift, eyelid openness (1=open),
+ * pupil offset/scale. One table drives Arif+Puchu SVG faces. */
+export function emotionFace(emotion: string) {
+  const t: Record<string, {browTilt:number;browLift:number;lid:number;pupilDx:number;pupilDy:number;pupilScale:number}> = {
+    idle:      {browTilt:0,  browLift:0,  lid:1,    pupilDx:0, pupilDy:0,  pupilScale:1},
+    happy:     {browTilt:-6, browLift:-4, lid:0.82, pupilDx:0, pupilDy:-2, pupilScale:1.05},
+    surprised: {browTilt:-10,browLift:-12,lid:1.18, pupilDx:0, pupilDy:-3, pupilScale:0.72},
+    angry:     {browTilt:16, browLift:7,  lid:0.62, pupilDx:0, pupilDy:2,  pupilScale:0.85},
+    sad:       {browTilt:-14,browLift:-2, lid:0.7,  pupilDx:0, pupilDy:4,  pupilScale:1.1},
+    confused:  {browTilt:8,  browLift:-6, lid:0.9,  pupilDx:5, pupilDy:-2, pupilScale:0.95},
+    scared:    {browTilt:-12,browLift:-10,lid:1.12, pupilDx:-4,pupilDy:-3, pupilScale:0.65},
+  };
+  return t[emotion] ?? t.idle;
+}
+/** 2-bone IK (elbow/knee): joint angles deg for segment lengths l1,l2
+ * reaching (dx,dy) from root; bend=+1 elbow/knee one way, -1 other.
+ * Target clamped to reachable annulus. */
+export function twoBoneIK(dx: number, dy: number, l1: number, l2: number, bend = 1) {
+  const d = Math.min(l1 + l2 - 0.001, Math.max(Math.abs(l1 - l2) + 0.001, Math.hypot(dx, dy)));
+  const cosElbow = (d * d - l1 * l1 - l2 * l2) / (2 * l1 * l2);
+  const elbow = Math.acos(Math.min(1, Math.max(-1, cosElbow)));
+  const base = Math.atan2(dy, dx);
+  const shoulder = base - bend * Math.atan2(l2 * Math.sin(elbow), l1 + l2 * Math.cos(elbow));
+  // Convert: our limb rest direction is +y (down); angle from down, deg.
+  const fromDown = (a: number) => ((a * 180) / Math.PI) - 90;
+  return {rootDeg: fromDown(shoulder) * -1, jointDeg: bend * (180 - (elbow * 180) / Math.PI), reach: d};
+}
+/** 3/4 profile for travel: compress x, shift face toward travel dir,
+ * flip sign by direction. Front rig reads as 3/4 without new art. */
+export function profileTransform(dir: number, amount = 1) {
+  const s = Math.sign(dir || 1);
+  return {scaleX: s * (1 - 0.16 * amount), faceShift: s * 14 * amount, skewY: -2 * amount};
+}
+
+/** --- Gemini final feedback (validated) --- */
+/** Spine: pelvis counter-rotates chest (walk/run/twist); chest carries
+ * head+arms, pelvis carries legs+shorts. */
+export function spinePose(anim:string,tSec:number,amp=0){
+  const run=anim==='run',walk=anim==='walk';
+  const f=run?2.6:walk?1.7:0.9, sw=Math.sin(tSec*Math.PI*2*f);
+  const a=run?11:walk?7:2.5;
+  return {pelvis:sw*a, chest:-sw*a*0.8+(anim==='talk'?Math.sin(tSec*1.6)*2:0),
+    pelvisY:Math.abs(Math.cos(tSec*Math.PI*2*f))*(run?7:walk?4:1),
+    chestY:-Math.abs(Math.sin(tSec*Math.PI*2*f))*(run?5:walk?3:1)+amp*-2};
+}
+/** Limb-only smear: ghosts for fast limbs, body stays solid (whole-body
+ * ghost reads as blur defect). */
+export function limbSmear(vx:number,vy=0,threshold=200){
+  return smearGhosts(vx,vy,threshold).map(g=>({...g,opacity:g.opacity*1.5,limbsOnly:true}));
+}
+/** Turn squash: scaleX=cos(yaw), min .18 at profile; back when |yaw|>90. */
+export function turnTransform(yawDeg:number){
+  const r=yawDeg*Math.PI/180, c=Math.cos(r);
+  return {scaleX:Math.sign(c||1)*Math.max(0.18,Math.abs(c)),
+    squashY:1+0.08*(1-Math.abs(c)), back:Math.abs(((yawDeg+180)%360+360)%360-180)>90,
+    faceShift:Math.sin(r)*18};
+}
+/** lookAt pupil offset clamped inside eye white. */
+export function lookAtPupil(dx:number,dy:number,max=7){
+  const d=Math.hypot(dx,dy)||1, k=Math.min(1,max/d);
+  return {dx:dx*k,dy:dy*k*0.7};
+}
+/** 2.5D head parallax: face layer shifts more than hair/back layer. */
+export function headParallax(yawDeg:number,pitchDeg=0){
+  const s=Math.sin(yawDeg*Math.PI/180);
+  return {faceDx:s*16,faceDy:pitchDeg*0.35,hairDx:s*5,earDx:s*9};
+}
+/** Drag extremities: hands/feet/tail lag opposite velocity, capped. */
+export function dragOffset(vx:number,vy=0,cap=26){
+  const c=(v:number)=>Math.max(-cap,Math.min(cap,v));
+  return {handDeg:c(-vx*0.045),footDeg:c(-vx*0.03),tailDeg:c(-vx*0.06),dy:c(vy*0.04)};
+}
+/** Dynamic shadow+rim: shadow shrinks/fades with lift, stretches with
+ * speed; rim opacity/width grow with speed+lift. */
+export function dynamicShadowRim(lift:number,vx=0){
+  const k=Math.max(0,1-lift/420), sp=Math.min(1,Math.abs(vx)/600);
+  return {shadowScaleX:Math.max(.45,k)*(1+sp*.35),shadowScaleY:Math.max(.4,k),
+    shadowOpacity:.32*Math.max(.3,k),shadowDx:-vx*.03,
+    rimOpacity:.25+sp*.55+Math.min(.2,lift/1500),rimWidth:3+sp*5};
+}
+
+/** --- Synfig transparent PNG sequence (acting-beats compiler) ---
+ * Frame index for a PNG sequence at shot-local time. startFrame is the
+ * first file number (Synfig exports commonly start at 1); frames is the
+ * sequence length — past the end, hold the last frame unless loop.
+ * startFrom (seconds) lets a listener-reaction shot split continue the
+ * sequence clock instead of restarting it. */
+export function pngSequenceFrame(
+  local: number,
+  seq: {fps?: number; frames?: number; startFrame?: number; loop?: boolean},
+  renderFps = 24,
+  startFrom = 0,
+): number {
+  const fps = seq.fps ?? renderFps;
+  const start = seq.startFrame ?? 1;
+  let idx = Math.floor(Math.max(0, local + startFrom) * fps);
+  if (seq.frames && seq.frames > 0) {
+    idx = seq.loop ? idx % seq.frames : Math.min(idx, seq.frames - 1);
+  }
+  return start + idx;
+}
+
+/** Expand a sequence pattern: 'clips/x/frame-{frame}.png' (zero-padded
+ * to 4) or printf style 'clips/x/frame-%04d.png' / '%d'. */
+export function formatFramePattern(pattern: string, frame: number): string {
+  if (pattern.includes('{frame}')) {
+    return pattern.replace('{frame}', String(frame).padStart(4, '0'));
+  }
+  return pattern.replace(/%0(\d+)d|%d/, (_m, w) =>
+    w ? String(frame).padStart(parseInt(w, 10), '0') : String(frame));
 }

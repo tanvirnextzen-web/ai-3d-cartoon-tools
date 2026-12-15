@@ -39,12 +39,14 @@ export const Fx: React.FC<{fx: string[]; tSec: number; local: number}> = ({fx, t
                   key={j}
                   style={{
                     position: 'absolute',
-                    left: ((frame * 36 + j * 260) % 1500) - 160,
+                    // v6: faint thin lines only — thick white wedges
+                    // read as streak/smear artifacts (Gemini v5)
+                    left: ((frame * 22 + j * 260) % 1500) - 160,
                     top: 150 + j * 78,
-                    width: 170,
-                    height: 6,
+                    width: 120,
+                    height: 5,
                     borderRadius: 3,
-                    background: 'rgba(255,255,255,0.75)',
+                    background: 'linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.35))',
                   }}
                 />
               ))}
@@ -248,6 +250,32 @@ export const Fx: React.FC<{fx: string[]; tSec: number; local: number}> = ({fx, t
                   💧
                 </div>
               ))}
+            </div>
+          );
+        }
+        if (f.startsWith('flower:')) {
+          // FlowerBurst (Ep4): petals + sparkles bursting from (x,y) —
+          // Puchu's mouth fuljhuri. Deterministic particles, loop ~1.4s.
+          const [fx0, fy0, fs] = f.split(':')[1].split(',').map(Number);
+          const sc = fs || 1;
+          return (
+            <div key={i}>
+              {Array.from({length: 26}, (_, j) => {
+                const cyc = ((local * 0.72 + (j % 7) / 7) % 1);
+                const ang = (j * 2.399) % (Math.PI * 2);
+                const dist = (46 + (j % 5) * 40) * cyc * sc;
+                const px = fx0 + Math.cos(ang) * dist;
+                const py = fy0 + Math.sin(ang) * dist * 0.72 - cyc * 46 * sc + cyc * cyc * 90 * sc;
+                const petal = j % 3 !== 2;
+                return (
+                  <div key={j} style={{position: 'absolute', left: px, top: py,
+                    fontSize: (petal ? 44 + (j % 4) * 12 : 36) * sc,
+                    opacity: 1 - cyc * 0.85,
+                    transform: `rotate(${frame * 3 + j * 47}deg)`}}>
+                    {petal ? ['🌸', '🌼', '🌺'][j % 3] : '✦'}
+                  </div>
+                );
+              })}
             </div>
           );
         }

@@ -1,0 +1,23 @@
+{
+  "name": "synfig-demo",
+  "width": 1280, "height": 720, "fps": 24, "duration": 12,
+  "background": "assets-library/backgrounds/bg-uthan-new.png",
+  "actors": [
+    {"char": "arif", "x": 430, "y": 650, "height": 470, "z": 1,
+     "segments": [
+       {"motion": "wave", "start": 0, "end": 2.4},
+       {"motion": "dance", "start": 2.4, "end": 6},
+       {"motion": "spin", "start": 6, "end": 7},
+       {"motion": "kick", "start": 7, "end": 8},
+       {"motion": "laugh", "start": 8, "end": 12}
+     ]},
+    {"char": "puchu", "x": 830, "y": 655, "height": 280, "z": 0, "mirror": true,
+     "segments": [
+       {"motion": "idle", "start": 0, "end": 2.4},
+       {"motion": "dance", "start": 2.4, "end": 6},
+       {"motion": "startle", "start": 6, "end": 6.8},
+       {"motion": "hop", "start": 6.8, "end": 9.2},
+       {"motion": "sleep", "start": 9.2, "end": 12}
+     ]}
+  ]
+}

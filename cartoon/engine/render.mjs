@@ -14,7 +14,7 @@
 // Episode data: episodes/<episode>/shot-list.json + envelopes.json.
 // Assets: public/ (symlinks into ../assets-library + bundled font).
 // Telemetry opt-out (Tanvir 2026-12-13: deny microsoft.com telemetry cards)
-Object.assign(process.env, {DOTNET_CLI_TELEMETRY_OPTOUT:'1', POWERSHELL_TELEMETRY_OPTOUT:'1', POWERSHELL_UPDATECHECK:'Off', AZURE_CORE_COLLECT_TELEMETRY:'0', VSCODE_TELEMETRY_DISABLED:'1', DO_NOT_TRACK:'1', REMOTION_TELEMETRY_DISABLED:'1', HYPERFRAMES_TELEMETRY_DISABLED:'1'});
+Object.assign(process.env, {ORT_DISABLE_TELEMETRY:'1', DOTNET_CLI_TELEMETRY_OPTOUT:'1', POWERSHELL_TELEMETRY_OPTOUT:'1', POWERSHELL_UPDATECHECK:'Off', AZURE_CORE_COLLECT_TELEMETRY:'0', VSCODE_TELEMETRY_DISABLED:'1', DO_NOT_TRACK:'1', REMOTION_TELEMETRY_DISABLED:'1', HYPERFRAMES_TELEMETRY_DISABLED:'1'});
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

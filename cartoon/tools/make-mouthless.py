@@ -32,6 +32,7 @@ POSES = {
  "puchu-happy": ("expressions/puchu-happy.png", .52, 0.48, 1.0, 0, .18, .45),
  "puchu-laughing": ("expressions/puchu-laughing.png", .68, 0.45, 1.0, -3, .88, .55),
  "puchu-shocked": ("expressions/puchu-shocked.png", .42, 0.47, .7, 0, .75, .85),
+ "mitu-front": ("characters/mitu-front.png", .50, 0.285, 0.85, 0, .88, .55),
  "rasel-front": ("characters/rasel-front.png", .50, 0.3, 1.0, 0, .88, .55),
  "rasel-angry": ("candidates/poses/rasel-angry.png", .52, 0.365, 0.90, 0, .88, .42),
  "rasel-confused": ("candidates/poses/rasel-confused.png", .52, 0.370, 0.80, 0, .82, .30),
@@ -47,7 +48,7 @@ POSES = {
  "karim-chacha-laughing": ("candidates/poses/karim-chacha-laughing.png", .52, 0.310, 0.85, 0, .82, .50),
  "karim-chacha-shocked": ("candidates/poses/karim-chacha-shocked.png", .50, 0.295, 0.75, 0, .85, .20),
 }
-MW = {"arif": .17, "puchu": .165, "rasel": .175, "karim-chacha": .155}
+MW = {"mitu": .15, "arif": .17, "puchu": .165, "rasel": .175, "karim-chacha": .155}
 
 def char_of(pose):
     return "karim-chacha" if pose.startswith("karim") else pose.split("-")[0]
@@ -99,8 +100,8 @@ def erase(im, cx, cy, mw):
     arr[y0:y1, x0:x1, :3] = orig * (1 - feather[..., None]) + sub * feather[..., None]
     return Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGBA")
 
-EYE_DY = {"arif": .08, "puchu": .13, "rasel": .065, "karim-chacha": .07}
-EYE_DX = {"arif": .075, "puchu": .10, "rasel": .07, "karim-chacha": .06}
+EYE_DY = {"mitu": .07, "arif": .08, "puchu": .13, "rasel": .065, "karim-chacha": .07}
+EYE_DX = {"mitu": .11, "arif": .075, "puchu": .10, "rasel": .07, "karim-chacha": .06}
 
 def main():
     OUT.mkdir(exist_ok=True)

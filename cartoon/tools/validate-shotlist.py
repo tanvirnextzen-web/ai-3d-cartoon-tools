@@ -19,7 +19,7 @@ fps != 24, unknown speaker.
 import os
 # Telemetry opt-out (Tanvir 2026-12-13)
 for _k, _v in {
-    "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "POWERSHELL_TELEMETRY_OPTOUT": "1",
+    "ORT_DISABLE_TELEMETRY": "1", "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "POWERSHELL_TELEMETRY_OPTOUT": "1",
     "POWERSHELL_UPDATECHECK": "Off", "AZURE_CORE_COLLECT_TELEMETRY": "0",
     "VSCODE_TELEMETRY_DISABLED": "1", "DO_NOT_TRACK": "1",
     "REMOTION_TELEMETRY_DISABLED": "1", "HYPERFRAMES_TELEMETRY_DISABLED": "1",
@@ -41,7 +41,7 @@ EMOTIONS = {"idle", "happy", "angry", "shocked", "confused", "laughing",
             "excited", "confident", "teasing", "planning", "frustrated",
             "disappointed", "dizzy", "crying", "sad", "scared", "blink"}
 FX_BASES = {"dust", "speed", "stars", "sparkle", "steam", "birds",
-            "question", "mud", "mudface", "tears", "paw", "thought"}
+            "question", "flower", "mud", "mudface", "tears", "paw", "thought"}
 SPEAKERS = {"arif", "puchu", "rasel", "karim", "karim-chacha", "ma",
             "mitu", "mini", "bhulu", "rahim-dadu", "both"}
 MOUTH_SHAPES = set("ABCDEFGHX")
@@ -66,6 +66,47 @@ def is_num(v):
 
 def asset_exists(assets, rel):
     return (assets / rel).exists()
+
+
+def clip_exists(assets, rel):
+    """Synfig/video clips live in engine/public (staticFile root) or
+    assets-library; accept either."""
+    return asset_exists(assets, rel) or \
+        (Path(assets).parent / "engine" / "public" / rel).exists()
+
+
+def check_synfig(rep, where, sf, assets):
+    """Acting-compiler Synfig layer (engine/src/types.ts SynfigLayerSpec)."""
+    import sys as _sys
+    _sys.path.insert(0, str(TOOLS_DIR))
+    from acting import validate_synfig
+    validate_synfig(rep, where, sf)
+    if not isinstance(sf, dict):
+        return
+    seq = sf.get("sequence") or {}
+    pattern = seq.get("pattern")
+    if isinstance(pattern, str) and ("{frame}" in pattern or "%" in pattern):
+        import re as _re
+        def fmt(n):
+            if "{frame}" in pattern:
+                return pattern.replace("{frame}", f"{n:04d}")
+            return _re.sub(r"%0(\d+)d|%d",
+                           lambda m: f"{n:0{int(m.group(1))}d}"
+                           if m.group(1) else str(n), pattern)
+        first = int(seq.get("startFrame") or 1)
+        if not clip_exists(assets, fmt(first)):
+            rep.err(f"{where}: synfig sequence first frame {fmt(first)} "
+                    f"missing (engine/public or assets-library)")
+        frames = seq.get("frames")
+        if is_num(frames) and frames > 1 and \
+                not clip_exists(assets, fmt(first + int(frames) - 1)):
+            rep.err(f"{where}: synfig sequence last frame "
+                    f"{fmt(first + int(frames) - 1)} missing")
+    clip = sf.get("videoClip") or {}
+    if isinstance(clip.get("src"), str) and \
+            not clip_exists(assets, clip["src"]):
+        rep.err(f"{where}: synfig videoClip {clip['src']} missing "
+                f"(engine/public or assets-library)")
 
 
 _ANCHORS = None
@@ -314,14 +355,34 @@ def validate(data, assets, audio_dir):
                             rep.err(f"{where}: dialogue file {f} not in "
                                     f"--audio-dir {audio_dir}")
                 ddur = dlg.get("dur")
+                offset = dlg.get("startOffset") or 0
+                if not is_num(offset) or offset < 0:
+                    rep.err(f"{where}: dialogue.startOffset must be >= 0")
+                    offset = 0
                 if not is_num(ddur) or ddur <= 0:
                     rep.err(f"{where}: dialogue.dur must be > 0, got {ddur!r}")
-                elif dur is not None and ddur > dur + TOL:
+                elif dur is not None and not dlg.get("continues") and ddur - offset > dur + TOL:
                     rep.err(f"{where}: dialogue dur {ddur} exceeds shot "
-                            f"dur {dur}")
+                            f"dur {dur}" + (f" (startOffset {offset})"
+                                             if offset else ""))
                 spk = dlg.get("speaker")
                 if spk is not None and spk not in SPEAKERS:
                     rep.warn(f"{where}: unknown speaker '{spk}'")
+
+        if s.get("synfig") is not None:
+            check_synfig(rep, where, s["synfig"], assets)
+        vc = s.get("videoClip")
+        if vc is not None:
+            if not isinstance(vc, dict) or not isinstance(vc.get("src"), str):
+                rep.err(f"{where}: videoClip.src (string) required")
+            elif not clip_exists(assets, vc["src"]):
+                rep.err(f"{where}: videoClip {vc['src']} missing "
+                        f"(engine/public or assets-library)")
+            if isinstance(vc, dict) and "applyCamera" in vc and \
+                    not isinstance(vc["applyCamera"], bool):
+                rep.err(f"{where}: videoClip.applyCamera must be bool")
+        if s.get("beatId") is not None and not isinstance(s["beatId"], str):
+            rep.err(f"{where}: beatId must be a string")
 
         for j, e in enumerate(s.get("sfx") or []):
             ew = f"{where}.sfx[{j}]"

@@ -349,3 +349,59 @@ def test_bat_grip_top_left_pins_handle_on_hand(pure):
     assert g["left"] + 0.86 * g["width"] == pytest.approx(500)
     assert g["top"] + 0.16 * 150 == pytest.approx(400)
     assert g["originX"] == pytest.approx(86)
+
+
+# ------------------------------------------------------- SVG rig motion
+def test_ease_out_back_overshoots(pure):
+    assert pure("easeOutBack", 0) == pytest.approx(0)
+    assert pure("easeOutBack", 1) == pytest.approx(1)
+    assert max(pure("easeOutBack", i / 50) for i in range(51)) > 1.05  # overshoot
+    assert pure("overshootValue", 0, 100, 1) == pytest.approx(100)
+
+def test_hit_stop_freezes_then_resumes(pure):
+    assert pure("hitStopTime", 5.0, 6.9) == pytest.approx(5.0)
+    assert pure("hitStopTime", 6.95, 6.9) == pytest.approx(6.9)   # frozen
+    assert pure("hitStopTime", 7.2, 6.9) == pytest.approx(7.075)  # shifted
+    assert pure("isHitStop", 6.95, 6.9) is True
+    assert pure("isHitStop", 7.2, 6.9) is False
+
+def test_smear_ghosts_only_fast(pure):
+    assert pure("smearGhosts", 100) == []
+    g = pure("smearGhosts", 600)
+    assert len(g) == 3 and all(x["dx"] < 0 for x in g)  # trail behind
+    assert g[0]["opacity"] > g[1]["opacity"] > g[2]["opacity"] > 0
+    assert g[2]["stretch"] > g[0]["stretch"] > 1
+
+def test_joint_cap_and_layer_order(pure):
+    c = pure("jointCap", 44)
+    assert c["fillR"] == pytest.approx(22) and c["outlineR"] > c["fillR"]
+    assert c["overlap"] == pytest.approx(44 * 0.18)
+    src = (ENGINE_SRC / "SvgActor.tsx").read_text(encoding="utf-8")
+    assert "joint cap" in src.lower() and "smearGhosts" in src
+    assert "hitStopTime" in src and "overshootValue" in src
+
+def test_emotion_face_and_ik_and_profile(pure):
+    assert pure("emotionFace","angry")["browTilt"] > 0
+    assert pure("emotionFace","surprised")["lid"] > 1
+    assert pure("emotionFace","scared")["pupilScale"] < 1
+    ik = pure("twoBoneIK", 60, 90, 70, 70, 1)
+    assert 0 < ik["jointDeg"] < 180 and ik["reach"] <= 140
+    assert pure("profileTransform", 1)["scaleX"] == pytest.approx(0.84)
+    assert pure("profileTransform", -1)["scaleX"] == pytest.approx(-0.84)
+    src = (ENGINE_SRC / "SvgActor.tsx").read_text(encoding="utf-8")
+    assert "emotionFace" in src and "biscuit" in src and "hari" in src
+
+def test_gemini_final_spine_turn_look_parallax(pure):
+    sp=pure("spinePose","run",0.1); assert sp["pelvis"]*sp["chest"]<=0  # counter-rotate
+    assert pure("turnTransform",0)["back"] is False
+    assert pure("turnTransform",180)["back"] is True
+    assert abs(pure("turnTransform",90)["scaleX"])<=0.2  # profile squash
+    assert abs(pure("lookAtPupil",100,0)["dx"])<=7.001
+    par=pure("headParallax",60); assert par["faceDx"]>par["hairDx"]>0
+    assert pure("dragOffset",600)["handDeg"]<0  # lag behind motion
+    sr=pure("dynamicShadowRim",300,600); assert sr["shadowOpacity"]<pure("dynamicShadowRim",0,0)["shadowOpacity"]
+    assert sr["rimOpacity"]>pure("dynamicShadowRim",0,0)["rimOpacity"]
+    assert pure("limbSmear",600)[0]["limbsOnly"] is True
+    src=(ENGINE_SRC/"SvgActor.tsx").read_text(encoding="utf-8")
+    for k in ["rasel","backwards blue cap","limbBand","spinePose","headParallax"]:
+        assert k in src

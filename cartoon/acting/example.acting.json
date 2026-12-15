@@ -1,0 +1,214 @@
+{
+ "beats": [
+  {
+   "actor": "puchu",
+   "body": {
+    "action": "kabil",
+    "energy": 0.8,
+    "facing": "left",
+    "posture": "puffed"
+   },
+   "dialogue": {
+    "dur": 1.6,
+    "files": [
+     "001_puchu.wav"
+    ],
+    "index": 0,
+    "speaker": "puchu",
+    "text": "আমি সব পারি!"
+   },
+   "dur": 2.4,
+   "emotion": {
+    "intensity": 0.8,
+    "primary": "confident"
+   },
+   "eyes": {
+    "blink": "none",
+    "eyelids": "half",
+    "gaze": "listener"
+   },
+   "face": {
+    "brow": "raised",
+    "mouth": "grin"
+   },
+   "head": {
+    "lookAt": "arif",
+    "pitchDeg": -6,
+    "tiltDeg": -8
+   },
+   "hook": "পুচু সব পারে?!",
+   "id": "hook-boast",
+   "intent": "boast",
+   "listener": {
+    "actor": "arif",
+    "delaySec": 1.2,
+    "intensity": 0.6,
+    "reaction": "confused"
+   },
+   "upper": {
+    "gesture": "hands-on-hips",
+    "intensity": 0.9
+   }
+  },
+  {
+   "actor": "arif",
+   "body": {
+    "action": "talk",
+    "energy": 0.5,
+    "facing": "right",
+    "posture": "lean-in"
+   },
+   "dialogue": {
+    "dur": 2.0,
+    "files": [
+     "002_arif.wav"
+    ],
+    "index": 1,
+    "speaker": "arif",
+    "text": "আগে শোনো, তারপর করো।"
+   },
+   "dur": 2.6,
+   "emotion": {
+    "intensity": 0.6,
+    "primary": "angry",
+    "secondary": "happy"
+   },
+   "eyes": {
+    "eyelids": "squint",
+    "gaze": "listener"
+   },
+   "face": {
+    "brow": "lowered",
+    "mouth": "auto"
+   },
+   "head": {
+    "lookAt": "puchu",
+    "motion": "nod",
+    "tiltDeg": 5
+   },
+   "id": "arif-warn",
+   "intent": "warn",
+   "listener": {
+    "actor": "puchu",
+    "delaySec": 0.8,
+    "reaction": "eye-roll"
+   },
+   "upper": {
+    "gesture": "point",
+    "hand": "right"
+   }
+  },
+  {
+   "actor": "puchu",
+   "body": {
+    "action": "run",
+    "energy": 1.0,
+    "posture": "lean-in",
+    "toX": 980
+   },
+   "dur": 3.0,
+   "emotion": {
+    "intensity": 0.95,
+    "primary": "excited"
+   },
+   "eyes": {
+    "blink": "fast",
+    "eyelids": "wide",
+    "gaze": "camera"
+   },
+   "face": {
+    "brow": "raised",
+    "mouth": "open"
+   },
+   "fx": [
+    "speed"
+   ],
+   "head": {
+    "lookAt": "camera",
+    "tiltDeg": -5
+   },
+   "id": "synfig-chase",
+   "intent": "chase",
+   "listener": {
+    "actor": "arif",
+    "delaySec": 0.5,
+    "reaction": "gasp"
+   },
+   "synfig": {
+    "h": 720,
+    "mode": "overlay",
+    "sequence": {
+     "fps": 24,
+     "frames": 72,
+     "loop": false,
+     "pattern": "clips/puchu-chase/frame-{frame}.png",
+     "startFrame": 1
+    },
+    "w": 1280,
+    "x": 640,
+    "y": 360
+   },
+   "upper": {
+    "gesture": "both-hands-up"
+   }
+  },
+  {
+   "actor": "arif",
+   "body": {
+    "action": "laugh",
+    "energy": 0.9,
+    "posture": "lean-back"
+   },
+   "dur": 2.2,
+   "emotion": {
+    "intensity": 0.9,
+    "primary": "laughing"
+   },
+   "eyes": {
+    "blink": "fast",
+    "eyelids": "squint",
+    "gaze": "listener"
+   },
+   "face": {
+    "brow": "raised",
+    "mouth": "grin"
+   },
+   "head": {
+    "motion": "shake",
+    "tiltDeg": 10
+   },
+   "id": "punchline",
+   "intent": "punchline",
+   "listener": {
+    "actor": "puchu",
+    "delaySec": 0.4,
+    "reaction": "facepalm"
+   },
+   "upper": {
+    "gesture": "cover-mouth"
+   }
+  }
+ ],
+ "bg": "bg-uthan",
+ "cast": {
+  "arif": {
+   "expressionTemplate": "expressions/{actor}-{emotion}.png",
+   "h": 460,
+   "img": "arif-front",
+   "x": 420,
+   "y": 650
+  },
+  "puchu": {
+   "bodyRig": true,
+   "h": 280,
+   "img": "puchu-front",
+   "x": 800,
+   "y": 650,
+   "pose": "puchu-front"
+  }
+ },
+ "fps": 24,
+ "height": 720,
+ "version": 1,
+ "width": 1280
+}

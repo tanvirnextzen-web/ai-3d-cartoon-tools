@@ -36,7 +36,7 @@ Auto-director rules (explicit actors/camera/props/fx/sfx always win):
 import os
 # Telemetry opt-out (Tanvir 2026-12-13)
 for _k, _v in {
-    "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "POWERSHELL_TELEMETRY_OPTOUT": "1",
+    "ORT_DISABLE_TELEMETRY": "1", "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "POWERSHELL_TELEMETRY_OPTOUT": "1",
     "POWERSHELL_UPDATECHECK": "Off", "AZURE_CORE_COLLECT_TELEMETRY": "0",
     "VSCODE_TELEMETRY_DISABLED": "1", "DO_NOT_TRACK": "1",
     "REMOTION_TELEMETRY_DISABLED": "1", "HYPERFRAMES_TELEMETRY_DISABLED": "1",

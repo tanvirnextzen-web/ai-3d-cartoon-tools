@@ -16,7 +16,7 @@ export const Subtitle: React.FC<{
 }> = ({text, progress, width = 1280, height = 720}) => {
   const words = splitSubtitleWords(text);
   const active = activeWordIndex(progress, words.length);
-  const scale = width / 1280;
+  const scale = width >= height ? width / 1280 : width / 720; // vertical: readable karaoke
   return (
     <div
       style={{
