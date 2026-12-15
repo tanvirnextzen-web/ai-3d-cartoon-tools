@@ -1,0 +1,186 @@
+{
+ "gap_s": 0.3,
+ "note": "dialogue-only spine; action beats/SFX pauses to be inserted between entries, shifting later starts",
+ "speech_total_s": 78.179,
+ "gaps_total_s": 4.5,
+ "dialogue_total_s": 82.679,
+ "entries": [
+  {
+   "index": 1,
+   "speaker": "rasel",
+   "files": [
+    "rasel-1.wav"
+   ],
+   "start": 0.0,
+   "end": 5.992,
+   "duration": 5.992,
+   "text": "আরিফ, আমার হাতের পাঁচটা এখনো বের করিনি! বের করলে তোর খেলা শেষ!"
+  },
+  {
+   "index": 2,
+   "speaker": "puchu",
+   "files": [
+    "puchu-1.wav"
+   ],
+   "start": 6.292,
+   "end": 10.129,
+   "duration": 3.837,
+   "text": "হাতের পাঁচটা?! নিশ্চয়ই পাঁচটা মচমচে ভাজা মাছ!"
+  },
+  {
+   "index": 3,
+   "speaker": "arif",
+   "files": [
+    "arif-1.wav"
+   ],
+   "start": 10.429,
+   "end": 19.211,
+   "duration": 8.782,
+   "text": "পুচু, রাসেল খুব চালাক। ও বলছে ওর কাছে নাকি হাতের পাঁচ আছে। তুই নজর রাখিস, ও যেন কোনো চিটিং না করে!"
+  },
+  {
+   "index": 4,
+   "speaker": "puchu",
+   "files": [
+    "puchu-2.wav"
+   ],
+   "start": 19.511,
+   "end": 25.475,
+   "duration": 5.964,
+   "text": "চিন্তা করিস না আরিফ! আমি সব বুঝে গেছি! ও হাতের ভেতর পাঁচটা খাবার লুকিয়ে রেখেছে!"
+  },
+  {
+   "index": 5,
+   "speaker": "arif",
+   "files": [
+    "arif-2.wav"
+   ],
+   "start": 25.775,
+   "end": 31.629,
+   "duration": 5.854,
+   "text": "আরে না রে গাধা! হাতের পাঁচ মানে শেষ চাল বা গোপন বুদ্ধি! তুই চুপচাপ দেখ!"
+  },
+  {
+   "index": 6,
+   "speaker": "rasel",
+   "files": [
+    "rasel-2.wav"
+   ],
+   "start": 31.929,
+   "end": 34.314,
+   "duration": 2.385,
+   "text": "ওরে বাবা! এই বিড়াল আমার হাত টানছে কেন?!"
+  },
+  {
+   "index": 7,
+   "speaker": "puchu",
+   "files": [
+    "puchu-3.wav"
+   ],
+   "start": 34.614,
+   "end": 37.299,
+   "duration": 2.685,
+   "text": "অ্যাঁ?! এখানে তো কিচ্ছু নেই! খালি হাত!"
+  },
+  {
+   "index": 8,
+   "speaker": "karim",
+   "files": [
+    "karim-1.wav"
+   ],
+   "start": 37.599,
+   "end": 44.092,
+   "duration": 6.493,
+   "text": "কিরে আরিফ, শুনলাম রাসেলের সাথে নাকি হেরে যাচ্ছিস? তোর কি আর কোনো হাতের পাঁচ বাকি নেই?"
+  },
+  {
+   "index": 9,
+   "speaker": "puchu",
+   "files": [
+    "puchu-4.wav"
+   ],
+   "start": 44.392,
+   "end": 49.731,
+   "duration": 5.339,
+   "text": "এই তো! চাচাও জানে! রাসেল বয়াম থেকে পাঁচটা বিস্কুট হাতের মুঠোয় লুকিয়েছে!"
+  },
+  {
+   "index": 10,
+   "speaker": "arif",
+   "files": [
+    "arif-3.wav"
+   ],
+   "start": 50.031,
+   "end": 53.174,
+   "duration": 3.143,
+   "text": "পুচু!! তোর জন্য আজকে আমার মানসম্মান সব গেল!"
+  },
+  {
+   "index": 11,
+   "speaker": "arif",
+   "files": [
+    "arif-4.wav"
+   ],
+   "start": 53.474,
+   "end": 61.346,
+   "duration": 7.872,
+   "text": "শোন পুচু, এবার আমি ওকে কথায় আটকাব। তুই শুধু আমার ইশারায় ওর সামনের কলসিটা সরিয়ে দিবি, যাতে ও হোঁচট খায়।"
+  },
+  {
+   "index": 12,
+   "speaker": "puchu",
+   "files": [
+    "puchu-5.wav"
+   ],
+   "start": 61.646,
+   "end": 65.57,
+   "duration": 3.924,
+   "text": "একদম রেডি! এবার ওর হাতের পাঁচটা বের করেই ছাড়ব!"
+  },
+  {
+   "index": 13,
+   "speaker": "rasel",
+   "files": [
+    "rasel-3.wav"
+   ],
+   "start": 65.87,
+   "end": 70.837,
+   "duration": 4.967,
+   "text": "হাহা! আরিফ, আমার হাতের পাঁচ তো ছিলই না, তোর বিড়ালই তোকে হারিয়ে দিল!"
+  },
+  {
+   "index": 14,
+   "speaker": "arif",
+   "files": [
+    "arif-5.wav"
+   ],
+   "start": 71.137,
+   "end": 73.215,
+   "duration": 2.078,
+   "text": "পুচু... তুই এটা কী করলি?!"
+  },
+  {
+   "index": 15,
+   "speaker": "puchu",
+   "files": [
+    "puchu-6.wav"
+   ],
+   "start": 73.515,
+   "end": 78.454,
+   "duration": 4.939,
+   "text": "কী আর করব? ও তো বলল হাতের পাঁচটা বের করবে—আমি তো উল্টাই বুঝলাম!"
+  },
+  {
+   "index": 16,
+   "speaker": "both",
+   "files": [
+    "puchu-7.wav",
+    "arif-6.wav"
+   ],
+   "start": 78.754,
+   "end": 82.679,
+   "duration": 3.925,
+   "text": "ভিডিও ভালো লাগলে লাইক দিন, সাবস্ক্রাইব করুন—আবার দেখা হবে!"
+  }
+ ]
+}

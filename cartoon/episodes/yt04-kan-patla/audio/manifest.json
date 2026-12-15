@@ -1,0 +1,280 @@
+{
+ "lines": [
+  {
+   "index": 0,
+   "speaker": "rasel",
+   "text": "পুচু! হাঁড়িতে বিরিয়ানি আছে!",
+   "file": "001_rasel.wav",
+   "duration": 2.76,
+   "source": "browser-download-20261214T085823.796887531Z-2-Generated_Audio_December_14__2026_-_2_58PM.wav",
+   "cut": [
+    0,
+    3.0
+   ]
+  },
+  {
+   "index": 1,
+   "speaker": "puchu",
+   "text": "বিরিয়ানি?! আমার জন্য রেখো!",
+   "file": "002_puchu.wav",
+   "duration": 2.92,
+   "source": "browser-download-20261214T085504.065009623Z-0-Generated_Audio_December_14__2026_-_2_55PM.wav",
+   "cut": [
+    0,
+    2.8
+   ]
+  },
+  {
+   "index": 2,
+   "speaker": "puchu",
+   "text": "অ্যাঁ?! হাঁড়ি তো খালি!",
+   "file": "003_puchu.wav",
+   "duration": 2.5,
+   "source": "browser-download-20261214T085504.065009623Z-0-Generated_Audio_December_14__2026_-_2_55PM.wav",
+   "cut": [
+    2.8,
+    5.2
+   ]
+  },
+  {
+   "index": 3,
+   "speaker": "arif",
+   "text": "শুনেই লাফ দিলি কেন?",
+   "file": "004_arif.wav",
+   "duration": 1.62,
+   "source": "browser-download-20261214T085649.446162565Z-1-Generated_Audio_December_14__2026_-_2_56PM.wav",
+   "cut": [
+    0,
+    1.82
+   ]
+  },
+  {
+   "index": 4,
+   "speaker": "rasel",
+   "text": "পুচুটা বড্ড কান পাতলা!",
+   "file": "005_rasel.wav",
+   "duration": 2.68,
+   "source": "browser-download-20261214T085823.796887531Z-2-Generated_Audio_December_14__2026_-_2_58PM.wav",
+   "cut": [
+    3.0,
+    5.95
+   ]
+  },
+  {
+   "index": 5,
+   "speaker": "puchu",
+   "text": "আমার কান পাতলা নাকি?!",
+   "file": "006_puchu.wav",
+   "duration": 2.14,
+   "source": "browser-download-20261214T085504.065009623Z-0-Generated_Audio_December_14__2026_-_2_55PM.wav",
+   "cut": [
+    5.2,
+    7.25
+   ]
+  },
+  {
+   "index": 6,
+   "speaker": "puchu",
+   "text": "কথা কানে ঢুকে যায়!",
+   "file": "007_puchu.wav",
+   "duration": 1.92,
+   "source": "browser-download-20261214T085504.065009623Z-0-Generated_Audio_December_14__2026_-_2_55PM.wav",
+   "cut": [
+    7.25,
+    9.1
+   ]
+  },
+  {
+   "index": 7,
+   "speaker": "arif",
+   "text": "কান পাতলা মানে শুনেই বিশ্বাস!",
+   "file": "008_arif.wav",
+   "duration": 2.22,
+   "source": "browser-download-20261214T085649.446162565Z-1-Generated_Audio_December_14__2026_-_2_56PM.wav",
+   "cut": [
+    1.82,
+    4.27
+   ]
+  },
+  {
+   "index": 8,
+   "speaker": "puchu",
+   "text": "আমি আর বিশ্বাস করব না!",
+   "file": "009_puchu.wav",
+   "duration": 2.18,
+   "source": "browser-download-20261214T085504.065009623Z-0-Generated_Audio_December_14__2026_-_2_55PM.wav",
+   "cut": [
+    9.1,
+    11.37
+   ]
+  },
+  {
+   "index": 9,
+   "speaker": "rasel",
+   "text": "করিম চাচা ফ্রি চা দিচ্ছে!",
+   "file": "010_rasel.wav",
+   "duration": 2.1,
+   "source": "browser-download-20261214T085823.796887531Z-2-Generated_Audio_December_14__2026_-_2_58PM.wav",
+   "cut": [
+    5.95,
+    8.22
+   ]
+  },
+  {
+   "index": 10,
+   "speaker": "puchu",
+   "text": "চাচা! আমার ফ্রি চা কই?!",
+   "file": "011_puchu.wav",
+   "duration": 2.82,
+   "source": "browser-download-20261214T085504.065009623Z-0-Generated_Audio_December_14__2026_-_2_55PM.wav",
+   "cut": [
+    11.37,
+    14.27
+   ]
+  },
+  {
+   "index": 11,
+   "speaker": "karim-chacha",
+   "text": "ফ্রি চা? কে বলল তোকে?!",
+   "file": "012_karim-chacha.wav",
+   "duration": 2.8,
+   "source": "browser-download-20261214T085947.700132469Z-3-Generated_Audio_December_14__2026_-_2_59PM.wav",
+   "cut": [
+    0,
+    3.0109583333333334
+   ]
+  },
+  {
+   "index": 12,
+   "speaker": "puchu",
+   "text": "আবার শুনেই দৌড় দিলাম!",
+   "file": "013_puchu.wav",
+   "duration": 1.94,
+   "source": "browser-download-20261214T085504.065009623Z-0-Generated_Audio_December_14__2026_-_2_55PM.wav",
+   "cut": [
+    14.27,
+    16.17
+   ]
+  },
+  {
+   "index": 13,
+   "speaker": "rasel",
+   "text": "কলসিতে বড় মাছ লাফাচ্ছে!",
+   "file": "014_rasel.wav",
+   "duration": 2.1,
+   "source": "browser-download-20261214T085823.796887531Z-2-Generated_Audio_December_14__2026_-_2_58PM.wav",
+   "cut": [
+    8.22,
+    10.450958333333332
+   ]
+  },
+  {
+   "index": 14,
+   "speaker": "puchu",
+   "text": "মাছ! আজ ভাজি খাবো!",
+   "file": "015_puchu.wav",
+   "duration": 2.28,
+   "source": "browser-download-20261214T085504.065009623Z-0-Generated_Audio_December_14__2026_-_2_55PM.wav",
+   "cut": [
+    16.17,
+    18.45
+   ]
+  },
+  {
+   "index": 15,
+   "speaker": "puchu",
+   "text": "ওরে বাব্বাহ! শুধু পানি!",
+   "file": "016_puchu.wav",
+   "duration": 2.82,
+   "source": "browser-download-20261214T085504.065009623Z-0-Generated_Audio_December_14__2026_-_2_55PM.wav",
+   "cut": [
+    18.45,
+    21.3
+   ]
+  },
+  {
+   "index": 16,
+   "speaker": "arif",
+   "text": "দেখে বিশ্বাস কর, শুনে নয়!",
+   "file": "017_arif.wav",
+   "duration": 1.68,
+   "source": "browser-download-20261214T085649.446162565Z-1-Generated_Audio_December_14__2026_-_2_56PM.wav",
+   "cut": [
+    4.27,
+    6.3
+   ]
+  },
+  {
+   "index": 17,
+   "speaker": "puchu",
+   "text": "কান বন্ধ! কথা ঢুকবে না!",
+   "file": "018_puchu.wav",
+   "duration": 2.66,
+   "source": "browser-download-20261214T085504.065009623Z-0-Generated_Audio_December_14__2026_-_2_55PM.wav",
+   "cut": [
+    21.3,
+    23.97
+   ]
+  },
+  {
+   "index": 18,
+   "speaker": "arif",
+   "text": "পুচু! সত্যি মাছ এসেছে!",
+   "file": "019_arif.wav",
+   "duration": 2.38,
+   "source": "browser-download-20261214T085649.446162565Z-1-Generated_Audio_December_14__2026_-_2_56PM.wav",
+   "cut": [
+    6.3,
+    8.99
+   ]
+  },
+  {
+   "index": 19,
+   "speaker": "puchu",
+   "text": "কী বললি? শুনতে পাই না!",
+   "file": "020_puchu.wav",
+   "duration": 2.2,
+   "source": "browser-download-20261214T085504.065009623Z-0-Generated_Audio_December_14__2026_-_2_55PM.wav",
+   "cut": [
+    23.97,
+    26.12
+   ]
+  },
+  {
+   "index": 20,
+   "speaker": "puchu",
+   "text": "দেখে বিশ্বাস, শুনে নয়!",
+   "file": "021_puchu.wav",
+   "duration": 2.46,
+   "source": "browser-download-20261214T085504.065009623Z-0-Generated_Audio_December_14__2026_-_2_55PM.wav",
+   "cut": [
+    26.12,
+    28.55
+   ]
+  },
+  {
+   "index": 21,
+   "speaker": "puchu",
+   "text": "সোজাসুজি বুঝলে কি আর পুচু হতাম?!",
+   "file": "022_puchu.wav",
+   "duration": 3.38,
+   "source": "browser-download-20261214T085504.065009623Z-0-Generated_Audio_December_14__2026_-_2_55PM.wav",
+   "cut": [
+    28.55,
+    31.890958333333334
+   ]
+  },
+  {
+   "index": 22,
+   "speaker": "arif",
+   "text": "লাইক দাও, আবার দেখা হবে!",
+   "file": "023_arif.wav",
+   "duration": 1.86,
+   "source": "browser-download-20261214T085649.446162565Z-1-Generated_Audio_December_14__2026_-_2_56PM.wav",
+   "cut": [
+    8.99,
+    11.090958333333333
+   ]
+  }
+ ]
+}
