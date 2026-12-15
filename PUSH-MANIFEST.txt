@@ -9,7 +9,6 @@
 ./cartoon/acting/acting-beats.schema.json
 ./cartoon/acting/example.acting.json
 ./cartoon/assets-library/README.md
-./cartoon/assets-library/SOURCES.md
 ./cartoon/assets-library/backgrounds/FG-README.md
 ./cartoon/assets-library/candidates/GEMINI-ART-REQUEST.md
 ./cartoon/assets-library/candidates/README.md
@@ -154,7 +153,6 @@
 ./cartoon/tools/no_telemetry.py
 ./cartoon/tools/render-scene-local.py
 ./cartoon/tools/rhubarb.py
-./cartoon/tools/test_engine_pure.py
 ./cartoon/tools/tests/README.md
 ./cartoon/tools/tests/conftest.py
 ./cartoon/tools/tests/pytest.ini

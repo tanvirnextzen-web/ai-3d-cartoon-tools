@@ -2,11 +2,105 @@
  "fps": 24,
  "width": 1280,
  "height": 720,
- "totalDur": 77.26,
+ "totalDur": 71.92,
  "shots": [
   {
-   "start": 0.0,
-   "dur": 3.18,
+   "start": 0,
+   "dur": 1.7,
+   "bg": "bg-uthan-new",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 480,
+     "y": 650,
+     "h": 450,
+     "anim": "wave",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     },
+     "mouthless": true,
+     "pose": "arif-front",
+     "bodyRig": true
+    },
+    {
+     "img": "puchu-front",
+     "x": 820,
+     "y": 650,
+     "h": 257,
+     "anim": "wave",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     },
+     "pose": "puchu-front",
+     "bodyRig": true
+    },
+    {
+     "img": "mini-front",
+     "x": 1060,
+     "y": 650,
+     "h": 220,
+     "anim": "hop",
+     "emotion": "idle",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle"
+   ],
+   "camera": {
+    "preset": "wide",
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": "পুচুর উল্টা বুঝ",
+   "dialogue": null,
+   "sfx": [
+    {
+     "file": "sparkle.wav",
+     "at": 0.15,
+     "vol": 0.7
+    },
+    {
+     "file": "pop.wav",
+     "at": 0.5,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "start": 1.7,
+   "dur": 3.36,
    "bg": "bg-cha-dokan-new",
    "actors": [
     {
@@ -19,7 +113,6 @@
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "candidates/poses/rasel-laughing.png",
      "mouthAnchor": {
       "mouthX": 0.5,
       "mouthY": 0.33,
@@ -32,32 +125,35 @@
        0.57
       ],
       "eyeY": 0.265
-     }
+     },
+     "mouthless": true,
+     "pose": "rasel-laughing"
     },
     {
      "img": "puchu-front",
      "x": 760,
      "y": 650,
-     "h": 320,
+     "h": 250,
      "anim": "idle",
      "emotion": "happy",
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-happy.png",
      "mouthAnchor": {
-      "mouthX": 0.52,
-      "mouthY": 0.48,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
       "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.42,
-       0.62
+       0.4,
+       0.6
       ],
-      "eyeY": 0.35
-     }
+      "eyeY": 0.3
+     },
+     "pose": "puchu-front",
+     "bodyRig": true
     }
    ],
    "props": [
@@ -70,9 +166,9 @@
     },
     {
      "img": "props/prop-tea-cups.png",
-     "x": 760,
-     "y": 560,
-     "h": 80,
+     "x": 430,
+     "y": 432,
+     "h": 56,
      "layer": "mid"
     }
    ],
@@ -91,7 +187,7 @@
     "files": [
      "001_rasel.wav"
     ],
-    "dur": 2.18,
+    "dur": 2.76,
     "index": 0
    },
    "sfx": [
@@ -103,34 +199,36 @@
    ]
   },
   {
-   "start": 3.18,
-   "dur": 3.08,
+   "start": 5.06,
+   "dur": 3.52,
    "bg": "bg-cha-dokan-new",
    "actors": [
     {
      "img": "puchu-front",
      "x": 760,
      "y": 650,
-     "h": 330,
+     "h": 257,
      "anim": "jump:650",
      "emotion": "shocked",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-shocked.png",
      "mouthAnchor": {
-      "mouthX": 0.42,
-      "mouthY": 0.47,
-      "scale": 0.7,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.32,
-       0.52
+       0.4,
+       0.6
       ],
-      "eyeY": 0.34
-     }
+      "eyeY": 0.3
+     },
+     "mouthless": true,
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "rasel-front",
@@ -182,7 +280,7 @@
     "files": [
      "002_puchu.wav"
     ],
-    "dur": 2.18,
+    "dur": 2.92,
     "index": 1
    },
    "sfx": [
@@ -199,34 +297,36 @@
    ]
   },
   {
-   "start": 6.26,
-   "dur": 3.08,
+   "start": 8.58,
+   "dur": 3.1,
    "bg": "bg-cha-dokan-new",
    "actors": [
     {
      "img": "puchu-front",
      "x": 640,
      "y": 650,
-     "h": 330,
+     "h": 257,
      "anim": "fall",
      "emotion": "shocked",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-shocked.png",
      "mouthAnchor": {
-      "mouthX": 0.42,
-      "mouthY": 0.47,
-      "scale": 0.7,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.32,
-       0.52
+       0.4,
+       0.6
       ],
-      "eyeY": 0.34
-     }
+      "eyeY": 0.3
+     },
+     "mouthless": true,
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "rasel-front",
@@ -278,7 +378,7 @@
     "files": [
      "003_puchu.wav"
     ],
-    "dur": 2.18,
+    "dur": 2.5,
     "index": 2
    },
    "sfx": [
@@ -295,8 +395,8 @@
    ]
   },
   {
-   "start": 9.34,
-   "dur": 3.08,
+   "start": 11.68,
+   "dur": 2.22,
    "bg": "bg-cha-dokan-new",
    "actors": [
     {
@@ -309,50 +409,53 @@
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-confused.png",
      "walkFrames": [
       "candidates/poses/arif-walk-1.png",
       "candidates/poses/arif-walk-2.png",
       "candidates/poses/arif-walk-3.png"
      ],
      "mouthAnchor": {
-      "mouthX": 0.44,
-      "mouthY": 0.385,
-      "scale": 0.8,
-      "rot": 3
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.365,
-       0.515
+       0.425,
+       0.575
       ],
-      "eyeY": 0.305
-     }
+      "eyeY": 0.255
+     },
+     "mouthless": true,
+     "pose": "arif-front",
+     "bodyRig": true
     },
     {
      "img": "puchu-front",
      "x": 760,
      "y": 650,
-     "h": 320,
+     "h": 250,
      "anim": "shake",
      "emotion": "confused",
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-confused.png",
      "mouthAnchor": {
-      "mouthX": 0.38,
-      "mouthY": 0.45,
-      "scale": 1.05,
-      "rot": 3
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.28,
-       0.48
+       0.4,
+       0.6
       ],
-      "eyeY": 0.32
-     }
+      "eyeY": 0.3
+     },
+     "pose": "puchu-front",
+     "bodyRig": true
     }
    ],
    "props": [
@@ -377,7 +480,7 @@
     "files": [
      "004_arif.wav"
     ],
-    "dur": 2.18,
+    "dur": 1.62,
     "index": 3
    },
    "sfx": [
@@ -389,8 +492,8 @@
    ]
   },
   {
-   "start": 12.42,
-   "dur": 3.08,
+   "start": 13.9,
+   "dur": 3.28,
    "bg": "bg-cha-dokan-new",
    "actors": [
     {
@@ -403,7 +506,6 @@
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "candidates/poses/rasel-laughing.png",
      "mouthAnchor": {
       "mouthX": 0.5,
       "mouthY": 0.33,
@@ -416,32 +518,35 @@
        0.57
       ],
       "eyeY": 0.265
-     }
+     },
+     "mouthless": true,
+     "pose": "rasel-laughing"
     },
     {
      "img": "puchu-front",
      "x": 560,
      "y": 650,
-     "h": 320,
+     "h": 250,
      "anim": "idle",
      "emotion": "confused",
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-confused.png",
      "mouthAnchor": {
-      "mouthX": 0.38,
-      "mouthY": 0.45,
-      "scale": 1.05,
-      "rot": 3
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.28,
-       0.48
+       0.4,
+       0.6
       ],
-      "eyeY": 0.32
-     }
+      "eyeY": 0.3
+     },
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "arif-front",
@@ -453,20 +558,21 @@
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-confused.png",
      "mouthAnchor": {
-      "mouthX": 0.44,
-      "mouthY": 0.385,
-      "scale": 0.8,
-      "rot": 3
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.365,
-       0.515
+       0.425,
+       0.575
       ],
-      "eyeY": 0.305
-     }
+      "eyeY": 0.255
+     },
+     "pose": "arif-front",
+     "bodyRig": true
     }
    ],
    "props": [
@@ -493,7 +599,7 @@
     "files": [
      "005_rasel.wav"
     ],
-    "dur": 2.18,
+    "dur": 2.68,
     "index": 4
    },
    "sfx": [
@@ -505,34 +611,36 @@
    ]
   },
   {
-   "start": 15.5,
-   "dur": 3.38,
+   "start": 17.18,
+   "dur": 2.74,
    "bg": "bg-uthan-new",
    "actors": [
     {
      "img": "puchu-front",
      "x": 640,
      "y": 650,
-     "h": 360,
+     "h": 281,
      "anim": "kabil",
      "emotion": "confused",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-confused.png",
      "mouthAnchor": {
-      "mouthX": 0.38,
-      "mouthY": 0.45,
-      "scale": 1.05,
-      "rot": 3
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.28,
-       0.48
+       0.4,
+       0.6
       ],
-      "eyeY": 0.32
-     }
+      "eyeY": 0.3
+     },
+     "mouthless": true,
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "arif-front",
@@ -543,7 +651,22 @@
      "emotion": "idle",
      "speaking": false,
      "flip": 0,
-     "groundY": 650
+     "groundY": 650,
+     "bodyRig": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
     }
    ],
    "props": [],
@@ -562,7 +685,7 @@
     "files": [
      "006_puchu.wav"
     ],
-    "dur": 2.18,
+    "dur": 2.14,
     "index": 5
    },
    "sfx": [
@@ -574,34 +697,36 @@
    ]
   },
   {
-   "start": 18.88,
-   "dur": 3.08,
+   "start": 19.92,
+   "dur": 2.52,
    "bg": "bg-uthan-new",
    "actors": [
     {
      "img": "puchu-front",
      "x": 640,
      "y": 650,
-     "h": 360,
+     "h": 281,
      "anim": "shake",
      "emotion": "shocked",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-shocked.png",
      "mouthAnchor": {
-      "mouthX": 0.42,
-      "mouthY": 0.47,
-      "scale": 0.7,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.32,
-       0.52
+       0.4,
+       0.6
       ],
-      "eyeY": 0.34
-     }
+      "eyeY": 0.3
+     },
+     "mouthless": true,
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "arif-front",
@@ -613,20 +738,21 @@
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-laughing.png",
      "mouthAnchor": {
-      "mouthX": 0.62,
-      "mouthY": 0.365,
-      "scale": 1.1,
-      "rot": -2
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.545,
-       0.695
+       0.425,
+       0.575
       ],
-      "eyeY": 0.285
-     }
+      "eyeY": 0.255
+     },
+     "pose": "arif-front",
+     "bodyRig": true
     }
    ],
    "props": [],
@@ -645,7 +771,7 @@
     "files": [
      "007_puchu.wav"
     ],
-    "dur": 2.18,
+    "dur": 1.92,
     "index": 6
    },
    "sfx": [
@@ -662,8 +788,8 @@
    ]
   },
   {
-   "start": 21.96,
-   "dur": 3.8,
+   "start": 22.44,
+   "dur": 2.82,
    "bg": "bg-uthan-new",
    "actors": [
     {
@@ -676,47 +802,48 @@
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-happy.png",
      "mouthless": true,
-     "pose": "arif-happy",
+     "pose": "arif-front",
      "mouthAnchor": {
-      "mouthX": 0.6,
-      "mouthY": 0.36,
+      "mouthX": 0.5,
+      "mouthY": 0.335,
       "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.525,
-       0.675
+       0.425,
+       0.575
       ],
-      "eyeY": 0.28
-     }
+      "eyeY": 0.255
+     },
+     "bodyRig": true
     },
     {
      "img": "puchu-front",
      "x": 820,
      "y": 650,
-     "h": 320,
+     "h": 250,
      "anim": "idle",
      "emotion": "confused",
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-confused.png",
      "mouthAnchor": {
-      "mouthX": 0.38,
-      "mouthY": 0.45,
-      "scale": 1.05,
-      "rot": 3
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.28,
-       0.48
+       0.4,
+       0.6
       ],
-      "eyeY": 0.32
-     }
+      "eyeY": 0.3
+     },
+     "pose": "puchu-front",
+     "bodyRig": true
     }
    ],
    "props": [],
@@ -735,7 +862,7 @@
     "files": [
      "008_arif.wav"
     ],
-    "dur": 2.6,
+    "dur": 2.22,
     "index": 7
    },
    "sfx": [
@@ -747,34 +874,36 @@
    ]
   },
   {
-   "start": 25.76,
-   "dur": 3.5,
+   "start": 25.26,
+   "dur": 2.78,
    "bg": "bg-uthan-new",
    "actors": [
     {
      "img": "puchu-front",
      "x": 700,
      "y": 650,
-     "h": 340,
+     "h": 265,
      "anim": "kabil",
      "emotion": "happy",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-happy.png",
      "mouthAnchor": {
-      "mouthX": 0.52,
-      "mouthY": 0.48,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
       "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.42,
-       0.62
+       0.4,
+       0.6
       ],
-      "eyeY": 0.35
-     }
+      "eyeY": 0.3
+     },
+     "mouthless": true,
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "arif-front",
@@ -786,20 +915,21 @@
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-happy.png",
      "mouthAnchor": {
-      "mouthX": 0.6,
-      "mouthY": 0.36,
+      "mouthX": 0.5,
+      "mouthY": 0.335,
       "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.525,
-       0.675
+       0.425,
+       0.575
       ],
-      "eyeY": 0.28
-     }
+      "eyeY": 0.255
+     },
+     "pose": "arif-front",
+     "bodyRig": true
     }
    ],
    "props": [],
@@ -818,7 +948,7 @@
     "files": [
      "009_puchu.wav"
     ],
-    "dur": 2.6,
+    "dur": 2.18,
     "index": 8
    },
    "sfx": [
@@ -830,8 +960,8 @@
    ]
   },
   {
-   "start": 29.26,
-   "dur": 3.5,
+   "start": 28.04,
+   "dur": 2.7,
    "bg": "bg-cha-dokan-new",
    "actors": [
     {
@@ -844,7 +974,6 @@
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "candidates/poses/rasel-laughing.png",
      "mouthAnchor": {
       "mouthX": 0.5,
       "mouthY": 0.33,
@@ -857,38 +986,41 @@
        0.57
       ],
       "eyeY": 0.265
-     }
+     },
+     "mouthless": true,
+     "pose": "rasel-laughing"
     },
     {
      "img": "puchu-front",
      "x": 760,
      "y": 650,
-     "h": 320,
+     "h": 250,
      "anim": "idle",
      "emotion": "happy",
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-happy.png",
      "mouthAnchor": {
-      "mouthX": 0.52,
-      "mouthY": 0.48,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
       "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.42,
-       0.62
+       0.4,
+       0.6
       ],
-      "eyeY": 0.35
-     }
+      "eyeY": 0.3
+     },
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "karim-chacha-front",
-     "x": 980,
+     "x": 560,
      "y": 650,
-     "h": 480,
+     "h": 430,
      "anim": "idle",
      "emotion": "happy",
      "speaking": false,
@@ -913,9 +1045,9 @@
    "props": [
     {
      "img": "props/prop-tea-cups.png",
-     "x": 760,
-     "y": 560,
-     "h": 80,
+     "x": 430,
+     "y": 432,
+     "h": 56,
      "layer": "mid"
     }
    ],
@@ -932,7 +1064,7 @@
     "files": [
      "010_rasel.wav"
     ],
-    "dur": 2.6,
+    "dur": 2.1,
     "index": 9
    },
    "sfx": [
@@ -944,40 +1076,42 @@
    ]
   },
   {
-   "start": 32.76,
-   "dur": 3.5,
+   "start": 30.74,
+   "dur": 3.42,
    "bg": "bg-cha-dokan-new",
    "actors": [
     {
      "img": "puchu-front",
      "x": 760,
      "y": 650,
-     "h": 330,
+     "h": 257,
      "anim": "run:880",
      "emotion": "happy",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-happy.png",
      "mouthAnchor": {
-      "mouthX": 0.52,
-      "mouthY": 0.48,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
       "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.42,
-       0.62
+       0.4,
+       0.6
       ],
-      "eyeY": 0.35
-     }
+      "eyeY": 0.3
+     },
+     "mouthless": true,
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "karim-chacha-front",
-     "x": 980,
+     "x": 560,
      "y": 650,
-     "h": 480,
+     "h": 430,
      "anim": "shake",
      "emotion": "shocked",
      "speaking": false,
@@ -1002,9 +1136,9 @@
    "props": [
     {
      "img": "props/prop-tea-cups.png",
-     "x": 760,
-     "y": 560,
-     "h": 80,
+     "x": 430,
+     "y": 432,
+     "h": 56,
      "layer": "mid"
     }
    ],
@@ -1026,7 +1160,7 @@
     "files": [
      "011_puchu.wav"
     ],
-    "dur": 2.6,
+    "dur": 2.82,
     "index": 10
    },
    "sfx": [
@@ -1043,21 +1177,20 @@
    ]
   },
   {
-   "start": 36.26,
-   "dur": 3.5,
+   "start": 34.16,
+   "dur": 3.4,
    "bg": "bg-cha-dokan-new",
    "actors": [
     {
      "img": "karim-chacha-front",
      "x": 760,
      "y": 650,
-     "h": 490,
+     "h": 430,
      "anim": "fist",
      "emotion": "angry",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "candidates/poses/karim-chacha-angry.png",
      "mouthAnchor": {
       "mouthX": 0.42,
       "mouthY": 0.27,
@@ -1070,32 +1203,35 @@
        0.48
       ],
       "eyeY": 0.2
-     }
+     },
+     "mouthless": true,
+     "pose": "karim-chacha-angry"
     },
     {
      "img": "puchu-front",
      "x": 480,
      "y": 650,
-     "h": 320,
+     "h": 250,
      "anim": "shake",
      "emotion": "shocked",
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-shocked.png",
      "mouthAnchor": {
-      "mouthX": 0.42,
-      "mouthY": 0.47,
-      "scale": 0.7,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.32,
-       0.52
+       0.4,
+       0.6
       ],
-      "eyeY": 0.34
-     }
+      "eyeY": 0.3
+     },
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "rasel-front",
@@ -1126,9 +1262,9 @@
    "props": [
     {
      "img": "props/prop-tea-cups.png",
-     "x": 760,
-     "y": 560,
-     "h": 80,
+     "x": 430,
+     "y": 432,
+     "h": 56,
      "layer": "mid"
     }
    ],
@@ -1147,7 +1283,7 @@
     "files": [
      "012_karim-chacha.wav"
     ],
-    "dur": 2.6,
+    "dur": 2.8,
     "index": 11
    },
    "sfx": [
@@ -1159,34 +1295,36 @@
    ]
   },
   {
-   "start": 39.76,
-   "dur": 3.08,
+   "start": 37.56,
+   "dur": 2.54,
    "bg": "bg-cha-dokan-new",
    "actors": [
     {
      "img": "puchu-front",
      "x": 560,
      "y": 650,
-     "h": 330,
+     "h": 257,
      "anim": "crouch",
      "emotion": "confused",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-confused.png",
      "mouthAnchor": {
-      "mouthX": 0.38,
-      "mouthY": 0.45,
-      "scale": 1.05,
-      "rot": 3
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.28,
-       0.48
+       0.4,
+       0.6
       ],
-      "eyeY": 0.32
-     }
+      "eyeY": 0.3
+     },
+     "mouthless": true,
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "arif-front",
@@ -1198,28 +1336,29 @@
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-confused.png",
      "mouthAnchor": {
-      "mouthX": 0.44,
-      "mouthY": 0.385,
-      "scale": 0.8,
-      "rot": 3
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.365,
-       0.515
+       0.425,
+       0.575
       ],
-      "eyeY": 0.305
-     }
+      "eyeY": 0.255
+     },
+     "pose": "arif-front",
+     "bodyRig": true
     }
    ],
    "props": [
     {
      "img": "props/prop-tea-cups.png",
-     "x": 760,
-     "y": 560,
-     "h": 80,
+     "x": 430,
+     "y": 432,
+     "h": 56,
      "layer": "mid"
     }
    ],
@@ -1238,7 +1377,7 @@
     "files": [
      "013_puchu.wav"
     ],
-    "dur": 2.18,
+    "dur": 1.94,
     "index": 12
    },
    "sfx": [
@@ -1250,8 +1389,8 @@
    ]
   },
   {
-   "start": 42.84,
-   "dur": 3.08,
+   "start": 40.1,
+   "dur": 2.7,
    "bg": "bg-gramer-rasta-new",
    "actors": [
     {
@@ -1264,7 +1403,6 @@
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "candidates/poses/rasel-laughing.png",
      "mouthAnchor": {
       "mouthX": 0.5,
       "mouthY": 0.33,
@@ -1277,32 +1415,35 @@
        0.57
       ],
       "eyeY": 0.265
-     }
+     },
+     "mouthless": true,
+     "pose": "rasel-laughing"
     },
     {
      "img": "puchu-front",
      "x": 800,
      "y": 650,
-     "h": 320,
+     "h": 250,
      "anim": "idle",
      "emotion": "confused",
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-confused.png",
      "mouthAnchor": {
-      "mouthX": 0.38,
-      "mouthY": 0.45,
-      "scale": 1.05,
-      "rot": 3
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.28,
-       0.48
+       0.4,
+       0.6
       ],
-      "eyeY": 0.32
-     }
+      "eyeY": 0.3
+     },
+     "pose": "puchu-front",
+     "bodyRig": true
     }
    ],
    "props": [
@@ -1334,7 +1475,7 @@
     "files": [
      "014_rasel.wav"
     ],
-    "dur": 2.18,
+    "dur": 2.1,
     "index": 13
    },
    "sfx": [
@@ -1346,34 +1487,36 @@
    ]
   },
   {
-   "start": 45.92,
-   "dur": 3.08,
+   "start": 42.8,
+   "dur": 2.88,
    "bg": "bg-gramer-rasta-new",
    "actors": [
     {
      "img": "puchu-front",
      "x": 800,
      "y": 650,
-     "h": 340,
+     "h": 265,
      "anim": "jump:700",
      "emotion": "happy",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-happy.png",
      "mouthAnchor": {
-      "mouthX": 0.52,
-      "mouthY": 0.48,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
       "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.42,
-       0.62
+       0.4,
+       0.6
       ],
-      "eyeY": 0.35
-     }
+      "eyeY": 0.3
+     },
+     "mouthless": true,
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "rasel-front",
@@ -1432,7 +1575,7 @@
     "files": [
      "015_puchu.wav"
     ],
-    "dur": 2.18,
+    "dur": 2.28,
     "index": 14
    },
    "sfx": [
@@ -1449,34 +1592,36 @@
    ]
   },
   {
-   "start": 49.0,
-   "dur": 3.08,
+   "start": 45.68,
+   "dur": 3.42,
    "bg": "bg-gramer-rasta-new",
    "actors": [
     {
      "img": "puchu-front",
      "x": 660,
      "y": 650,
-     "h": 340,
+     "h": 265,
      "anim": "fall",
      "emotion": "shocked",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-shocked.png",
      "mouthAnchor": {
-      "mouthX": 0.42,
-      "mouthY": 0.47,
-      "scale": 0.7,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.32,
-       0.52
+       0.4,
+       0.6
       ],
-      "eyeY": 0.34
-     }
+      "eyeY": 0.3
+     },
+     "mouthless": true,
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "arif-front",
@@ -1488,20 +1633,21 @@
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-shocked.png",
      "mouthAnchor": {
-      "mouthX": 0.56,
-      "mouthY": 0.39,
-      "scale": 0.85,
-      "rot": 2
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.485,
-       0.635
+       0.425,
+       0.575
       ],
-      "eyeY": 0.31
-     }
+      "eyeY": 0.255
+     },
+     "pose": "arif-front",
+     "bodyRig": true
     }
    ],
    "props": [
@@ -1536,7 +1682,7 @@
     "files": [
      "016_puchu.wav"
     ],
-    "dur": 2.18,
+    "dur": 2.82,
     "index": 15
    },
    "sfx": [
@@ -1553,8 +1699,8 @@
    ]
   },
   {
-   "start": 52.08,
-   "dur": 3.5,
+   "start": 49.1,
+   "dur": 2.28,
    "bg": "bg-gramer-rasta-new",
    "actors": [
     {
@@ -1567,47 +1713,48 @@
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-angry.png",
      "mouthless": true,
-     "pose": "arif-angry",
+     "pose": "arif-front",
      "mouthAnchor": {
-      "mouthX": 0.52,
-      "mouthY": 0.41,
-      "scale": 1.15,
-      "rot": -3
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.445,
-       0.595
+       0.425,
+       0.575
       ],
-      "eyeY": 0.33
-     }
+      "eyeY": 0.255
+     },
+     "bodyRig": true
     },
     {
      "img": "puchu-front",
      "x": 860,
      "y": 650,
-     "h": 320,
+     "h": 250,
      "anim": "shake",
      "emotion": "confused",
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-confused.png",
      "mouthAnchor": {
-      "mouthX": 0.38,
-      "mouthY": 0.45,
-      "scale": 1.05,
-      "rot": 3
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.28,
-       0.48
+       0.4,
+       0.6
       ],
-      "eyeY": 0.32
-     }
+      "eyeY": 0.3
+     },
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "rasel-front",
@@ -1657,7 +1804,7 @@
     "files": [
      "017_arif.wav"
     ],
-    "dur": 2.6,
+    "dur": 1.68,
     "index": 16
    },
    "sfx": [
@@ -1669,34 +1816,36 @@
    ]
   },
   {
-   "start": 55.58,
-   "dur": 3.8,
+   "start": 51.38,
+   "dur": 3.26,
    "bg": "bg-uthan-new",
    "actors": [
     {
      "img": "puchu-front",
      "x": 640,
      "y": 650,
-     "h": 350,
+     "h": 273,
      "anim": "kabil",
      "emotion": "happy",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-happy.png",
      "mouthAnchor": {
-      "mouthX": 0.52,
-      "mouthY": 0.48,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
       "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.42,
-       0.62
+       0.4,
+       0.6
       ],
-      "eyeY": 0.35
-     }
+      "eyeY": 0.3
+     },
+     "mouthless": true,
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "arif-front",
@@ -1708,28 +1857,29 @@
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-confused.png",
      "mouthAnchor": {
-      "mouthX": 0.44,
-      "mouthY": 0.385,
-      "scale": 0.8,
-      "rot": 3
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.365,
-       0.515
+       0.425,
+       0.575
       ],
-      "eyeY": 0.305
-     }
+      "eyeY": 0.255
+     },
+     "pose": "arif-front",
+     "bodyRig": true
     }
    ],
    "props": [
     {
      "img": "props/prop-hari-pot.png",
      "x": 640,
-     "y": 430,
-     "h": 190,
+     "y": 388,
+     "h": 118,
      "layer": "fg"
     }
    ],
@@ -1748,7 +1898,7 @@
     "files": [
      "018_puchu.wav"
     ],
-    "dur": 2.6,
+    "dur": 2.66,
     "index": 17
    },
    "sfx": [
@@ -1765,8 +1915,8 @@
    ]
   },
   {
-   "start": 59.38,
-   "dur": 3.08,
+   "start": 54.64,
+   "dur": 2.98,
    "bg": "bg-uthan-new",
    "actors": [
     {
@@ -1779,53 +1929,56 @@
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-happy.png",
      "mouthAnchor": {
-      "mouthX": 0.6,
-      "mouthY": 0.36,
+      "mouthX": 0.5,
+      "mouthY": 0.335,
       "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.525,
-       0.675
+       0.425,
+       0.575
       ],
-      "eyeY": 0.28
-     }
+      "eyeY": 0.255
+     },
+     "mouthless": true,
+     "pose": "arif-front",
+     "bodyRig": true
     },
     {
      "img": "puchu-front",
      "x": 760,
      "y": 650,
-     "h": 350,
+     "h": 273,
      "anim": "idle",
      "emotion": "happy",
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-happy.png",
      "mouthAnchor": {
-      "mouthX": 0.52,
-      "mouthY": 0.48,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
       "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.42,
-       0.62
+       0.4,
+       0.6
       ],
-      "eyeY": 0.35
-     }
+      "eyeY": 0.3
+     },
+     "pose": "puchu-front",
+     "bodyRig": true
     }
    ],
    "props": [
     {
      "img": "props/prop-hari-pot.png",
      "x": 760,
-     "y": 440,
-     "h": 190,
+     "y": 388,
+     "h": 118,
      "layer": "fg"
     }
    ],
@@ -1842,7 +1995,7 @@
     "files": [
      "019_arif.wav"
     ],
-    "dur": 2.18,
+    "dur": 2.38,
     "index": 18
    },
    "sfx": [
@@ -1854,34 +2007,36 @@
    ]
   },
   {
-   "start": 62.46,
-   "dur": 3.5,
+   "start": 57.62,
+   "dur": 2.8,
    "bg": "bg-uthan-new",
    "actors": [
     {
      "img": "puchu-front",
      "x": 760,
      "y": 650,
-     "h": 350,
+     "h": 273,
      "anim": "shake",
      "emotion": "confused",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-confused.png",
      "mouthAnchor": {
-      "mouthX": 0.38,
-      "mouthY": 0.45,
-      "scale": 1.05,
-      "rot": 3
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.28,
-       0.48
+       0.4,
+       0.6
       ],
-      "eyeY": 0.32
-     }
+      "eyeY": 0.3
+     },
+     "mouthless": true,
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "arif-front",
@@ -1893,20 +2048,21 @@
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-laughing.png",
      "mouthAnchor": {
-      "mouthX": 0.62,
-      "mouthY": 0.365,
-      "scale": 1.1,
-      "rot": -2
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.545,
-       0.695
+       0.425,
+       0.575
       ],
-      "eyeY": 0.285
-     }
+      "eyeY": 0.255
+     },
+     "pose": "arif-front",
+     "bodyRig": true
     },
     {
      "img": "rasel-front",
@@ -1938,8 +2094,8 @@
     {
      "img": "props/prop-hari-pot.png",
      "x": 760,
-     "y": 440,
-     "h": 190,
+     "y": 388,
+     "h": 118,
      "layer": "fg"
     }
    ],
@@ -1958,7 +2114,7 @@
     "files": [
      "020_puchu.wav"
     ],
-    "dur": 2.6,
+    "dur": 2.2,
     "index": 19
    },
    "sfx": [
@@ -1970,34 +2126,36 @@
    ]
   },
   {
-   "start": 65.96,
-   "dur": 3.08,
+   "start": 60.42,
+   "dur": 3.06,
    "bg": "bg-uthan-new",
    "actors": [
     {
      "img": "puchu-front",
      "x": 640,
      "y": 650,
-     "h": 350,
+     "h": 273,
      "anim": "jump:640",
      "emotion": "happy",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-happy.png",
      "mouthAnchor": {
-      "mouthX": 0.52,
-      "mouthY": 0.48,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
       "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.42,
-       0.62
+       0.4,
+       0.6
       ],
-      "eyeY": 0.35
-     }
+      "eyeY": 0.3
+     },
+     "mouthless": true,
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "arif-front",
@@ -2009,20 +2167,21 @@
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-laughing.png",
      "mouthAnchor": {
-      "mouthX": 0.62,
-      "mouthY": 0.365,
-      "scale": 1.1,
-      "rot": -2
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.545,
-       0.695
+       0.425,
+       0.575
       ],
-      "eyeY": 0.285
-     }
+      "eyeY": 0.255
+     },
+     "pose": "arif-front",
+     "bodyRig": true
     }
    ],
    "props": [
@@ -2050,7 +2209,7 @@
     "files": [
      "021_puchu.wav"
     ],
-    "dur": 2.18,
+    "dur": 2.46,
     "index": 20
    },
    "sfx": [
@@ -2067,34 +2226,36 @@
    ]
   },
   {
-   "start": 69.04,
-   "dur": 4.42,
+   "start": 63.48,
+   "dur": 3.98,
    "bg": "bg-uthan-new",
    "actors": [
     {
      "img": "puchu-front",
      "x": 640,
      "y": 650,
-     "h": 360,
+     "h": 281,
      "anim": "kabil",
-     "emotion": "laughing",
+     "emotion": "happy",
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-laughing.png",
      "mouthAnchor": {
-      "mouthX": 0.68,
-      "mouthY": 0.45,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
       "scale": 1.0,
-      "rot": -3
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.58,
-       0.78
+       0.4,
+       0.6
       ],
-      "eyeY": 0.32
-     }
+      "eyeY": 0.3
+     },
+     "mouthless": true,
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "arif-front",
@@ -2106,20 +2267,21 @@
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-laughing.png",
      "mouthAnchor": {
-      "mouthX": 0.62,
-      "mouthY": 0.365,
-      "scale": 1.1,
-      "rot": -2
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.545,
-       0.695
+       0.425,
+       0.575
       ],
-      "eyeY": 0.285
-     }
+      "eyeY": 0.255
+     },
+     "pose": "arif-front",
+     "bodyRig": true
     },
     {
      "img": "mini-front",
@@ -2150,7 +2312,7 @@
     "files": [
      "022_puchu.wav"
     ],
-    "dur": 3.02,
+    "dur": 3.38,
     "index": 21
    },
    "sfx": [
@@ -2162,8 +2324,8 @@
    ]
   },
   {
-   "start": 73.46,
-   "dur": 3.8,
+   "start": 67.46,
+   "dur": 2.46,
    "bg": "bg-uthan-new",
    "actors": [
     {
@@ -2176,45 +2338,48 @@
      "speaking": true,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/arif-happy.png",
      "mouthAnchor": {
-      "mouthX": 0.6,
-      "mouthY": 0.36,
+      "mouthX": 0.5,
+      "mouthY": 0.335,
       "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.525,
-       0.675
+       0.425,
+       0.575
       ],
-      "eyeY": 0.28
-     }
+      "eyeY": 0.255
+     },
+     "mouthless": true,
+     "pose": "arif-front",
+     "bodyRig": true
     },
     {
      "img": "puchu-front",
      "x": 820,
      "y": 650,
-     "h": 330,
+     "h": 257,
      "anim": "wave",
      "emotion": "happy",
      "speaking": false,
      "flip": 0,
      "groundY": 650,
-     "expressionImg": "expressions/puchu-happy.png",
      "mouthAnchor": {
-      "mouthX": 0.52,
-      "mouthY": 0.48,
+      "mouthX": 0.5,
+      "mouthY": 0.43,
       "scale": 1.0,
       "rot": 0
      },
      "eyeAnchor": {
       "eyeX": [
-       0.42,
-       0.62
+       0.4,
+       0.6
       ],
-      "eyeY": 0.35
-     }
+      "eyeY": 0.3
+     },
+     "pose": "puchu-front",
+     "bodyRig": true
     },
     {
      "img": "mini-front",
@@ -2244,7 +2409,7 @@
     "files": [
      "023_arif.wav"
     ],
-    "dur": 2.6,
+    "dur": 1.86,
     "index": 22
    },
    "sfx": [
@@ -2252,6 +2417,96 @@
      "file": "sparkle.wav",
      "at": 0.2,
      "vol": 0.7
+    }
+   ]
+  },
+  {
+   "start": 69.92,
+   "dur": 2.0,
+   "bg": "bg-uthan-new",
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 480,
+     "y": 650,
+     "h": 450,
+     "anim": "wave",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     },
+     "mouthless": true,
+     "pose": "arif-front",
+     "bodyRig": true
+    },
+    {
+     "img": "puchu-front",
+     "x": 820,
+     "y": 650,
+     "h": 257,
+     "anim": "wave",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650,
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     },
+     "pose": "puchu-front",
+     "bodyRig": true
+    },
+    {
+     "img": "mini-front",
+     "x": 1060,
+     "y": 650,
+     "h": 220,
+     "anim": "hop",
+     "emotion": "idle",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 650
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle",
+    "paw"
+   ],
+   "camera": {
+    "preset": "wide",
+    "cx": 640,
+    "cy": 360
+   },
+   "hook": "আবার দেখা হবে!",
+   "dialogue": null,
+   "sfx": [
+    {
+     "file": "applause.wav",
+     "at": 0.1,
+     "vol": 0.55
     }
    ]
   }

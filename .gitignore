@@ -10,12 +10,18 @@ browsers/
 *.wav
 *.png
 *.jpg
+*.jpeg
+*.gif
 *.webp
 *.log
+*.py[cod]
+.agents/
+.claude/
+agent/skills/
+*.zip
+*.appimage
+*.sif
+.hyperframes/
+*.bak
 # derived: deform auto-rig cache (rebuilt from deform-rigs.json)
 cartoon/assets-library/rig-drawings/auto-rigs.json
-# derived: rebuilt by tools/make-parts-v2.py and tools/make-pose-library.py
-cartoon/assets-library/parts-v2/anchors.json
-cartoon/assets-library/pose-library/pose-library.json
-# image-generation job metadata for candidates (ids only, not assets)
-cartoon/assets-library/candidates/media-generation-*.json

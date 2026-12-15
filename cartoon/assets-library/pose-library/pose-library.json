@@ -1,0 +1,87 @@
+{
+ "version": "pose-library-v12",
+ "source": "locked model sheets",
+ "swap_at_abs_head_turn": 0.62,
+ "heads": {
+  "arif-head-right.png": {
+   "char": "arif",
+   "side": "right",
+   "sheet_crop": [
+    625,
+    285,
+    930,
+    575
+   ],
+   "canvas": [
+    297,
+    697
+   ],
+   "bbox": [
+    3,
+    3,
+    293,
+    254
+   ]
+  },
+  "arif-head-left.png": {
+   "char": "arif",
+   "side": "left",
+   "sheet_crop": [
+    1125,
+    285,
+    1435,
+    575
+   ],
+   "canvas": [
+    297,
+    697
+   ],
+   "bbox": [
+    3,
+    3,
+    293,
+    249
+   ]
+  },
+  "puchu-head-left.png": {
+   "char": "puchu",
+   "side": "left",
+   "sheet_crop": [
+    555,
+    400,
+    790,
+    675
+   ],
+   "canvas": [
+    367,
+    590
+   ],
+   "bbox": [
+    34,
+    3,
+    319,
+    305
+   ]
+  },
+  "puchu-head-right.png": {
+   "char": "puchu",
+   "side": "right",
+   "sheet_crop": [
+    1225,
+    400,
+    1490,
+    675
+   ],
+   "canvas": [
+    367,
+    590
+   ],
+   "bbox": [
+    16,
+    3,
+    337,
+    305
+   ]
+  }
+ }
+}
