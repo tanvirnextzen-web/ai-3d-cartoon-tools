@@ -1,0 +1,1657 @@
+{
+ "fps": 24,
+ "width": 720,
+ "height": 1280,
+ "totalDur": 52.299,
+ "shots": [
+  {
+   "start": 0.0,
+   "dur": 2.6,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "zoomFrom": 1.0,
+    "zoomTo": 1.06,
+    "cx": 360,
+    "cy": 640
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 170,
+     "y": 1080,
+     "h": 560,
+     "anim": "wave",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 390,
+     "y": 1080,
+     "h": 380,
+     "anim": "hop",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "puchu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     }
+    },
+    {
+     "img": "mini-front",
+     "x": 580,
+     "y": 1080,
+     "h": 240,
+     "anim": "hop",
+     "emotion": "idle",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle",
+    "flower:390,760,0.8"
+   ],
+   "dialogue": null,
+   "hook": "পুচুর উল্টা বুঝ",
+   "sfx": [
+    {
+     "file": "sparkle.wav",
+     "at": 0.2,
+     "vol": 0.5
+    },
+    {
+     "file": "pop.wav",
+     "at": 0.7,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "start": 2.6,
+   "dur": 2.514,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "zoomFrom": 1.08,
+    "zoomTo": 1.16,
+    "cx": 360,
+    "cy": 630
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 140,
+     "y": 1080,
+     "h": 560,
+     "anim": "idle",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
+    },
+    {
+     "img": "mitu-front",
+     "x": 580,
+     "y": 1080,
+     "h": 500,
+     "anim": "fist",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "mitu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.285,
+      "scale": 0.85,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.39,
+       0.61
+      ],
+      "eyeY": 0.215
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 360,
+     "y": 1080,
+     "h": 380,
+     "anim": "jump:430",
+     "emotion": "shocked",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "puchu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-biscuit-jar.png",
+     "x": 580,
+     "y": 760,
+     "h": 170,
+     "layer": "fg",
+     "handAnchor": {
+      "actorIndex": 1,
+      "handX": 0.88,
+      "handY": 0.5,
+      "offsetX": 10,
+      "offsetY": -30
+     }
+    },
+    {
+     "img": "props/prop-hari-pot.png",
+     "x": 620,
+     "y": 1080,
+     "h": 190,
+     "layer": "mid"
+    }
+   ],
+   "fx": [
+    "paw:600,1010"
+   ],
+   "dialogue": {
+    "speaker": "mitu",
+    "text": "চুপ থাকলেই বিস্কুট পাবি!",
+    "files": [
+     "line-01.mp3"
+    ],
+    "dur": 2.014,
+    "index": 1
+   },
+   "hook": "চুপ থাকতে পারবে?!",
+   "sfx": [
+    {
+     "file": "boing.wav",
+     "at": 0.3,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "start": 5.114,
+   "dur": 4.15,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "zoomFrom": 1.18,
+    "zoomTo": 1.28,
+    "cx": 360,
+    "cy": 620
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 140,
+     "y": 1080,
+     "h": 560,
+     "anim": "facepalm",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
+    },
+    {
+     "img": "mitu-front",
+     "x": 580,
+     "y": 1080,
+     "h": 500,
+     "anim": "idle",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "mitu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.285,
+      "scale": 0.85,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.39,
+       0.61
+      ],
+      "eyeY": 0.215
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 360,
+     "y": 1080,
+     "h": 380,
+     "anim": "kabil",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "puchu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-biscuit-jar.png",
+     "x": 580,
+     "y": 760,
+     "h": 170,
+     "layer": "fg",
+     "handAnchor": {
+      "actorIndex": 1,
+      "handX": 0.88,
+      "handY": 0.5,
+      "offsetX": 10,
+      "offsetY": -30
+     }
+    }
+   ],
+   "fx": [
+    "flower:360,855,1.1",
+    "sparkle"
+   ],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "চুপ? আমি একদম চুপ!",
+    "files": [
+     "line-02.mp3"
+    ],
+    "dur": 2.55,
+    "index": 2
+   },
+   "hook": null,
+   "sfx": [
+    {
+     "file": "pop.wav",
+     "at": 1.8,
+     "vol": 0.7
+    },
+    {
+     "file": "sparkle.wav",
+     "at": 2.0,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "start": 9.264,
+   "dur": 5.753,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "shake",
+    "zoomFrom": 1.1,
+    "zoomTo": 1.18,
+    "cx": 360,
+    "cy": 630
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 140,
+     "y": 1080,
+     "h": 560,
+     "anim": "talk",
+     "emotion": "shocked",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
+    },
+    {
+     "img": "mitu-front",
+     "x": 580,
+     "y": 1080,
+     "h": 500,
+     "anim": "laugh",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "mitu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.285,
+      "scale": 0.85,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.39,
+       0.61
+      ],
+      "eyeY": 0.215
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 360,
+     "y": 1080,
+     "h": 380,
+     "anim": "shake",
+     "emotion": "shocked",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "puchu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-biscuit-jar.png",
+     "x": 580,
+     "y": 760,
+     "h": 170,
+     "layer": "fg",
+     "handAnchor": {
+      "actorIndex": 1,
+      "handX": 0.88,
+      "handY": 0.5,
+      "offsetX": 10,
+      "offsetY": -30
+     }
+    }
+   ],
+   "fx": [
+    "flower:360,855,1.4"
+   ],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "মুখে তো ফুলঝুরি ফুটছে!",
+    "files": [
+     "line-03.mp3"
+    ],
+    "dur": 2.353,
+    "index": 3
+   },
+   "hook": null,
+   "sfx": [
+    {
+     "file": "gasp.wav",
+     "at": 0.2,
+     "vol": 0.6
+    },
+    {
+     "file": "sparkle.wav",
+     "at": 0.8,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "start": 15.017,
+   "dur": 2.91,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "zoomFrom": 1.08,
+    "zoomTo": 1.16,
+    "cx": 360,
+    "cy": 630
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 140,
+     "y": 1080,
+     "h": 560,
+     "anim": "walk:230",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
+    },
+    {
+     "img": "mitu-front",
+     "x": 580,
+     "y": 1080,
+     "h": 500,
+     "anim": "talk",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "mitu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.285,
+      "scale": 0.85,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.39,
+       0.61
+      ],
+      "eyeY": 0.215
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 360,
+     "y": 1080,
+     "h": 380,
+     "anim": "crouch",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "puchu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-biscuit-jar.png",
+     "x": 580,
+     "y": 760,
+     "h": 170,
+     "layer": "fg",
+     "handAnchor": {
+      "actorIndex": 1,
+      "handX": 0.88,
+      "handY": 0.5,
+      "offsetX": 10,
+      "offsetY": -30
+     }
+    }
+   ],
+   "fx": [
+    "flower:150,470,0.9"
+   ],
+   "dialogue": {
+    "speaker": "mitu",
+    "text": "আরিফের মাথায় ফুলের মুকুট!",
+    "files": [
+     "line-04.mp3"
+    ],
+    "dur": 2.31,
+    "index": 4
+   },
+   "hook": null,
+   "sfx": [
+    {
+     "file": "ding.wav",
+     "at": 0.5,
+     "vol": 0.6
+    },
+    {
+     "file": "footsteps.wav",
+     "at": 1.0,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "start": 17.927,
+   "dur": 6.579,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "zoomFrom": 1.18,
+    "zoomTo": 1.28,
+    "cx": 360,
+    "cy": 620
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 230,
+     "y": 1080,
+     "h": 560,
+     "anim": "idle",
+     "emotion": "laughing",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
+    },
+    {
+     "img": "mitu-front",
+     "x": 580,
+     "y": 1080,
+     "h": 500,
+     "anim": "laugh",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "mitu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.285,
+      "scale": 0.85,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.39,
+       0.61
+      ],
+      "eyeY": 0.215
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 360,
+     "y": 1080,
+     "h": 380,
+     "anim": "shake",
+     "emotion": "angry",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "puchu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-biscuit-jar.png",
+     "x": 580,
+     "y": 760,
+     "h": 170,
+     "layer": "fg",
+     "handAnchor": {
+      "actorIndex": 1,
+      "handX": 0.88,
+      "handY": 0.5,
+      "offsetX": 10,
+      "offsetY": -30
+     }
+    }
+   ],
+   "fx": [
+    "flower:360,820,0.8"
+   ],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "আমি কিন্তু চুপই ছিলাম!",
+    "files": [
+     "line-05.mp3"
+    ],
+    "dur": 1.979,
+    "index": 5
+   },
+   "hook": null,
+   "sfx": [
+    {
+     "file": "pop.wav",
+     "at": 2.2,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "start": 24.506,
+   "dur": 3.028,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "zoomFrom": 1.05,
+    "zoomTo": 1.12,
+    "cx": 380,
+    "cy": 630
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 140,
+     "y": 1080,
+     "h": 560,
+     "anim": "talk",
+     "emotion": "laughing",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
+    },
+    {
+     "img": "mitu-front",
+     "x": 580,
+     "y": 1080,
+     "h": 500,
+     "anim": "idle",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "mitu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.285,
+      "scale": 0.85,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.39,
+       0.61
+      ],
+      "eyeY": 0.215
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 220,
+     "y": 1080,
+     "h": 380,
+     "anim": "walk:520",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "puchu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     },
+     "walkFrames": [
+      "characters/puchu-move-1.png",
+      "characters/puchu-move-2.png",
+      "characters/puchu-move-3.png"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-hari-pot.png",
+     "x": 360,
+     "y": 640,
+     "h": 210,
+     "layer": "fg",
+     "handAnchor": {
+      "actorIndex": 2,
+      "handX": 0.5,
+      "handY": 0.14,
+      "offsetX": 0,
+      "offsetY": 10
+     }
+    }
+   ],
+   "fx": [
+    "flower:300,700,0.7",
+    "dust"
+   ],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "হাঁড়িটাও নাচছে রে পুচু!",
+    "files": [
+     "line-06.mp3"
+    ],
+    "dur": 2.428,
+    "index": 6
+   },
+   "hook": null,
+   "sfx": [
+    {
+     "file": "boing.wav",
+     "at": 0.4,
+     "vol": 0.5
+    },
+    {
+     "file": "footsteps.wav",
+     "at": 0.8,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "start": 27.534,
+   "dur": 5.992,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "zoomFrom": 1.08,
+    "zoomTo": 1.16,
+    "cx": 360,
+    "cy": 630
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 140,
+     "y": 1080,
+     "h": 560,
+     "anim": "idle",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
+    },
+    {
+     "img": "mitu-front",
+     "x": 580,
+     "y": 1080,
+     "h": 500,
+     "anim": "talk",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "mitu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.285,
+      "scale": 0.85,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.39,
+       0.61
+      ],
+      "eyeY": 0.215
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 500,
+     "y": 1080,
+     "h": 380,
+     "anim": "hop",
+     "emotion": "shocked",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "puchu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-hari-pot.png",
+     "x": 360,
+     "y": 640,
+     "h": 210,
+     "layer": "fg",
+     "handAnchor": {
+      "actorIndex": 2,
+      "handX": 0.5,
+      "handY": 0.14,
+      "offsetX": 0,
+      "offsetY": 10
+     }
+    }
+   ],
+   "fx": [
+    "flower:500,700,0.8"
+   ],
+   "dialogue": {
+    "speaker": "mitu",
+    "text": "আর একটু! চুপ, চুপ!",
+    "files": [
+     "line-07.mp3"
+    ],
+    "dur": 2.792,
+    "index": 7
+   },
+   "hook": null,
+   "sfx": [
+    {
+     "file": "spring.wav",
+     "at": 0.5,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "start": 33.526,
+   "dur": 4.295,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "zoomFrom": 1.15,
+    "zoomTo": 1.25,
+    "cx": 400,
+    "cy": 620
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 140,
+     "y": 1080,
+     "h": 560,
+     "anim": "idle",
+     "emotion": "shocked",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
+    },
+    {
+     "img": "mitu-front",
+     "x": 580,
+     "y": 1080,
+     "h": 500,
+     "anim": "talk",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "mitu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.285,
+      "scale": 0.85,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.39,
+       0.61
+      ],
+      "eyeY": 0.215
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 360,
+     "y": 1080,
+     "h": 380,
+     "anim": "crouch",
+     "emotion": "shocked",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "puchu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-biscuit-jar.png",
+     "x": 580,
+     "y": 760,
+     "h": 170,
+     "layer": "fg",
+     "handAnchor": {
+      "actorIndex": 1,
+      "handX": 0.88,
+      "handY": 0.5,
+      "offsetX": 10,
+      "offsetY": -30
+     }
+    }
+   ],
+   "fx": [
+    "flower:360,880,0.5"
+   ],
+   "dialogue": {
+    "speaker": "mitu",
+    "text": "এক... দুই... তিন!",
+    "files": [
+     "line-08.mp3"
+    ],
+    "dur": 2.495,
+    "index": 8
+   },
+   "hook": null,
+   "sfx": [
+    {
+     "file": "drumroll.wav",
+     "at": 0.2,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "start": 37.821,
+   "dur": 3.166,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "preset": "shake",
+    "zoomFrom": 1.1,
+    "zoomTo": 1.18,
+    "cx": 360,
+    "cy": 630
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 140,
+     "y": 1080,
+     "h": 560,
+     "anim": "talk",
+     "emotion": "laughing",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
+    },
+    {
+     "img": "mitu-front",
+     "x": 580,
+     "y": 1080,
+     "h": 500,
+     "anim": "laugh",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "mitu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.285,
+      "scale": 0.85,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.39,
+       0.61
+      ],
+      "eyeY": 0.215
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 360,
+     "y": 1080,
+     "h": 380,
+     "anim": "fall",
+     "emotion": "shocked",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "puchu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-biscuit-jar.png",
+     "x": 580,
+     "y": 760,
+     "h": 170,
+     "layer": "fg",
+     "handAnchor": {
+      "actorIndex": 1,
+      "handX": 0.88,
+      "handY": 0.5,
+      "offsetX": 10,
+      "offsetY": -30
+     }
+    }
+   ],
+   "fx": [
+    "flower:360,800,1.8",
+    "stars",
+    "sparkle"
+   ],
+   "dialogue": {
+    "speaker": "arif",
+    "text": "মানে কথা থামেই না ওর!",
+    "files": [
+     "line-09.mp3"
+    ],
+    "dur": 2.466,
+    "index": 9
+   },
+   "hook": null,
+   "sfx": [
+    {
+     "file": "crash.wav",
+     "at": 0.1,
+     "vol": 0.7
+    },
+    {
+     "file": "sparkle.wav",
+     "at": 0.4,
+     "vol": 0.7
+    },
+    {
+     "file": "applause.wav",
+     "at": 1.2,
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "start": 40.987,
+   "dur": 4.286,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "zoomFrom": 1.18,
+    "zoomTo": 1.28,
+    "cx": 360,
+    "cy": 620
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 140,
+     "y": 1080,
+     "h": 560,
+     "anim": "facepalm",
+     "emotion": "confused",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
+    },
+    {
+     "img": "mitu-front",
+     "x": 580,
+     "y": 1080,
+     "h": 500,
+     "anim": "idle",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "mitu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.285,
+      "scale": 0.85,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.39,
+       0.61
+      ],
+      "eyeY": 0.215
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 360,
+     "y": 1080,
+     "h": 380,
+     "anim": "kabil",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "puchu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-biscuit-jar.png",
+     "x": 580,
+     "y": 760,
+     "h": 170,
+     "layer": "fg",
+     "handAnchor": {
+      "actorIndex": 1,
+      "handX": 0.88,
+      "handY": 0.5,
+      "offsetX": 10,
+      "offsetY": -30
+     }
+    }
+   ],
+   "fx": [
+    "flower:360,855,1.0"
+   ],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "আমি তো উল্টাই বুঝলাম!",
+    "files": [
+     "line-10.mp3"
+    ],
+    "dur": 2.086,
+    "index": 10
+   },
+   "hook": null,
+   "sfx": [
+    {
+     "file": "ding.wav",
+     "at": 0.3,
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "start": 45.273,
+   "dur": 2.74,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "zoomFrom": 1.08,
+    "zoomTo": 1.16,
+    "cx": 360,
+    "cy": 630
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 140,
+     "y": 1080,
+     "h": 560,
+     "anim": "laugh",
+     "emotion": "laughing",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
+    },
+    {
+     "img": "mitu-front",
+     "x": 580,
+     "y": 1080,
+     "h": 500,
+     "anim": "talk",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "mitu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.285,
+      "scale": 0.85,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.39,
+       0.61
+      ],
+      "eyeY": 0.215
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 360,
+     "y": 1080,
+     "h": 380,
+     "anim": "hop",
+     "emotion": "laughing",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "puchu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     }
+    }
+   ],
+   "props": [
+    {
+     "img": "props/prop-biscuit-jar.png",
+     "x": 580,
+     "y": 760,
+     "h": 170,
+     "layer": "fg",
+     "handAnchor": {
+      "actorIndex": 1,
+      "handX": 0.88,
+      "handY": 0.5,
+      "offsetX": 10,
+      "offsetY": -30
+     }
+    }
+   ],
+   "fx": [
+    "flower:580,560,0.9",
+    "sparkle"
+   ],
+   "dialogue": {
+    "speaker": "mitu",
+    "text": "আমার বেণিতেও ফুল?!",
+    "files": [
+     "line-11.mp3"
+    ],
+    "dur": 1.94,
+    "index": 11
+   },
+   "hook": null,
+   "sfx": [
+    {
+     "file": "pop.wav",
+     "at": 0.4,
+     "vol": 0.6
+    },
+    {
+     "file": "bell.wav",
+     "at": 1.4,
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "start": 48.013,
+   "dur": 4.286,
+   "bg": "bg-uthan-new",
+   "camera": {
+    "zoomFrom": 1.0,
+    "zoomTo": 1.06,
+    "cx": 360,
+    "cy": 640
+   },
+   "actors": [
+    {
+     "img": "arif-front",
+     "x": 170,
+     "y": 1080,
+     "h": 560,
+     "anim": "wave",
+     "emotion": "happy",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "arif-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.335,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.425,
+       0.575
+      ],
+      "eyeY": 0.255
+     }
+    },
+    {
+     "img": "puchu-front",
+     "x": 390,
+     "y": 1080,
+     "h": 380,
+     "anim": "kabil",
+     "emotion": "happy",
+     "speaking": true,
+     "flip": 0,
+     "groundY": 1080,
+     "mouthless": true,
+     "pose": "puchu-front",
+     "mouthAnchor": {
+      "mouthX": 0.5,
+      "mouthY": 0.43,
+      "scale": 1.0,
+      "rot": 0
+     },
+     "eyeAnchor": {
+      "eyeX": [
+       0.4,
+       0.6
+      ],
+      "eyeY": 0.3
+     }
+    },
+    {
+     "img": "mini-front",
+     "x": 580,
+     "y": 1080,
+     "h": 240,
+     "anim": "hop",
+     "emotion": "idle",
+     "speaking": false,
+     "flip": 0,
+     "groundY": 1080
+    }
+   ],
+   "props": [],
+   "fx": [
+    "sparkle",
+    "flower:390,760,0.9"
+   ],
+   "dialogue": {
+    "speaker": "puchu",
+    "text": "আমি তো উল্টাই বুঝলাম!",
+    "files": [
+     "line-12.mp3"
+    ],
+    "dur": 2.086,
+    "index": 12
+   },
+   "hook": "আবার দেখা হবে!",
+   "sfx": [
+    {
+     "file": "bell.wav",
+     "at": 0.3,
+     "vol": 0.5
+    },
+    {
+     "file": "applause.wav",
+     "at": 2.4,
+     "vol": 0.4
+    }
+   ]
+  }
+ ]
+}
