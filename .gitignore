@@ -5,5 +5,17 @@ browsers/
 *.wav
 *.png
 *.jpg
+*.jpeg
+*.gif
 *.webp
 *.log
+__pycache__/
+*.py[cod]
+.agents/
+.claude/
+agent/skills/
+*.zip
+*.appimage
+*.sif
+.hyperframes/
+*.bak
