@@ -1,4 +1,9 @@
 node_modules/
+.venv/
+cartoon/.venv/
+__pycache__/
+.scratch/
+cartoon/episodes/*/build/
 browsers/
 *.mp4
 *.mp3
@@ -7,3 +12,5 @@ browsers/
 *.jpg
 *.webp
 *.log
+# derived: deform auto-rig cache (rebuilt from deform-rigs.json)
+cartoon/assets-library/rig-drawings/auto-rigs.json

@@ -6,4 +6,5 @@
 - validate-shotlist.py: schema/asset validation
 - make-episode.mjs: one-command pipeline (engine: npm run make-episode -- <ep> --script ... )
 - benchmark.mjs: preview render benchmark
+- render-scene-local.py: Synfig scene.json -> .sif -> PNG frames -> MP4 on this PC (SYNFIG_BIN; deform-rig tests, ~65 s per 8 s); heavy episode renders still go to InstaBox
 Details: README-audio.md, README-director.md. No telemetry: opt-out env in every script.

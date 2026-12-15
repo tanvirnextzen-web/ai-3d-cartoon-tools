@@ -1,0 +1,4 @@
+# Local dev/test deps for cartoon/tools (pip install -r requirements-dev.txt into cartoon/.venv)
+pytest
+pillow
+numpy

@@ -84,5 +84,29 @@ Rule: "Verified sob gulo task Neo" — [x] only with evidence below (file/test/c
 2. True opposite-leg walk stride art (generator limitation, see 1.5).
 3. New yt04 story + TTS voices (pilot was yt03-story benchmark), "ডিম পাড়বি" phonetic re-gen if wanted.
 
+## Deform-rig engine (2026-12-15/16) — v16 78 plateau fix, code complete
+Gemini v16 78 (rig 75, motion 77, expr 75, props 77, shadow 76, camera 82, polish 78). Root cause: cut-part seams + PIL-drawn faces/lids + fixed 3 s beat grid. Work on Tanvir's PC only (Synfig 1.5.3 at E:\Tools\SynfigStudio); no video rendered for the code-complete step (Tanvir: "video make korio na but code compleate kore deo").
+
+| Task | Status | Evidence |
+|---|---|---|
+| Synfig skeleton_deformation + switch XML | [x] | synfig/deform.py, test_synfig_deform.py (real Synfig renders) |
+| Deform actors in engine (`"rig": "deform"`, per actor or scene-level) | [x] | synfig/deform_actor.py, generate.py dispatch; README "Deform-rig actors" |
+| All 30 motions on deform rigs | [x] | synfig/deform_motions.py, test_motion_library_complete |
+| Auto-rig all 9 characters (views, expressions, move frames, eye boxes, mouth slots) | [x] | synfig/deform_autorig.py + `_cast` in assets-library/rigs/deform-rigs.json, test_every_cast_drawing_rigged |
+| TV blink (half/shut/shut/half), lip-sync visemes, side/back views, walk/run/hop cycles | [x] | test_episode_scene_engine |
+| Props attach/follow deform joints, mixed deform + cut-part scenes, vertical 1080x1920 | [x] | test_episode_scene_engine, test_mixed_cut_part_and_deform, test_vertical_and_every_character |
+| Baked timeline + validators (`DeformTimeline`, "baked-deform-1") | [x] | whole pilot on deform rigs: 1441 frames, 0 errors, ~13 s |
+| Cut-part engine unchanged | [x] | pilot v16 .sif identical to committed engine (per-frame waypoint compare) |
+| Test videos | [x] | episodes/puchu-8s-test, episodes/deform-test (rendered locally, frame-checked) |
+| Gemini round 1 | [~] | 81/100 solo Puchu (rig 84, motion 78, expr 80, shadow 82, polish 81); Arif file not yet scored |
+| Unit tests | [x] | tools/tests pytest: 362 passed on Windows (cartoon/.venv) |
+
+### Remaining exact needs (deform engine)
+1. Tanvir lock: Puchu happy-with-tail candidate (assets-library/candidates/puchu-happy-tail-candidate.png).
+2. Locked art, uncropped full-body: Arif happy/laughing/shocked, Puchu angry/confused/shocked/laughing (now fall back to front).
+3. Human stride art (walk = side view + bob today); separately drawn arms for big gestures (front arms clamped ±5-6°).
+4. Mouth sprites for ma, mitu, rahim-dadu, mini, bhulu (lip-sync only arif/puchu/rasel/karim-chacha).
+5. Render a full episode on the deform rig (InstaBox), frame-check, Gemini score.
+
 ## RULE (2026-12-14, Tanvir): New engine only
 All episodes from now use shared engine/ + tools/ only. Old code removed 2026-12-14: root src/ + gen-music/gen-audio/mix/render.mjs, ep01-ep04 + yt01 per-episode src/gen-music/gen-audio/mix/render, yt02 render.py/mix-audio.py + v3 duplicate remotion/render/mix/make-shotlist. Kept: engine/, tools/, assets-library, locked docs, episode script/shot-list/audio/final videos.

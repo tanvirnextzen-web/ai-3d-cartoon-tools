@@ -11,10 +11,13 @@
 ./cartoon/assets-library/README.md
 ./cartoon/assets-library/SOURCES.md
 ./cartoon/assets-library/backgrounds/FG-README.md
+./cartoon/assets-library/candidates/GEMINI-ART-REQUEST.md
 ./cartoon/assets-library/candidates/README.md
 ./cartoon/assets-library/characters/anchors.json
 ./cartoon/assets-library/expressions/README.md
+./cartoon/assets-library/mouths/anchors.json
 ./cartoon/assets-library/parts/README.md
+./cartoon/assets-library/rigs/deform-rigs.json
 ./cartoon/assets-library/sfx/SOURCES.md
 ./cartoon/assets-library/svg-rig/README.md
 ./cartoon/backgrounds/BACKGROUNDS-LOCKED.md
@@ -66,6 +69,8 @@
 ./cartoon/engine/src/pure.ts
 ./cartoon/engine/src/types.ts
 ./cartoon/engine/tsconfig.json
+./cartoon/episodes/deform-test/GEMINI-REQUEST.md
+./cartoon/episodes/deform-test/scene.json
 ./cartoon/episodes/ep01-matha-thanda/script.md
 ./cartoon/episodes/ep02-pete-indur/script.md
 ./cartoon/episodes/ep03-chokhe-dhulo/script.md
@@ -89,6 +94,7 @@
 ./cartoon/episodes/pilot-synfig/make_pilot.py
 ./cartoon/episodes/pilot-synfig/pilot.acting.json
 ./cartoon/episodes/pilot-synfig/pilot.scene.json
+./cartoon/episodes/puchu-8s-test/scene.json
 ./cartoon/episodes/yt01-mayer-mach/script.md
 ./cartoon/episodes/yt01-mayer-mach/v2/AGENTS.md
 ./cartoon/episodes/yt01-mayer-mach/v2/CLAUDE.md
@@ -105,11 +111,16 @@
 ./cartoon/episodes/yt04-pilot/make-pilot.py
 ./cartoon/locked-images/DEFINITIONS.md
 ./cartoon/props/PROPS-LOCKED.md
+./cartoon/requirements-dev.txt
 ./cartoon/series-starter-pack.md
 ./cartoon/series-world-proposal.md
 ./cartoon/subtitles/SUBTITLES-LOCKED.md
 ./cartoon/synfig/README.md
 ./cartoon/synfig/__init__.py
+./cartoon/synfig/deform.py
+./cartoon/synfig/deform_actor.py
+./cartoon/synfig/deform_autorig.py
+./cartoon/synfig/deform_motions.py
 ./cartoon/synfig/examples/benchmark.scene.json
 ./cartoon/synfig/examples/demo.scene.json
 ./cartoon/synfig/generate.py
@@ -141,6 +152,7 @@
 ./cartoon/tools/make-shotlist.py
 ./cartoon/tools/mix-audio.py
 ./cartoon/tools/no_telemetry.py
+./cartoon/tools/render-scene-local.py
 ./cartoon/tools/rhubarb.py
 ./cartoon/tools/test_engine_pure.py
 ./cartoon/tools/tests/README.md
@@ -149,9 +161,11 @@
 ./cartoon/tools/tests/test_acting.py
 ./cartoon/tools/tests/test_blueprint_assets.py
 ./cartoon/tools/tests/test_body_parts.py
+./cartoon/tools/tests/test_deform_actor.py
 ./cartoon/tools/tests/test_engine_pure.py
 ./cartoon/tools/tests/test_make_shotlist.py
 ./cartoon/tools/tests/test_parts_v2.py
+./cartoon/tools/tests/test_synfig_deform.py
 ./cartoon/tools/tests/test_synfig_motions.py
 ./cartoon/tools/tests/test_synfig_pure.py
 ./cartoon/tools/tests/test_timeline.py

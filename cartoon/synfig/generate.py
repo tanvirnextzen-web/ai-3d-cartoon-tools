@@ -39,6 +39,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from . import rig as rig_mod
+from .deform import wp_time
 from .motions import blend_poses, sample_motion
 
 PX_PER_UNIT = 100.0
@@ -50,14 +51,14 @@ def _vec(x, y):
 
 def _anim_vec(pts):
     w = "".join(
-        f'<waypoint time="{t:.3f}s" before="constant" after="linear">'
+        f'<waypoint time="{wp_time(t)}" before="constant" after="linear">'
         f"{_vec(*p)}</waypoint>" for t, p in pts)
     return f'<animated type="vector">{w}</animated>'
 
 
 def _anim_angle(pts):
     w = "".join(
-        f'<waypoint time="{t:.3f}s" before="constant" after="linear">'
+        f'<waypoint time="{wp_time(t)}" before="constant" after="linear">'
         f'<angle value="{a:.3f}"/></waypoint>' for t, a in pts)
     return f'<animated type="angle">{w}</animated>'
 
@@ -66,7 +67,7 @@ def _anim_real(pts):
     # Constant interpolation: visibility swaps are instant, never a
     # crossfade (crossfading limb/face swaps reads as ghost limbs).
     w = "".join(
-        f'<waypoint time="{t:.3f}s" before="constant" after="constant">'
+        f'<waypoint time="{wp_time(t)}" before="constant" after="constant">'
         f'<real value="{v:.3f}"/></waypoint>' for t, v in pts)
     return f'<animated type="real">{w}</animated>'
 
@@ -123,6 +124,12 @@ ANTICIPATE = {"jump", "hop", "fall", "throw", "kick", "startle", "spin"}
 
 class Scene:
     def __init__(self, spec):
+        # scene-level "rig" ("deform" / "cut") is the default for every
+        # actor without its own "rig" — one line moves a whole episode
+        if spec.get("rig") and spec.get("actors"):
+            spec = dict(spec, actors=[a if "rig" in a else
+                                      dict(a, rig=spec["rig"])
+                                      for a in spec["actors"]])
         self.spec = spec
         self.width = int(spec.get("width", 1280))
         self.height = int(spec.get("height", 720))
@@ -557,6 +564,26 @@ class Scene:
         return None
 
     def to_sif(self, out_dir=None, relative=False, step=None):
+        if any(a.get("rig") == "deform"
+               for a in self.spec.get("actors", [])):
+            # locked drawings bent whole (no cut parts) — deform_actor.py
+            from .deform_actor import deform_scene_sif
+            return deform_scene_sif(self, out_dir, relative, step)
+        layers, _frames = self._cut_layers(out_dir, relative, step)
+        layers.sort(key=lambda item: (item[0], item[1]))
+        body = "\n".join(xml for _z, _o, xml in layers)
+        return (f'<?xml version="1.0" encoding="UTF-8"?>\n'
+                f'<canvas version="1.2" width="{self.width}" '
+                f'height="{self.height}" xres="2834.65" yres="2834.65" '
+                f'view-box="{-self.width/200} {self.height/200} '
+                f'{self.width/200} {-self.height/200}" fps="{self.fps}" '
+                f'begin-time="0s" end-time="{self.duration}s">\n'
+                f"<name>{escape(self.spec.get('name', 'synfig-scene'))}</name>\n"
+                f"{body}\n</canvas>\n")
+
+    def _cut_layers(self, out_dir=None, relative=False, step=None):
+        """Cut-part engine layers [(z, order, xml)] + per-actor frames
+        (also used for the cut-part actors of a mixed deform scene)."""
         step = step or (1.0 / self.fps)
         times = []
         t = 0.0
@@ -733,23 +760,15 @@ class Scene:
                 inner, self.width, self.height, amounts=amounts)))
             order += 1
 
-        layers.sort(key=lambda item: (item[0], item[1]))
-        body = "\n".join(xml for _z, _o, xml in layers)
-        return (f'<?xml version="1.0" encoding="UTF-8"?>\n'
-                f'<canvas version="1.2" width="{self.width}" '
-                f'height="{self.height}" xres="2834.65" yres="2834.65" '
-                f'view-box="{-self.width/200} {self.height/200} '
-                f'{self.width/200} {-self.height/200}" fps="{self.fps}" '
-                f'begin-time="0s" end-time="{self.duration}s">\n'
-                f"<name>{escape(self.spec.get('name', 'synfig-scene'))}</name>\n"
-                f"{body}\n</canvas>\n")
+        return layers, actor_frames
 
 
 def generate(scene_path, out_path, relative=False, step=None):
-    spec = json.loads(Path(scene_path).read_text())
+    spec = json.loads(Path(scene_path).read_text(encoding="utf-8"))
     sif = Scene(spec).to_sif(out_dir=Path(out_path).resolve().parent,
                              relative=relative, step=step)
-    Path(out_path).write_text(sif)
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(out_path).write_text(sif, encoding="utf-8")
     return sif
 
 

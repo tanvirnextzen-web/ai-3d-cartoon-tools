@@ -1,0 +1,23 @@
+{
+  "name": "puchu-8s-test",
+  "width": 1280, "height": 720, "fps": 24, "duration": 8,
+  "background": "assets-library/backgrounds/bg-uthan-new.png",
+  "light": "left",
+  "actors": [
+    {
+      "char": "puchu", "rig": "deform", "x": 600, "y": 612, "height": 340,
+      "poses": [[0, "front"], [2.7, "happy"], [5.5, "front"]],
+      "bone_keys": {
+        "head": [[1.45, 0], [2.05, -9], [5.5, -9], [5.95, 0, "back"]],
+        "earL": [[1.5, 0], [1.8, 5], [5.8, 5], [6.0, 0]],
+        "earR": [[1.5, 0], [1.8, -5], [5.8, -5], [6.0, 0]]
+      },
+      "waves": [{"bone": "arm", "start": 2.7, "end": 5.0, "amp": 13, "freq": 2.1},
+                {"bone": "paw", "start": 2.7, "end": 5.0, "amp": 10, "freq": 2.1, "delay": 0.08}],
+      "flicks": [{"bone": "earR", "t": 1.05, "amp": -18},
+                 {"bone": "earL", "t": 7.35, "amp": 14}, {"bone": "earR", "t": 7.4, "amp": -14}],
+      "blinks": [0.85, 3.9, 6.9],
+      "boost": [{"start": 5.5, "end": 7.2, "k": 1.7}]
+    }
+  ]
+}

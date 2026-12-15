@@ -180,7 +180,8 @@ class _NodePure:
         if not shutil.which("node"):
             pytest.skip("node not available for engine pure-logic tests")
         code = (
-            f"import * as pure from {json.dumps(str(PURE_TS))};\n"
+            # file:// URL so the ESM loader accepts Windows drive paths too
+            f"import * as pure from {json.dumps(Path(PURE_TS).resolve().as_uri())};\n"
             "import readline from 'node:readline';\n"
             "const rl = readline.createInterface({input: process.stdin});\n"
             "rl.on('line', (line) => {\n"
@@ -189,7 +190,11 @@ class _NodePure:
             "});\n"
         )
         self.proc = subprocess.Popen(
-            ["node", "--input-type=module", "-e", code],
+            # strip-types: Node <22.18 (e.g. Windows dev box) needs it for
+            # .ts; newer Node has it on by default and accepts the flag.
+            ["node", "--experimental-strip-types",
+             "--disable-warning=ExperimentalWarning",
+             "--input-type=module", "-e", code],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, text=True,
             env={**os.environ, "DO_NOT_TRACK": "1"})

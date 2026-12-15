@@ -85,7 +85,10 @@ assert(walk.lowerLegL >= 0 && walk.lowerLegR >= 0, 'knee bends one way');
 assert(clampJoint(80, 50) === 50 && clampJoint(-80, 50) === -50, 'clamp');
 console.log('ok');
 """
-    r = subprocess.run(["node", "--input-type=module", "-e", js],
+    # strip-types: Node <22.18 needs it for .ts (see conftest _NodePure)
+    r = subprocess.run(["node", "--experimental-strip-types",
+                        "--disable-warning=ExperimentalWarning",
+                        "--input-type=module", "-e", js],
                        cwd=CARTOON, capture_output=True, text=True, timeout=60)
     assert r.returncode == 0, r.stderr
     assert "ok" in r.stdout

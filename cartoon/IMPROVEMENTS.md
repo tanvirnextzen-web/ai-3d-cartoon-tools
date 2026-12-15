@@ -180,3 +180,57 @@ Demo assets-library/svg-rig/prototype/ 8s; InstaBox render 42s vs VM
 - Final pilot-1min.mp4 60.00s 1280x720@24, -15.93 LUFS, 38.4MB.
   Audio = synth BGM/SFX placeholder, NO voice (subtitle-carried);
   mouths baked in part art. Tests 323 pass. Not published (pause stands).
+
+## 2026-12-15 Deform-rig engine (Gemini v16 78: rig 75, expr 75, shadow 76)
+- Diagnosis: v9->v16 plateau = cut-part seams (parts-v2 torso/legs read torn), code-drawn PIL faces/blink lids (blink covered half the eye), fixed 3s beat grid with hard cut every 3s + jump at +1s.
+- Fix: synfig/deform_actor.py — locked drawing bent whole by Synfig skeleton_deformation (XML verified by real renders, synfig/deform.py), drawing swaps via switch layer + anticipation/overshoot, generated full-eye blink from measured eye boxes, contact + deformed cast shadow + far-side shade. Rig library assets-library/rigs/deform-rigs.json (Puchu front/happy, Arif front/angry/confused). generate.py routes "rig": "deform" scenes there.
+- Verified: episodes/puchu-8s-test + episodes/deform-test (Arif+Puchu) rendered locally (Synfig 1.5.3 Windows, ~65s per 8s), frame-checked; no frame jump >0.035 (v16: 20 cuts + 50 jumps up to 0.25). Tests 355 pass (test_deform_actor.py incl. bone-capsule coverage + real render).
+- Lessons: bones can't invent hidden art — Arif front arm >6deg stretches the shirt (limits clamp); coverage test caught Puchu tail bones 20px off centre (outer tail edge would drop); happy cutouts have cropped edges/background residue (cleaned non-destructively in rig-drawings/).
+- Next: Gemini score of the tests; new art for full expression set + separately drawn arms (needs Tanvir lock); walk cycle + lip-sync mouths on deform rigs; props in hand.
+
+## 2026-12-15 Gemini round 1 on the deform engine (81/100, solo Puchu only)
+Gemini saw only compare-v16-vs-test.mp4 (File 1 with Arif not uploaded).
+Scores: rig 84, motion 78, expr 80, shadows 82, polish 81; props/camera N/A.
+Each claim checked against frames before acting:
+- "No blinks" — FALSE as stated (3-frame blinks at 0.85 s and 6.9 s were
+  there; Gemini's sampling missed them) but a fair point: too short and
+  too rare. Fix: TV blink half/closed/closed/half from a generated
+  half-lid; happy drawing got measured blink_eyes; 3 blinks in 8 s.
+- Found while verifying: ENGINE BUG — waypoint times were rounded to
+  3 decimals, so a constant key on frame 22 (0.91667 s) was written
+  "0.917s" and fired a frame late. Every on/off switch (blinks, face
+  and limb swaps) could slip one frame. Fixed with deform.wp_time
+  (floor to ms) in deform.py + generate.py; regression test added.
+- Lids had a thin dark ring (premultiplied RGBA resize made transparent
+  pixels black, alpha blur spread them). Colour and alpha now resized
+  separately.
+- "Paw has no drag" — TRUE. Happy arm split into arm + paw bones; waves
+  take "delay" so the paw trails the arm by 0.08 s.
+- "Tail vanishes in the wave pose" — TRUE, but the locked happy drawing
+  has no tail drawn. Needs approved art; not faked.
+- "Return swap has no anticipation" — FALSE: the same squash/stretch
+  code runs on every swap (DeformActor.squash loops all swaps).
+Re-rendered: both scenes smooth (max scene score 0.025 Puchu; 0.066 at
+Arif's intentional front->angry drawing swap). Tests: all pass.
+
+## 2026-12-15 Deform engine completed (code only, no video rendered)
+Tanvir: "video make korio na but code compleate kore deo".
+- Episode format: deform actors now read the same scene keys as the
+  cut-part episodes (segments with all 30 motions, face, speaking,
+  look_target, head_turn, mirror, props). New deform_motions.py
+  (motion channels) and deform_autorig.py (auto bones/joints/eye boxes
+  for every listed drawing of all 9 characters; hand-tuned rigs kept).
+- Lip-sync (mouthless art + visemes) on arif/puchu/rasel/karim fronts;
+  side/back views on travel and look_target; walk/run/hop drawing
+  cycles; sleep/blink face track; props attach/follow deform joints;
+  mixed deform + cut-part scenes; vertical 1080x1920; scene-level
+  "rig": "deform"; DeformTimeline with baked-timeline validators.
+- Bug found by the new tests: the closing frame (t = duration) fell
+  outside the last segment and popped to idle for one frame. Fixed.
+- Regression: pilot v16 (cut-part) .sif is identical to the committed
+  engine's output (waypoint times compared per frame). The whole pilot
+  on deform rigs generates in ~13 s, 0 validator errors.
+- Tests: 362 pass (Synfig 1.5.3 single-frame render checks included).
+- Still art-limited (needs Tanvir-locked art): full expression set,
+  separately drawn arms, human stride, more mouth sprites, Puchu happy
+  tail (candidate waiting for lock).

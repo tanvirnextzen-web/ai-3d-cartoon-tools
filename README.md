@@ -1,6 +1,6 @@
 # Video Tools — পুচুর উল্টা বুঝ Cartoon Pipeline
 
-Code-based Bangla cartoon studio: Remotion + React SVG characters, per-line Bangla TTS with amplitude-envelope lip-sync, synthesized music/SFX, karaoke Bangla subtitles, FFmpeg mixing.
+Code-based Bangla cartoon studio: Synfig rigs (locked drawings bent by bones, `cartoon/synfig/`) composited in a Remotion engine (`cartoon/engine/`), per-line Bangla TTS with amplitude-envelope lip-sync, synthesized music/SFX, karaoke Bangla subtitles, FFmpeg mixing.
 
 ## Layout
 - `cartoon/` — main series pipeline (episodes, characters, IMPROVEMENTS.md)

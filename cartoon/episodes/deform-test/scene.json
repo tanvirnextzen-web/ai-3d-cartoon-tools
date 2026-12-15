@@ -1,0 +1,24 @@
+{
+  "name": "deform-test-arif-puchu",
+  "width": 1280, "height": 720, "fps": 24, "duration": 8,
+  "background": "assets-library/backgrounds/bg-uthan-new.png",
+  "light": "left",
+  "actors": [
+    {
+      "char": "arif", "rig": "deform", "x": 500, "y": 628, "height": 460, "z": 1,
+      "poses": [[0, "front"], [4.4, "angry"], [6.0, "confused"]],
+      "bone_keys": {"head": [[1.6, 0], [2.1, -6], [4.0, -6], [4.4, 0]]},
+      "waves": [{"bone": "fore", "start": 4.45, "end": 5.75, "amp": 10, "freq": 3.0}]
+    },
+    {
+      "char": "puchu", "rig": "deform", "x": 790, "y": 632, "height": 270, "z": 0,
+      "poses": [[0, "front"], [2.2, "happy"], [4.2, "front"]],
+      "bone_keys": {"head": [[1.0, 0], [1.4, 8], [1.9, 8], [2.2, 0]]},
+      "waves": [{"bone": "arm", "start": 2.2, "end": 4.0, "amp": 13, "freq": 2.1},
+                {"bone": "paw", "start": 2.2, "end": 4.0, "amp": 10, "freq": 2.1, "delay": 0.08}],
+      "flicks": [{"bone": "earR", "t": 1.05, "amp": -18},
+                 {"bone": "earL", "t": 6.3, "amp": 14}, {"bone": "earR", "t": 6.35, "amp": -14}],
+      "boost": [{"start": 4.2, "end": 6.5, "k": 1.7}]
+    }
+  ]
+}

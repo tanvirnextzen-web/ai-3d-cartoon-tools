@@ -84,7 +84,85 @@ holes. Polygons are kept tight to each limb so neighbouring art
 Neutral-pose MAE vs locked art: Arif 1.50, Puchu 3.55 (mostly the
 baked ground shadow). Frame-check: `stills/joint-stress.png`.
 
-## Honest limits
+## Seamless bend + face swap (`deform.py`, 2026-12-15)
+
+`deform.py` emits Synfig `skeleton_deformation` (bones bend one
+unbroken piece of art, no joint gap — the fix for cut-part seams) and
+`switch` layers (instant swap of expression/hand drawings by desc).
+XML formats verified by real Synfig 1.5.3 renders; rules and gotchas
+are in the module docstring. `tools/tests/test_synfig_deform.py`
+renders both when `SYNFIG_BIN` is set (Windows dev box:
+`E:\Tools\SynfigStudio\bin\synfig.exe`).
+
+## Deform-rig actors (`deform_actor.py`, engine path)
+
+`"rig": "deform"` on an actor — or once at scene level, the default for
+every actor without its own `"rig"` (`"cut"` opts one out) — makes
+`generate.py` hand the scene to `deform_actor.deform_scene_sif`. Each
+LOCKED drawing is bent whole by Synfig bones (no cut parts, no PIL
+faces). Same scene format as the cut-part episodes, so builders like
+`make_pilot.py` need no change beyond the rig key:
+
+- `segments` — all 30 motions (`deform_motions.py`: body dy/rot/squash,
+  bone offsets, motion hints like angry→angry drawing, travel via
+  `dx_from`/`dx_to`, cycles for walk/run/hop).
+- `face` — expressions pick a locked drawing when one exists and is
+  held ≥0.5 s (shorter flickers are dropped); `blink`/`sleep` close the
+  eyes with a TV 4-frame blink (half, shut, shut, half) generated from
+  measured eye boxes; automatic blinks every few seconds.
+- `speaking` — lip-sync on drawings with a mouth slot (arif, puchu,
+  rasel, karim-chacha fronts): mouthless locked art + `mouths/<char>-A..E,X`
+  visemes, on twos, closed at line edges.
+- `look_target`, `head_turn`, travel direction → side views
+  (`left`/`right`, mirrored when only one side exists), back view.
+- Swaps get anticipation squash + overshoot stretch; contact shadow,
+  deformed cast shadow (away from `"light"`) and far-side shading are
+  built in; breathing + idle sway.
+- Props: `attach` to deform joints (`handL/R`, `pawL/R`, `footL/R`,
+  `head`, `mouth`), `follow_joint`, `follow_prop`, `path`, `visible`.
+  `follow_actor` contact shadows are hidden for deform actors (they draw
+  their own).
+- Mixed scenes: cut-part actors are built by the cut-part engine and
+  merged by z; props can attach to either kind.
+- Any size (1280×720 landscape, 1080×1920 vertical). Camera stays in
+  Remotion (`synfig.mode: "replace-actors"`), which only reads the PNGs.
+- `scene.baked` is a `DeformTimeline`; `to_json()` writes
+  `"version": "baked-deform-1"` with per-frame drawing, mirror, dx/dy,
+  rot, bone angles, blink, mouth and joint px per actor + props. A
+  `"timeline"` key in the scene turns on the baked-timeline validators
+  (prop lifecycle/spawn/entry speed, mouth gating) and fails the build
+  on errors.
+
+Rigs: `assets-library/rigs/deform-rigs.json`. Hand-tuned drawings
+(Puchu front/happy, Arif front/angry/confused) keep their bones; every
+other drawing listed in `_cast` (9 characters: views, expressions,
+move/cycle frames, mouth slots, eye boxes, relative heights) is rigged
+by `deform_autorig.py` (bones from the silhouette, capsule radii from
+pixel coverage, joints, eye boxes) and cached in
+`assets-library/rig-drawings/auto-rigs.json`. Derived art (cleaned,
+silhouette, blink, half-blink, mouthless) goes to
+`assets-library/rig-drawings/` and is rebuilt when the source, rig or
+code is newer. Legacy test keys still work: `poses`, `bone_keys`,
+`waves`, `flicks`, `blinks`, `boost`, `path`, `mirror`.
+
+Examples: `episodes/deform-test/scene.json` (Arif + Puchu),
+`episodes/puchu-8s-test/scene.json`; the whole pilot
+(`pilot.scene.json` with every actor on `"rig": "deform"`) generates in
+~13 s with no validator errors. Local render:
+`python tools/render-scene-local.py <scene.json>`.
+
+Limits (verified): bones only bend art that exists. Arif's front arms
+lie on his shirt, so >~6° bends stretch it (`limits` clamp) — big
+gestures are drawing swaps. Expressions are limited to the locked
+drawings that are full-body and uncropped: Arif has angry/confused
+(his happy/laughing/shocked are cropped), Puchu has happy (its angry,
+confused, shocked, laughing are cropped or action poses); others fall
+back to the front drawing. Walk/run are drawing cycles from the
+existing move frames (Puchu, Mini, Bhulu) or a bob + side view for
+humans — no true human stride until stride art exists. Lip-sync only
+where mouth sprites exist (4 characters).
+
+## Honest limits (cut-part engine)
 
 - Front pose only; walk/run are leg swings on front art, not a true
   side stride. Torso/body is the FK root, so lean motions
@@ -95,7 +173,7 @@ baked ground shadow). Frame-check: `stills/joint-stress.png`.
 - `.sif` output is waypoint-baked (no Synfig bones/value nodes), so
   retiming means regenerating. Image paths are absolute by default
   (`--relative` for paths relative to the `.sif`).
-- Preview stills are PIL, not Synfig renders; the `.sif` has not been
-  render-verified on this VM (no Synfig binary). Structure and math
-  are unit-tested; first real render should be frame-checked against
-  `stills/benchmark-preview.png`.
+- Preview stills are PIL, not Synfig renders. Synfig 1.5.3 renders are
+  verified on Tanvir's PC (`SYNFIG_BIN`, single-frame checks in the
+  tests; deform test videos frame-checked). The cut-part pilot itself
+  is still rendered on InstaBox.

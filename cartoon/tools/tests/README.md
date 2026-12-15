@@ -30,5 +30,27 @@ python3 -m pytest            # needs pytest + node on PATH
 - `test_synfig_pure.py` — pure.ts PNG-sequence frame/pattern +
   dialogue startOffset via Node type-stripping.
 
+- `test_synfig_deform.py` — synfig/deform.py: skeleton_deformation +
+  switch XML, waypoint times floored to their frame, real Synfig
+  renders (bend without seams, switch timing).
+- `test_deform_actor.py` — deform-rig engine: rig library + auto-rig
+  coverage for every drawing of all 9 characters, bone capsules cover
+  the art, all 30 motions finite, episode-format scene (lip-sync,
+  face-track drawings, side views, run cycle, jump, sleep, blink,
+  prop on hand), mixed deform + cut-part, scene-level rig, vertical
+  1080x1920, single-frame Synfig renders.
+
+Windows (Tanvir's PC): use the repo venv, UTF-8 mode and the Synfig CLI.
+
+```powershell
+cd "E:\Test code\ai-video-tools\cartoon"
+python -m venv .venv; .\.venv\Scripts\pip install -r requirements-dev.txt
+$env:PYTHONUTF8="1"; $env:SYNFIG_BIN="E:\Tools\SynfigStudio\bin\synfig.exe"
+.\.venv\Scripts\python -m pytest tools/tests -q
+```
+
+The deform/asset tests need the real `assets-library/` PNGs (gitignored,
+copy from the VM); Synfig render tests skip without `SYNFIG_BIN`.
+
 No telemetry (opt-out env in conftest), no video rendering, no network,
-no real assets: tmp asset trees of empty files, text-estimated audio.
+no real assets (except the asset/deform tests above): tmp asset trees of empty files, text-estimated audio.
