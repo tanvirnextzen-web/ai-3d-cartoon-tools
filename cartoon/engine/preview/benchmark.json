@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-13T15:35:28.331Z",
+ "episode": "yt02",
+ "fps": 24,
+ "totalDur": 106.379,
+ "slice": {
+  "seconds": 12,
+  "scale": 0.5,
+  "frames": 288,
+  "wallSec": 204.9,
+  "renderSec": 179,
+  "output": "/home/hatch/workspace/video-tools/cartoon/engine/preview/benchmark-yt02-preview.mp4",
+  "sizeMB": 2.06
+ },
+ "secPerFrame": 0.712,
+ "framesPerSec": 1.41,
+ "extrapolated": {
+  "fullEpisodePreviewScaleMin": 30.3,
+  "fullEpisodeFullResMin": 121.1,
+  "note": "linear extrapolation; wall time includes Remotion bundling, full-res scales by pixel count 1/scale^2 — treat as rough upper bound"
+ },
+ "priorV3": {
+  "label": "v3 pre-engine full render (prior report, not re-measured)",
+  "minutes": 51,
+  "episodeSec": 106,
+  "fps": 30
+ },
+ "cpus": 4
+}
