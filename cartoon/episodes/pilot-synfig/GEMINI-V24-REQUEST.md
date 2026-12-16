@@ -1,0 +1,2 @@
+# Gemini V24 request (target 100)
+Visual only, every frame detail, do not PASS unverified. Check: run cycle 9-12s stride/bob (no leap-stretch/frozen slide), fall 39-42 seated sprawl + hem/shorts clean, stone gripped in palm 17.5-21.5 + drop to ground, ball bounces clear of jar/Puchu chest and rests on open ground, secondary lag (ears/tail/head trail body), listener closed mouth, camera cuts include ground/props. Score breakdown vs v23.

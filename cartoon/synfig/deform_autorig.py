@@ -305,6 +305,11 @@ def build(im, meta, anchors=None):
                    for k, v in joints.items()}
     # lip-sync mouth slot: only on the exact image the viseme set was
     # measured on (mouths/anchors.json front_png, same pixel size)
+    # v38: explicit per-drawing mouth slot (side/cycle drawings) so
+    # baked open mouths are gated by speaking windows like front
+    slot = meta.get("mouth_slot")
+    if slot:
+        d["mouth"] = {"x": slot[0], "y": slot[1], "w": slot[2]}
     mouth = meta.get("mouth")
     if mouth and view == "front" and (w, h) == tuple(mouth["front_size"]):
         d["mouth"] = {"x": round(mouth["mx"] * w, 1),

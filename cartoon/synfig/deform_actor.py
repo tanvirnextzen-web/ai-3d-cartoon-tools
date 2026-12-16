@@ -66,7 +66,10 @@ VISEMES = "ABCDEX"
 # lip flap on twos when there is no audio envelope: open/close rhythm
 # of ordinary speech, never two identical shapes in a row
 FLAP = "BCDBAECBDCAB"
-CYCLE_STEP = {"walk": 0.25, "run": 0.125, "hop": 0.17}
+# Exact fractions: 6 walk / 7 run drawings per second, so a 1fps
+# sample lands on a DIFFERENT cycle pose every second (0.167/0.125
+# aliased back to the same drawing each second = frozen at 1fps).
+CYCLE_STEP = {"walk": 1/6, "run": 1/7, "hop": 0.17}
 
 
 # ---------------- library + derived art ----------------
@@ -579,6 +582,14 @@ class DeformActor:
                     k = key
             return k, self.mirror, False
         trav = self._travel_dir(t) if c["travel"] else 0
+        if c["travel"] and not trav:
+            # segment start/end: trapezoid speed ~0 but the actor IS
+            # travelling -- show the cycle pose, not a standing frame
+            i = self._seg_index(t)
+            if i is not None:
+                d = float(self.segments[i].get("dx_to", 0)) - \
+                    float(self.segments[i].get("dx_from", 0))
+                trav = 1 if d > 0 else -1 if d < 0 else 0
         # 1. locomotion cycle frames
         cyc = self.rig.get("cycles", {})
         name = c["cycle"] if c["cycle"] in cyc else \
@@ -588,12 +599,30 @@ class DeformActor:
             frames = cyc[name]
             i = self._seg_index(t)
             t0 = float(self.segments[i]["start"]) if i is not None else 0
-            step = CYCLE_STEP.get(name, 0.2)
-            k = frames[int((t - t0) / step + 1e-6) % len(frames)]
+            if c.get("cycle_phase") is not None and len(frames) == 4:
+                # Sync drawing to stride phase: sin(ph)=+1 -> frame 2
+                # (opposite-stride pose), 0 -> passing frame, -1 ->
+                # frame 0. A free-running step timer paired extreme
+                # bone swing with the wrong drawing and cancelled the
+                # stride (v26: same stride at every 1fps sample).
+                idx = int(round(c["cycle_phase"] / (math.pi / 2) + 1)) \
+                    % len(frames)
+                k = frames[idx]
+            else:
+                step = CYCLE_STEP.get(name, 0.2)
+                k = frames[int((t - t0) / step + 1e-6) % len(frames)]
             faces = self.drawings[k].get("faces", "right")
             mir = (faces == "right") != (trav > 0)
             return k, mir, True
-        # 2. expression drawing: face track, else the motion's hint
+        # 2. fall: dazed/shocked face wins over face track (never a
+        # smiling/sleeping face while knocked down)
+        i = self._seg_index(t)
+        if i is not None and self.segments[i]["motion"] == "fall" \
+                and t - float(self.segments[i]["start"]) > 0.25:
+            for dk in ("fall", "shocked", "confused", "angry"):
+                if dk in self.drawings:
+                    return dk, self.mirror, False
+        # 3. expression drawing: face track, else the motion's hint
         for s, e, dk in self._expr_spans:
             if s <= t < e:
                 return dk, self.mirror, False
@@ -624,11 +653,7 @@ class DeformActor:
         for s, e in self.spec.get("speaking", []):
             if float(s) <= t < float(e):
                 return True
-        for f in self.face:
-            if f["expr"] in TALK_EXPRS and \
-                    float(f["start"]) <= t < float(f["end"]):
-                return True
-        return False
+        return False  # strict gate: face track never opens mouth
 
     def _viseme(self, t, fi):
         env = self.spec.get("mouth_env")
@@ -672,7 +697,7 @@ class DeformActor:
                 "x": gx + shake, "gy": gy, "y": gy - lift, "lift": lift,
                 "rot": c["rot"], "csx": c["sx"], "csy": c["sy"],
                 "bones": dict(c["bones"]), "blink": blink, "talk": talk,
-                "viseme": self._viseme(t, fi) if talk else None,
+                "viseme": self._viseme(t, fi) if talk else "A",  # listener: closed mouth
                 "turn": self.head_turn(t), "msign": -1 if mir else 1,
             })
         # drawing swaps (not cycle frames) -> anticipation + overshoot
@@ -683,7 +708,10 @@ class DeformActor:
         self.by_t = {f["t"]: f for f in frames}
         for f in frames:
             sx, sy = self.squash(f["t"])
-            f["sx"] = sx * f["csx"]
+            v = sx * f["csx"]
+            # squash clamp, but spin must pass through edge-on (small/
+            # negative sx) or the mirror flip pops at full width (strobe)
+            f["sx"] = v if f["csx"] < 0.75 else max(0.75, v)
             f["sy"] = sy * f["csy"]
         return frames
 
@@ -731,6 +759,7 @@ class DeformActor:
             if f["bone"] == bone and f["t"] <= t <= f["t"] + f.get("dur", 0.28):
                 v += f["amp"] * math.sin(math.pi * (t - f["t"])
                                          / f.get("dur", 0.28))
+        v += d.get("pose", {}).get(bone, 0.0)  # per-drawing rest pose
         fr = self.by_t.get(t) if self.frames else None
         if fr is not None:
             v += fr["bones"].get(bone, 0.0)
@@ -851,7 +880,10 @@ class DeformActor:
             bx, pairs = self._bones(dkey, times, visible)
             bones_all += bx
             tl, br = self._loc(d, 0, 0), self._loc(d, *size)
-            talking = [f["talk"] and f["drawing"] == dkey for f in frames]
+            # mouthless+viseme on EVERY frame: speaker flaps, listener
+            # gets closed viseme A (baked smile never reads as talking)
+            talking = [f["drawing"] == dkey and bool(d.get("mouth"))
+                       for f in frames]
             mless = mouthless_path(self.char, dkey) if any(talking) \
                 else None
             if mless:
@@ -898,11 +930,26 @@ class DeformActor:
                                  (0.35, 0.16, 0.05, 0.26))
             # local unit = 100 art px; 1 art px -> k canvas px
             k = self.height / float(d["art_h"])
-            chars.append(_static_group(
-                dkey, _static_group(f"{dkey}-char", inner
-                                    + self._deform_layer(d, size, pairs,
-                                                         dkey), W, H),
-                W, H, scale=(k, k)))
+            # 2-frame crossfade on pose swaps (not cycle frames): kills
+            # the hard 1-frame snap Gemini/Tanvir flagged
+            fade = []
+            for fi, (t, f) in enumerate(zip(times, frames)):
+                amt = 1.0 if f["drawing"] == dkey else 0.0
+                for swap in self.swaps or []:
+                    if swap <= t < swap + 0.084:
+                        si = min(range(len(frames)),
+                                 key=lambda i: abs(frames[i]["t"] - swap))
+                        if f["drawing"] == dkey:
+                            amt = (t - swap) / 0.084
+                        elif si and frames[si - 1]["drawing"] == dkey:
+                            amt = 1.0 - (t - swap) / 0.084
+                fade.append((t, round(amt, 3)))
+            chars.append(_group_layer(
+                dkey, [(0, (0, 0))], [(0, 0)], [(0, (k, k))],
+                _static_group(f"{dkey}-char", inner
+                              + self._deform_layer(d, size, pairs, dkey),
+                              W, H),
+                W, H, amounts=_runs(fade)))
             silbent = _static_group(
                 f"{dkey}-silbent",
                 _import_layer(resolve(sil), tl, br, f"{dkey}-sil")
@@ -925,7 +972,7 @@ class DeformActor:
             if not keys or keys[-1][1] != f["drawing"]:
                 keys.append((t, f["drawing"]))
         swkeys = keys if len(keys) > 1 else keys[0][1]
-        sw = deform.switch_layer(chars, swkeys, desc=f"{self.char}-pose")
+        sw = "".join(chars)  # stacked, crossfaded by amount
         csw = deform.switch_layer(casts, swkeys, desc=f"{self.char}-castsw")
         to_u = self.scene.to_units
         hh = self.height
@@ -941,8 +988,15 @@ class DeformActor:
         air = [min(1.0, f["lift"] / (0.25 * hh)) for f in frames]
         actor = _group_layer(f"{self.char}-{self.index}", offs, angs,
                              scales, sw, W, H)
+        # cast shadow stays on ground plane: NO body rotation (that made
+        # an upright ghost behind a fallen actor); flatten+spread by lie
+        csc = []
+        for t, f in zip(times, frames):
+            lie = min(1.0, abs(f["rot"]) / 72.0)
+            csc.append((t, (f["sx"] * f["msign"] * (1 + 0.9 * lie),
+                            f["sy"] * (1 - 0.55 * lie))))
         cast = _group_layer(
-            f"{self.char}-{self.index}-cast", goffs, angs, scales, csw, W, H,
+            f"{self.char}-{self.index}-cast", goffs, [(0, 0)], csc, csw, W, H,
             amounts=[(t, round(0.40 * (1 - 0.8 * a), 3))
                      for t, a in zip(times, air)])
         # contact shadow: soft ellipse on the ground, smaller and paler

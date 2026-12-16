@@ -1,0 +1,2 @@
+# Gemini V22 request
+Visual only, every frame detail, do not PASS unverified. Check specifically: (1) camera cuts wide/medium/closeup restored? list cuts; (2) Puchu run cycle 9-12s leg/paw cycle or frozen slide? (3) listener closed mouth - only speaker mouth moves, no duplicate/cheek mouth, lips/eyes/eyebrows; (4) stone/ball never on chest, stone-in-hand bind; (5) Arif arm gestures visible? legs/shoes, background static. Score breakdown vs v21.

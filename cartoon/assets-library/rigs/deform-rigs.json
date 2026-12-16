@@ -1,844 +1,1645 @@
 {
-  "_doc": "Deform rigs (limits = per-bone delta clamp in deg where the art has nothing hidden behind): each LOCKED drawing is bent as one piece by Synfig skeleton_deformation bones (synfig/deform_actor.py). Pixel coords are in the source PNG. feet = ground contact point; art_h = full standing/sitting character height in that drawing's pixels (scale = actor height / art_h, matched by head size). bones: name -> [parent, start, end, radius_px, tip_radius_px]; bone capsules must cover all art (pixels outside every capsule are dropped). clean = non-destructive cutout fixes written to rig-drawings/ (locked file untouched). blink_eyes = eye boxes incl. outline (px) -> generated closed-eye overlay (old expressions/*-blink.png lids covered only half the eye); idle = always-on sine motion: [bone, amp_deg, period_s, phase_rad].",
-  "_cast": {
-    "_doc": "Auto-rigged drawings per character (synfig/deform_autorig.py). views: key -> {faces: which way the drawing LOOKS on screen (file names are not consistent: ma-left looks right), rel_h: animal body height in this drawing / in the front drawing (matched by head size), src: image if not characters/<char>-<key>.png}. expressions: locked full-body expression drawings (expressions/<char>-<name>.png) that are usable whole; cropped or action-pose ones are left out on purpose (arif happy/laughing/shocked, puchu angry/confused/shocked/laughing). cycles: locomotion drawings shown in turn while travelling (they face 'faces'). mouths: viseme set in assets-library/mouths (front view only, uses the mouthless art). blink_eyes on a view = eye boxes measured by hand (auto pupil-pair detection fails where lashes/glasses touch the pupil). Human expression drawings use the front drawing's art_h (same model scale; symbols like '?' can touch the head and inflate the measured height).",
-    "arif": {
-      "species": "human",
-      "mouths": "arif",
-      "views": {
-        "left": {
-          "faces": "left"
-        },
-        "right": {
-          "faces": "right"
-        },
-        "back": {
-          "faces": "back"
-        }
-      },
-      "expressions": [],
-      "cycles": {}
+ "_doc": "Deform rigs (limits = per-bone delta clamp in deg where the art has nothing hidden behind): each LOCKED drawing is bent as one piece by Synfig skeleton_deformation bones (synfig/deform_actor.py). Pixel coords are in the source PNG. feet = ground contact point; art_h = full standing/sitting character height in that drawing's pixels (scale = actor height / art_h, matched by head size). bones: name -> [parent, start, end, radius_px, tip_radius_px]; bone capsules must cover all art (pixels outside every capsule are dropped). clean = non-destructive cutout fixes written to rig-drawings/ (locked file untouched). blink_eyes = eye boxes incl. outline (px) -> generated closed-eye overlay (old expressions/*-blink.png lids covered only half the eye); idle = always-on sine motion: [bone, amp_deg, period_s, phase_rad].",
+ "_cast": {
+  "_doc": "Auto-rigged drawings per character (synfig/deform_autorig.py). views: key -> {faces: which way the drawing LOOKS on screen (file names are not consistent: ma-left looks right), rel_h: animal body height in this drawing / in the front drawing (matched by head size), src: image if not characters/<char>-<key>.png}. expressions: locked full-body expression drawings (expressions/<char>-<name>.png) that are usable whole; cropped or action-pose ones are left out on purpose (arif happy/laughing/shocked, puchu angry/confused/shocked/laughing). cycles: locomotion drawings shown in turn while travelling (they face 'faces'). mouths: viseme set in assets-library/mouths (front view only, uses the mouthless art). blink_eyes on a view = eye boxes measured by hand (auto pupil-pair detection fails where lashes/glasses touch the pupil). Human expression drawings use the front drawing's art_h (same model scale; symbols like '?' can touch the head and inflate the measured height).",
+  "arif": {
+   "species": "human",
+   "mouths": "arif",
+   "views": {
+    "left": {
+     "faces": "left"
     },
-    "puchu": {
-      "species": "animal",
-      "mouths": "puchu",
-      "views": {
-        "left": {
-          "faces": "left",
-          "rel_h": 1.11
-        },
-        "right": {
-          "faces": "right",
-          "rel_h": 1.11
-        },
-        "move-1": {
-          "faces": "right",
-          "rel_h": 0.96
-        },
-        "move-2": {
-          "faces": "right",
-          "rel_h": 0.96
-        },
-        "move-3": {
-          "faces": "right",
-          "rel_h": 1.22
-        }
-      },
-      "expressions": [],
-      "cycles": {
-        "run": [
-          "move-1",
-          "move-2"
-        ],
-        "walk": [
-          "move-3",
-          "right"
-        ]
-      }
+    "right": {
+     "faces": "right"
     },
-    "rasel": {
-      "species": "human",
-      "mouths": "rasel",
-      "views": {
-        "front": {},
-        "left": {
-          "faces": "left"
-        },
-        "right": {
-          "faces": "right"
-        },
-        "back": {
-          "faces": "back"
-        }
-      },
-      "expressions": [
-        "angry",
-        "confused",
-        "happy",
-        "laughing",
-        "shocked"
-      ],
-      "cycles": {}
+    "back": {
+     "faces": "back"
     },
-    "karim-chacha": {
-      "species": "human",
-      "mouths": "karim-chacha",
-      "views": {
-        "front": {
-          "blink_eyes": [
-            [
-              137,
-              108,
-              175,
-              127
-            ],
-            [
-              206,
-              108,
-              246,
-              127
-            ]
-          ]
-        },
-        "left": {
-          "faces": "left"
-        },
-        "right": {
-          "faces": "right"
-        },
-        "back": {
-          "faces": "back"
-        }
-      },
-      "expressions": [
-        "angry",
-        "confused",
-        "happy",
-        "laughing",
-        "shocked"
-      ],
-      "cycles": {}
+    "walk-1": {
+     "src": "candidates/poses/arif-walk-1.png",
+     "faces": "right"
     },
-    "ma": {
-      "species": "human",
-      "views": {
-        "front": {
-          "blink_eyes": [
-            [
-              103,
-              104,
-              139,
-              131
-            ],
-            [
-              174,
-              104,
-              212,
-              131
-            ]
-          ]
-        },
-        "left": {
-          "faces": "right"
-        },
-        "right": {
-          "faces": "left"
-        },
-        "back": {
-          "faces": "back"
-        }
-      },
-      "expressions": [],
-      "cycles": {}
+    "walk-2": {
+     "src": "candidates/poses/arif-walk-2.png",
+     "faces": "right"
     },
-    "mitu": {
-      "species": "human",
-      "views": {
-        "front": {
-          "blink_eyes": [
-            [
-              88,
-              150,
-              142,
-              199
-            ],
-            [
-              189,
-              150,
-              243,
-              199
-            ]
-          ]
-        },
-        "left": {
-          "faces": "left"
-        },
-        "right": {
-          "faces": "right"
-        },
-        "back": {
-          "faces": "back"
-        }
-      },
-      "expressions": [],
-      "cycles": {}
-    },
-    "rahim-dadu": {
-      "species": "human",
-      "views": {
-        "front": {
-          "blink_eyes": [
-            [
-              129,
-              92,
-              160,
-              110
-            ],
-            [
-              193,
-              92,
-              223,
-              110
-            ]
-          ]
-        },
-        "left": {
-          "faces": "right"
-        },
-        "right": {
-          "faces": "left"
-        },
-        "back": {
-          "faces": "back"
-        }
-      },
-      "expressions": [],
-      "cycles": {}
-    },
-    "mini": {
-      "species": "animal",
-      "views": {
-        "front": {
-          "blink_eyes": [
-            [
-              107,
-              252,
-              152,
-              309
-            ],
-            [
-              233,
-              252,
-              278,
-              309
-            ]
-          ]
-        },
-        "left": {
-          "faces": "left",
-          "rel_h": 1.0
-        },
-        "right": {
-          "faces": "right",
-          "rel_h": 1.0
-        },
-        "move-1": {
-          "faces": "right",
-          "rel_h": 1.26
-        },
-        "move-2": {
-          "faces": "right",
-          "rel_h": 1.08
-        }
-      },
-      "expressions": [],
-      "cycles": {
-        "hop": [
-          "move-1",
-          "move-2"
-        ]
-      }
-    },
-    "bhulu": {
-      "species": "animal",
-      "views": {
-        "front": {},
-        "left": {
-          "faces": "left",
-          "rel_h": 1.15
-        },
-        "right": {
-          "faces": "right",
-          "rel_h": 1.15
-        },
-        "move-1": {
-          "faces": "right",
-          "rel_h": 1.15
-        },
-        "move-2": {
-          "faces": "right",
-          "rel_h": 0.96
-        }
-      },
-      "expressions": [],
-      "cycles": {
-        "run": [
-          "move-1",
-          "move-2"
-        ]
-      }
+    "walk-3": {
+     "src": "candidates/poses/arif-walk-3.png",
+     "faces": "right"
     }
+   },
+   "expressions": [],
+   "cycles": {
+    "walk": [
+     "walk-1",
+     "walk-2",
+     "walk-1",
+     "walk-2"
+    ],
+    "run": [
+     "walk-1",
+     "walk-2",
+     "walk-1",
+     "walk-2"
+    ]
+   }
   },
   "puchu": {
-    "default": "front",
-    "breath": 0.012,
-    "drawings": {
-      "front": {
-        "source": "characters/puchu-front.png",
-        "feet": [
-          150,
-          580
-        ],
-        "art_h": 572,
-        "blink_eyes": [
-          [
-            57,
-            142,
-            123,
-            204
-          ],
-          [
-            178,
-            142,
-            244,
-            204
-          ]
-        ],
-        "clean": [
-          {
-            "op": "erase",
-            "box": [
-              250,
-              544,
-              367,
-              590
-            ],
-            "max_sat": 28,
-            "lum": [
-              110,
-              200
-            ],
-            "why": "baked grey ground shadow reads as a pale patch"
-          }
-        ],
-        "bones": {
-          "body": [
-            null,
-            [
-              150,
-              590
-            ],
-            [
-              150,
-              292
-            ],
-            175,
-            140
-          ],
-          "head": [
-            "body",
-            [
-              150,
-              300
-            ],
-            [
-              150,
-              8
-            ],
-            165,
-            150
-          ],
-          "earL": [
-            "head",
-            [
-              62,
-              98
-            ],
-            [
-              24,
-              12
-            ],
-            42,
-            26
-          ],
-          "earR": [
-            "head",
-            [
-              246,
-              98
-            ],
-            [
-              276,
-              12
-            ],
-            42,
-            26
-          ],
-          "tail1": [
-            "body",
-            [
-              282,
-              515
-            ],
-            [
-              314,
-              460
-            ],
-            32,
-            28
-          ],
-          "tail2": [
-            "tail1",
-            [
-              314,
-              460
-            ],
-            [
-              310,
-              395
-            ],
-            28,
-            28
-          ],
-          "tail3": [
-            "tail2",
-            [
-              310,
-              395
-            ],
-            [
-              316,
-              340
-            ],
-            29,
-            38
-          ],
-          "tail4": [
-            "tail3",
-            [
-              316,
-              340
-            ],
-            [
-              350,
-              308
-            ],
-            40,
-            32
-          ]
-        },
-        "idle": [
-          [
-            "head",
-            1.5,
-            3.1,
-            0
-          ],
-          [
-            "tail1",
-            2,
-            1.8,
-            0
-          ],
-          [
-            "tail2",
-            6,
-            1.8,
-            -0.65
-          ],
-          [
-            "tail3",
-            10,
-            1.8,
-            -1.3
-          ],
-          [
-            "tail4",
-            15,
-            1.8,
-            -1.95
-          ]
-        ]
-      },
-      "happy": {
-        "source": "expressions/puchu-happy.png",
-        "blink_eyes": [
-          [
-            71,
-            75,
-            101,
-            109
-          ],
-          [
-            128,
-            75,
-            164,
-            109
-          ]
-        ],
-        "feet": [
-          128,
-          328
-        ],
-        "art_h": 325,
-        "clean": [
-          {
-            "op": "erase",
-            "box": [
-              0,
-              239,
-              40,
-              330
-            ],
-            "why": "grey background smear"
-          },
-          {
-            "op": "erase",
-            "box": [
-              0,
-              273,
-              74,
-              330
-            ],
-            "max_alpha": 143,
-            "min_lum": 70,
-            "why": "semi-transparent strip left of hip"
-          },
-          {
-            "op": "feather_bottom",
-            "px": 4,
-            "why": "cutout cropped flat at paw bottoms"
-          }
-        ],
-        "bones": {
-          "body": [
-            null,
-            [
-              125,
-              340
-            ],
-            [
-              118,
-              2
-            ],
-            260,
-            250
-          ],
-          "arm": [
-            "body",
-            [
-              78,
-              172
-            ],
-            [
-              38,
-              124
-            ],
-            40,
-            38
-          ],
-          "paw": [
-            "arm",
-            [
-              38,
-              124
-            ],
-            [
-              16,
-              96
-            ],
-            32,
-            36
-          ]
-        },
-        "idle": []
-      }
+   "species": "animal",
+   "mouths": "puchu",
+   "views": {
+    "left": {
+     "faces": "left",
+     "rel_h": 1.11,
+     "mouth_slot": [
+      30,
+      238,
+      34
+     ]
+    },
+    "right": {
+     "faces": "right",
+     "rel_h": 1.11,
+     "mouth_slot": [
+      398,
+      238,
+      34
+     ]
+    },
+    "move-1": {
+     "faces": "right",
+     "rel_h": 0.96,
+     "mouth_slot": [
+      157,
+      128,
+      30
+     ]
+    },
+    "move-2": {
+     "faces": "right",
+     "rel_h": 0.96,
+     "mouth_slot": [
+      193,
+      112,
+      30
+     ]
+    },
+    "move-3": {
+     "faces": "left",
+     "rel_h": 1.22,
+     "mouth_slot": [
+      42,
+      140,
+      28
+     ]
     }
+   },
+   "expressions": [],
+   "cycles": {
+    "walk": [
+     "move-1",
+     "move-2",
+     "move-3",
+     "move-2"
+    ],
+    "run": [
+     "move-1",
+     "move-2",
+     "move-3",
+     "move-2"
+    ]
+   }
   },
-  "arif": {
-    "default": "front",
-    "breath": 0.01,
-    "drawings": {
-      "front": {
-        "source": "characters/arif-front.png",
-        "feet": [
-          150,
-          695
-        ],
-        "art_h": 692,
-        "blink_eyes": [
-          [
-            76,
-            163,
-            132,
-            213
-          ],
-          [
-            167,
-            162,
-            223,
-            213
-          ]
-        ],
-        "clean": [],
-        "bones": {
-          "body": [
-            null,
-            [
-              150,
-              697
-            ],
-            [
-              150,
-              320
-            ],
-            165,
-            165
-          ],
-          "head": [
-            "body",
-            [
-              150,
-              330
-            ],
-            [
-              150,
-              4
-            ],
-            165,
-            155
-          ],
-          "armL": [
-            "body",
-            [
-              60,
-              345
-            ],
-            [
-              38,
-              440
-            ],
-            34,
-            30
-          ],
-          "foreL": [
-            "armL",
-            [
-              38,
-              440
-            ],
-            [
-              30,
-              540
-            ],
-            30,
-            32
-          ],
-          "armR": [
-            "body",
-            [
-              240,
-              345
-            ],
-            [
-              260,
-              440
-            ],
-            34,
-            30
-          ],
-          "foreR": [
-            "armR",
-            [
-              260,
-              440
-            ],
-            [
-              272,
-              540
-            ],
-            30,
-            32
-          ]
-        },
-        "limits": {
-          "armL": [
-            -5,
-            5
-          ],
-          "armR": [
-            -5,
-            5
-          ],
-          "foreL": [
-            -6,
-            6
-          ],
-          "foreR": [
-            -6,
-            6
-          ]
-        },
-        "limits_why": "front arms lie against shirt/shorts with no hidden art behind; bigger bends stretch the shirt (verified 28deg test). Big gestures = drawing swap (angry fist) or new separately drawn arm art.",
-        "idle": [
-          [
-            "head",
-            1.2,
-            3.3,
-            0.4
-          ],
-          [
-            "armL",
-            1.5,
-            2.2,
-            0.9
-          ],
-          [
-            "armR",
-            -1.5,
-            2.2,
-            0.9
-          ],
-          [
-            "foreL",
-            2.0,
-            2.2,
-            1.6
-          ],
-          [
-            "foreR",
-            -2.0,
-            2.2,
-            1.6
-          ]
-        ]
-      },
-      "angry": {
-        "source": "expressions/arif-angry.png",
-        "feet": [
-          130,
-          455
-        ],
-        "art_h": 427,
-        "clean": [],
-        "bones": {
-          "body": [
-            null,
-            [
-              128,
-              458
-            ],
-            [
-              128,
-              175
-            ],
-            165,
-            150
-          ],
-          "head": [
-            "body",
-            [
-              128,
-              185
-            ],
-            [
-              128,
-              4
-            ],
-            130,
-            125
-          ],
-          "upper": [
-            "body",
-            [
-              92,
-              215
-            ],
-            [
-              38,
-              250
-            ],
-            32,
-            30
-          ],
-          "fore": [
-            "upper",
-            [
-              38,
-              250
-            ],
-            [
-              42,
-              180
-            ],
-            34,
-            40
-          ]
-        },
-        "idle": [
-          [
-            "head",
-            1.5,
-            1.4,
-            0
-          ]
-        ]
-      },
-      "confused": {
-        "source": "expressions/arif-confused.png",
-        "feet": [
-          110,
-          393
-        ],
-        "art_h": 465,
-        "clean": [],
-        "bones": {
-          "body": [
-            null,
-            [
-              110,
-              397
-            ],
-            [
-              110,
-              185
-            ],
-            140,
-            130
-          ],
-          "head": [
-            "body",
-            [
-              110,
-              195
-            ],
-            [
-              110,
-              6
-            ],
-            125,
-            125
-          ]
-        },
-        "idle": [
-          [
-            "head",
-            1.0,
-            2.6,
-            0
-          ]
-        ]
-      }
+  "rasel": {
+   "species": "human",
+   "mouths": "rasel",
+   "views": {
+    "front": {},
+    "left": {
+     "faces": "left"
+    },
+    "right": {
+     "faces": "right"
+    },
+    "back": {
+     "faces": "back"
     }
+   },
+   "expressions": [
+    "angry",
+    "confused",
+    "happy",
+    "laughing",
+    "shocked"
+   ],
+   "cycles": {}
+  },
+  "karim-chacha": {
+   "species": "human",
+   "mouths": "karim-chacha",
+   "views": {
+    "front": {
+     "blink_eyes": [
+      [
+       137,
+       108,
+       175,
+       127
+      ],
+      [
+       206,
+       108,
+       246,
+       127
+      ]
+     ]
+    },
+    "left": {
+     "faces": "left"
+    },
+    "right": {
+     "faces": "right"
+    },
+    "back": {
+     "faces": "back"
+    }
+   },
+   "expressions": [
+    "angry",
+    "confused",
+    "happy",
+    "laughing",
+    "shocked"
+   ],
+   "cycles": {}
+  },
+  "ma": {
+   "species": "human",
+   "views": {
+    "front": {
+     "blink_eyes": [
+      [
+       103,
+       104,
+       139,
+       131
+      ],
+      [
+       174,
+       104,
+       212,
+       131
+      ]
+     ]
+    },
+    "left": {
+     "faces": "right"
+    },
+    "right": {
+     "faces": "left"
+    },
+    "back": {
+     "faces": "back"
+    }
+   },
+   "expressions": [],
+   "cycles": {}
+  },
+  "mitu": {
+   "species": "human",
+   "views": {
+    "front": {
+     "blink_eyes": [
+      [
+       88,
+       150,
+       142,
+       199
+      ],
+      [
+       189,
+       150,
+       243,
+       199
+      ]
+     ]
+    },
+    "left": {
+     "faces": "left"
+    },
+    "right": {
+     "faces": "right"
+    },
+    "back": {
+     "faces": "back"
+    }
+   },
+   "expressions": [],
+   "cycles": {}
+  },
+  "rahim-dadu": {
+   "species": "human",
+   "views": {
+    "front": {
+     "blink_eyes": [
+      [
+       129,
+       92,
+       160,
+       110
+      ],
+      [
+       193,
+       92,
+       223,
+       110
+      ]
+     ]
+    },
+    "left": {
+     "faces": "right"
+    },
+    "right": {
+     "faces": "left"
+    },
+    "back": {
+     "faces": "back"
+    }
+   },
+   "expressions": [],
+   "cycles": {}
+  },
+  "mini": {
+   "species": "animal",
+   "views": {
+    "front": {
+     "blink_eyes": [
+      [
+       107,
+       252,
+       152,
+       309
+      ],
+      [
+       233,
+       252,
+       278,
+       309
+      ]
+     ]
+    },
+    "left": {
+     "faces": "left",
+     "rel_h": 1.0
+    },
+    "right": {
+     "faces": "right",
+     "rel_h": 1.0
+    },
+    "move-1": {
+     "faces": "right",
+     "rel_h": 1.26
+    },
+    "move-2": {
+     "faces": "right",
+     "rel_h": 1.08
+    }
+   },
+   "expressions": [],
+   "cycles": {
+    "hop": [
+     "move-1",
+     "move-2"
+    ]
+   }
+  },
+  "bhulu": {
+   "species": "animal",
+   "views": {
+    "front": {},
+    "left": {
+     "faces": "left",
+     "rel_h": 1.15
+    },
+    "right": {
+     "faces": "right",
+     "rel_h": 1.15
+    },
+    "move-1": {
+     "faces": "right",
+     "rel_h": 1.15
+    },
+    "move-2": {
+     "faces": "right",
+     "rel_h": 0.96
+    }
+   },
+   "expressions": [],
+   "cycles": {
+    "run": [
+     "move-1",
+     "move-2"
+    ]
+   }
   }
+ },
+ "puchu": {
+  "default": "front",
+  "breath": 0.012,
+  "drawings": {
+   "front": {
+    "source": "characters/puchu-front.png",
+    "feet": [
+     150,
+     580
+    ],
+    "art_h": 572,
+    "blink_eyes": [
+     [
+      57,
+      142,
+      123,
+      204
+     ],
+     [
+      178,
+      142,
+      244,
+      204
+     ]
+    ],
+    "clean": [
+     {
+      "op": "erase",
+      "box": [
+       250,
+       544,
+       367,
+       590
+      ],
+      "max_sat": 28,
+      "lum": [
+       110,
+       200
+      ],
+      "why": "baked grey ground shadow reads as a pale patch"
+     }
+    ],
+    "bones": {
+     "body": [
+      null,
+      [
+       150,
+       590
+      ],
+      [
+       150,
+       292
+      ],
+      175,
+      140
+     ],
+     "head": [
+      "body",
+      [
+       150,
+       300
+      ],
+      [
+       150,
+       8
+      ],
+      165,
+      150
+     ],
+     "earL": [
+      "head",
+      [
+       62,
+       98
+      ],
+      [
+       24,
+       12
+      ],
+      42,
+      26
+     ],
+     "earR": [
+      "head",
+      [
+       246,
+       98
+      ],
+      [
+       276,
+       12
+      ],
+      42,
+      26
+     ],
+     "tail1": [
+      "body",
+      [
+       282,
+       515
+      ],
+      [
+       314,
+       460
+      ],
+      32,
+      28
+     ],
+     "tail2": [
+      "tail1",
+      [
+       314,
+       460
+      ],
+      [
+       310,
+       395
+      ],
+      28,
+      28
+     ],
+     "tail3": [
+      "tail2",
+      [
+       310,
+       395
+      ],
+      [
+       316,
+       340
+      ],
+      29,
+      38
+     ],
+     "tail4": [
+      "tail3",
+      [
+       316,
+       340
+      ],
+      [
+       350,
+       308
+      ],
+      40,
+      32
+     ]
+    },
+    "idle": [
+     [
+      "head",
+      1.5,
+      3.1,
+      0
+     ],
+     [
+      "tail1",
+      2,
+      1.8,
+      0
+     ],
+     [
+      "tail2",
+      6,
+      1.8,
+      -0.65
+     ],
+     [
+      "tail3",
+      10,
+      1.8,
+      -1.3
+     ],
+     [
+      "tail4",
+      15,
+      1.8,
+      -1.95
+     ]
+    ],
+    "mouth": {
+     "x": 183.5,
+     "y": 253.7,
+     "w": 73.4
+    },
+    "joints": {
+     "head": [
+      183,
+      163
+     ],
+     "mouth": [
+      183.5,
+      253.7
+     ],
+     "handL": [
+      81,
+      425
+     ],
+     "handR": [
+      286,
+      425
+     ],
+     "pawL": [
+      81,
+      425
+     ],
+     "pawR": [
+      286,
+      425
+     ],
+     "footL": [
+      130,
+      585
+     ],
+     "footR": [
+      244,
+      585
+     ]
+    }
+   },
+   "happy": {
+    "source": "expressions/puchu-happy.png",
+    "blink_eyes": [
+     [
+      71,
+      75,
+      101,
+      109
+     ],
+     [
+      128,
+      75,
+      164,
+      109
+     ]
+    ],
+    "feet": [
+     128,
+     328
+    ],
+    "art_h": 325,
+    "clean": [
+     {
+      "op": "erase",
+      "box": [
+       0,
+       239,
+       40,
+       330
+      ],
+      "why": "grey background smear"
+     },
+     {
+      "op": "erase",
+      "box": [
+       0,
+       273,
+       74,
+       330
+      ],
+      "max_alpha": 143,
+      "min_lum": 70,
+      "why": "semi-transparent strip left of hip"
+     },
+     {
+      "op": "feather_bottom",
+      "px": 4,
+      "why": "cutout cropped flat at paw bottoms"
+     }
+    ],
+    "bones": {
+     "body": [
+      null,
+      [
+       125,
+       340
+      ],
+      [
+       118,
+       2
+      ],
+      260,
+      250
+     ],
+     "arm": [
+      "body",
+      [
+       78,
+       172
+      ],
+      [
+       38,
+       124
+      ],
+      40,
+      38
+     ],
+     "paw": [
+      "arm",
+      [
+       38,
+       124
+      ],
+      [
+       16,
+       96
+      ],
+      32,
+      36
+     ]
+    },
+    "idle": [],
+    "mouth": {
+     "x": 113,
+     "y": 132,
+     "w": 64
+    }
+   }
+  }
+ },
+ "arif": {
+  "default": "front",
+  "breath": 0.01,
+  "drawings": {
+   "front": {
+    "source": "characters/arif-front.png",
+    "feet": [
+     150,
+     695
+    ],
+    "art_h": 692,
+    "blink_eyes": [
+     [
+      76,
+      163,
+      132,
+      213
+     ],
+     [
+      167,
+      162,
+      223,
+      213
+     ]
+    ],
+    "clean": [],
+    "bones": {
+     "body": [
+      null,
+      [
+       150,
+       697
+      ],
+      [
+       150,
+       320
+      ],
+      62,
+      62
+     ],
+     "head": [
+      "body",
+      [
+       150,
+       330
+      ],
+      [
+       150,
+       4
+      ],
+      118,
+      118
+     ],
+     "armL": [
+      "body",
+      [
+       48,
+       348
+      ],
+      [
+       34,
+       442
+      ],
+      40,
+      34
+     ],
+     "foreL": [
+      "armL",
+      [
+       34,
+       442
+      ],
+      [
+       28,
+       542
+      ],
+      32,
+      26
+     ],
+     "armR": [
+      "body",
+      [
+       252,
+       348
+      ],
+      [
+       266,
+       442
+      ],
+      40,
+      34
+     ],
+     "foreR": [
+      "armR",
+      [
+       266,
+       442
+      ],
+      [
+       274,
+       542
+      ],
+      32,
+      26
+     ],
+     "legL": [
+      "body",
+      [
+       112,
+       578
+      ],
+      [
+       108,
+       690
+      ],
+      16,
+      16
+     ],
+     "legR": [
+      "body",
+      [
+       188,
+       578
+      ],
+      [
+       192,
+       690
+      ],
+      16,
+      16
+     ],
+     "hair": [
+      "head",
+      [
+       150,
+       118
+      ],
+      [
+       150,
+       10
+      ],
+      92,
+      84
+     ]
+    },
+    "limits": {
+     "armL": [
+      -28,
+      28
+     ],
+     "armR": [
+      -32,
+      32
+     ],
+     "foreL": [
+      -36,
+      36
+     ],
+     "foreR": [
+      -40,
+      40
+     ],
+     "legL": [
+      -20,
+      20
+     ],
+     "legR": [
+      -20,
+      20
+     ]
+    },
+    "limits_why": "front arms lie against shirt/shorts with no hidden art behind; bigger bends stretch the shirt (verified 28deg test). Big gestures = drawing swap (angry fist) or new separately drawn arm art.",
+    "idle": [
+     [
+      "head",
+      1.2,
+      3.3,
+      0.4
+     ],
+     [
+      "armL",
+      1.5,
+      2.2,
+      0.9
+     ],
+     [
+      "armR",
+      -1.5,
+      2.2,
+      0.9
+     ],
+     [
+      "foreL",
+      2.0,
+      2.2,
+      1.6
+     ],
+     [
+      "foreR",
+      -2.0,
+      2.2,
+      1.6
+     ]
+    ],
+    "joints": {
+     "head": [
+      150,
+      171
+     ],
+     "mouth": [
+      150,
+      238
+     ],
+     "handL": [
+      28,
+      542
+     ],
+     "handR": [
+      274,
+      542
+     ],
+     "pawL": [
+      28,
+      542
+     ],
+     "pawR": [
+      274,
+      542
+     ],
+     "footL": [
+      110,
+      696
+     ],
+     "footR": [
+      204,
+      696
+     ]
+    },
+    "mouth": {
+     "x": 150,
+     "y": 238,
+     "w": 65.3
+    }
+   },
+   "angry": {
+    "source": "expressions/arif-angry.png",
+    "feet": [
+     130,
+     455
+    ],
+    "art_h": 427,
+    "clean": [],
+    "bones": {
+     "body": [
+      null,
+      [
+       128,
+       458
+      ],
+      [
+       128,
+       175
+      ],
+      165,
+      150
+     ],
+     "head": [
+      "body",
+      [
+       128,
+       185
+      ],
+      [
+       128,
+       4
+      ],
+      130,
+      125
+     ],
+     "upper": [
+      "body",
+      [
+       92,
+       215
+      ],
+      [
+       38,
+       250
+      ],
+      32,
+      30
+     ],
+     "fore": [
+      "upper",
+      [
+       38,
+       250
+      ],
+      [
+       42,
+       180
+      ],
+      34,
+      40
+     ]
+    },
+    "idle": [
+     [
+      "head",
+      1.5,
+      1.4,
+      0
+     ]
+    ],
+    "mouth": {
+     "x": 133,
+     "y": 188,
+     "w": 64
+    }
+   },
+   "confused": {
+    "source": "expressions/arif-confused.png",
+    "feet": [
+     110,
+     393
+    ],
+    "art_h": 465,
+    "clean": [],
+    "bones": {
+     "body": [
+      null,
+      [
+       110,
+       397
+      ],
+      [
+       110,
+       185
+      ],
+      140,
+      130
+     ],
+     "head": [
+      "body",
+      [
+       110,
+       195
+      ],
+      [
+       110,
+       6
+      ],
+      125,
+      125
+     ],
+     "hair": [
+      "head",
+      [
+       110,
+       92
+      ],
+      [
+       110,
+       8
+      ],
+      86,
+      78
+     ]
+    },
+    "idle": [
+     [
+      "head",
+      1.0,
+      2.6,
+      0
+     ]
+    ],
+    "mouth": {
+     "x": 96,
+     "y": 153,
+     "w": 52
+    }
+   },
+   "walk-1": {
+    "source": "candidates/poses/arif-walk-1.png",
+    "feet": [
+     180,
+     582
+    ],
+    "art_h": 580,
+    "faces": "right",
+    "bones": {
+     "body": [
+      null,
+      [
+       180,
+       585
+      ],
+      [
+       180,
+       300
+      ],
+      100,
+      100
+     ],
+     "head": [
+      "body",
+      [
+       180,
+       310
+      ],
+      [
+       190,
+       20
+      ],
+      105,
+      105
+     ],
+     "legL": [
+      "body",
+      [
+       128,
+       478
+      ],
+      [
+       58,
+       558
+      ],
+      34,
+      30
+     ],
+     "legR": [
+      "body",
+      [
+       205,
+       478
+      ],
+      [
+       282,
+       558
+      ],
+      34,
+      30
+     ],
+     "armL": [
+      "body",
+      [
+       148,
+       305
+      ],
+      [
+       96,
+       408
+      ],
+      32,
+      26
+     ],
+     "armR": [
+      "body",
+      [
+       214,
+       300
+      ],
+      [
+       298,
+       388
+      ],
+      32,
+      26
+     ],
+     "hair": [
+      "head",
+      [
+       180,
+       112
+      ],
+      [
+       182,
+       14
+      ],
+      88,
+      80
+     ]
+    },
+    "limits": {
+     "legL": [
+      -3,
+      3
+     ],
+     "legR": [
+      -3,
+      3
+     ],
+     "armL": [
+      -8,
+      8
+     ],
+     "armR": [
+      -8,
+      8
+     ]
+    },
+    "mouth": {
+     "x": 245,
+     "y": 188,
+     "w": 46
+    }
+   },
+   "walk-2": {
+    "source": "candidates/poses/arif-walk-2.png",
+    "feet": [
+     180,
+     582
+    ],
+    "art_h": 580,
+    "faces": "right",
+    "bones": {
+     "body": [
+      null,
+      [
+       180,
+       585
+      ],
+      [
+       180,
+       300
+      ],
+      100,
+      100
+     ],
+     "head": [
+      "body",
+      [
+       180,
+       310
+      ],
+      [
+       190,
+       20
+      ],
+      105,
+      105
+     ],
+     "legL": [
+      "body",
+      [
+       128,
+       478
+      ],
+      [
+       58,
+       558
+      ],
+      34,
+      30
+     ],
+     "legR": [
+      "body",
+      [
+       205,
+       478
+      ],
+      [
+       282,
+       558
+      ],
+      34,
+      30
+     ],
+     "armL": [
+      "body",
+      [
+       148,
+       305
+      ],
+      [
+       96,
+       408
+      ],
+      32,
+      26
+     ],
+     "armR": [
+      "body",
+      [
+       214,
+       300
+      ],
+      [
+       298,
+       388
+      ],
+      32,
+      26
+     ],
+     "hair": [
+      "head",
+      [
+       180,
+       112
+      ],
+      [
+       182,
+       14
+      ],
+      88,
+      80
+     ]
+    },
+    "limits": {
+     "legL": [
+      -3,
+      3
+     ],
+     "legR": [
+      -3,
+      3
+     ],
+     "armL": [
+      -8,
+      8
+     ],
+     "armR": [
+      -8,
+      8
+     ]
+    },
+    "mouth": {
+     "x": 245,
+     "y": 188,
+     "w": 46
+    }
+   },
+   "walk-3": {
+    "source": "candidates/poses/arif-walk-3.png",
+    "feet": [
+     180,
+     582
+    ],
+    "art_h": 580,
+    "faces": "right",
+    "bones": {
+     "body": [
+      null,
+      [
+       180,
+       585
+      ],
+      [
+       180,
+       300
+      ],
+      100,
+      100
+     ],
+     "head": [
+      "body",
+      [
+       180,
+       310
+      ],
+      [
+       190,
+       20
+      ],
+      105,
+      105
+     ],
+     "legL": [
+      "body",
+      [
+       145,
+       460
+      ],
+      [
+       92,
+       548
+      ],
+      44,
+      40
+     ],
+     "legR": [
+      "body",
+      [
+       190,
+       460
+      ],
+      [
+       262,
+       552
+      ],
+      44,
+      40
+     ],
+     "armL": [
+      "body",
+      [
+       148,
+       305
+      ],
+      [
+       228,
+       326
+      ],
+      32,
+      26
+     ],
+     "armR": [
+      "body",
+      [
+       214,
+       300
+      ],
+      [
+       86,
+       380
+      ],
+      32,
+      26
+     ],
+     "hair": [
+      "head",
+      [
+       180,
+       112
+      ],
+      [
+       182,
+       14
+      ],
+      88,
+      80
+     ]
+    },
+    "limits": {
+     "legL": [
+      -10,
+      10
+     ],
+     "legR": [
+      -10,
+      10
+     ],
+     "armL": [
+      -12,
+      12
+     ],
+     "armR": [
+      -12,
+      12
+     ]
+    },
+    "pose": {
+     "legR": -8,
+     "legL": 8
+    }
+   },
+   "walk-opp": {
+    "source": "candidates/poses/arif-walk-opp.png",
+    "feet": [
+     180,
+     582
+    ],
+    "art_h": 580,
+    "faces": "right",
+    "bones": {
+     "body": [
+      null,
+      [
+       180,
+       585
+      ],
+      [
+       180,
+       300
+      ],
+      100,
+      100
+     ],
+     "head": [
+      "body",
+      [
+       180,
+       310
+      ],
+      [
+       190,
+       20
+      ],
+      105,
+      105
+     ],
+     "legL": [
+      "body",
+      [
+       148,
+       450
+      ],
+      [
+       60,
+       536
+      ],
+      42,
+      38
+     ],
+     "legR": [
+      "body",
+      [
+       202,
+       448
+      ],
+      [
+       290,
+       536
+      ],
+      42,
+      38
+     ],
+     "armL": [
+      "body",
+      [
+       110,
+       290
+      ],
+      [
+       228,
+       326
+      ],
+      34,
+      28
+     ],
+     "armR": [
+      "body",
+      [
+       220,
+       292
+      ],
+      [
+       86,
+       380
+      ],
+      34,
+      28
+     ],
+     "hair": [
+      "head",
+      [
+       180,
+       112
+      ],
+      [
+       182,
+       14
+      ],
+      88,
+      80
+     ]
+    },
+    "limits": {
+     "legL": [
+      -10,
+      10
+     ],
+     "legR": [
+      -10,
+      10
+     ],
+     "armL": [
+      -12,
+      12
+     ],
+     "armR": [
+      -12,
+      12
+     ]
+    },
+    "pose": {
+     "legR": 8,
+     "legL": -8
+    }
+   },
+   "fall": {
+    "source": "candidates/poses/arif-fall.png",
+    "feet": [
+     110,
+     393
+    ],
+    "art_h": 465,
+    "clean": [],
+    "bones": {
+     "body": [
+      null,
+      [
+       110,
+       397
+      ],
+      [
+       110,
+       185
+      ],
+      140,
+      130
+     ],
+     "head": [
+      "body",
+      [
+       110,
+       195
+      ],
+      [
+       110,
+       6
+      ],
+      125,
+      125
+     ],
+     "hair": [
+      "head",
+      [
+       110,
+       92
+      ],
+      [
+       110,
+       8
+      ],
+      86,
+      78
+     ],
+     "armR": [
+      "body",
+      [
+       172,
+       252
+      ],
+      [
+       192,
+       368
+      ],
+      30,
+      26
+     ]
+    },
+    "idle": [
+     [
+      "head",
+      1.0,
+      2.6,
+      0
+     ]
+    ],
+    "mouth": {
+     "x": 132,
+     "y": 174,
+     "w": 34
+    },
+    "limits": {
+     "armR": [
+      -3,
+      3
+     ]
+    }
+   }
+  },
+  "cycles": {
+   "walk": [
+    "walk-1",
+    "walk-2",
+    "walk-1",
+    "walk-2"
+   ],
+   "run": [
+    "walk-1",
+    "walk-2",
+    "walk-1",
+    "walk-2"
+   ]
+  }
+ }
 }

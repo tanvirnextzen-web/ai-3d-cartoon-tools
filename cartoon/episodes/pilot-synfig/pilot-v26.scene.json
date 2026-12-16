@@ -1,0 +1,2585 @@
+{
+ "name": "pilot-deform-v26",
+ "timeline": "baked-v16",
+ "width": 1280,
+ "height": 720,
+ "fps": 24,
+ "duration": 60,
+ "blend": 0.22,
+ "actors": [
+  {
+   "char": "arif",
+   "x": 430,
+   "y": 650,
+   "height": 460,
+   "z": 1,
+   "face": [
+    {
+     "expr": "blink",
+     "start": 1.3,
+     "end": 1.46
+    },
+    {
+     "expr": "blink",
+     "start": 3.6,
+     "end": 3.76
+    },
+    {
+     "expr": "blink",
+     "start": 5.9,
+     "end": 6.06
+    },
+    {
+     "expr": "blink",
+     "start": 8.2,
+     "end": 8.36
+    },
+    {
+     "expr": "blink",
+     "start": 10.5,
+     "end": 10.66
+    },
+    {
+     "expr": "blink",
+     "start": 12.8,
+     "end": 12.96
+    },
+    {
+     "expr": "blink",
+     "start": 19.7,
+     "end": 19.86
+    },
+    {
+     "expr": "blink",
+     "start": 22.0,
+     "end": 22.16
+    },
+    {
+     "expr": "blink",
+     "start": 24.3,
+     "end": 24.46
+    },
+    {
+     "expr": "blink",
+     "start": 26.6,
+     "end": 26.76
+    },
+    {
+     "expr": "blink",
+     "start": 28.9,
+     "end": 29.06
+    },
+    {
+     "expr": "blink",
+     "start": 31.2,
+     "end": 31.36
+    },
+    {
+     "expr": "blink",
+     "start": 38.1,
+     "end": 38.26
+    },
+    {
+     "expr": "blink",
+     "start": 42.7,
+     "end": 42.86
+    },
+    {
+     "expr": "blink",
+     "start": 45.0,
+     "end": 45.16
+    },
+    {
+     "expr": "blink",
+     "start": 47.3,
+     "end": 47.46
+    },
+    {
+     "expr": "blink",
+     "start": 49.6,
+     "end": 49.76
+    },
+    {
+     "expr": "blink",
+     "start": 51.9,
+     "end": 52.06
+    },
+    {
+     "expr": "blink",
+     "start": 54.2,
+     "end": 54.36
+    },
+    {
+     "expr": "blink",
+     "start": 56.5,
+     "end": 56.66
+    },
+    {
+     "expr": "blink",
+     "start": 58.8,
+     "end": 58.96
+    },
+    {
+     "expr": "neutral",
+     "start": 0.0,
+     "end": 0.35
+    },
+    {
+     "expr": "happy",
+     "start": 0.35,
+     "end": 0.75
+    },
+    {
+     "expr": "talk",
+     "start": 0.75,
+     "end": 1.05
+    },
+    {
+     "expr": "talk2",
+     "start": 1.05,
+     "end": 1.35
+    },
+    {
+     "expr": "talk",
+     "start": 1.35,
+     "end": 1.65
+    },
+    {
+     "expr": "neutral",
+     "start": 1.65,
+     "end": 1.95
+    },
+    {
+     "expr": "talk",
+     "start": 1.95,
+     "end": 2.1
+    },
+    {
+     "expr": "happy",
+     "start": 2.1,
+     "end": 2.4
+    },
+    {
+     "expr": "neutral",
+     "start": 2.4,
+     "end": 3.0
+    },
+    {
+     "expr": "neutral",
+     "start": 3.0,
+     "end": 3.8
+    },
+    {
+     "expr": "neutral",
+     "start": 3.8,
+     "end": 5.05
+    },
+    {
+     "expr": "neutral",
+     "start": 5.05,
+     "end": 5.35
+    },
+    {
+     "expr": "neutral",
+     "start": 5.35,
+     "end": 5.65
+    },
+    {
+     "expr": "neutral",
+     "start": 5.65,
+     "end": 6.0
+    },
+    {
+     "expr": "neutral",
+     "start": 6.0,
+     "end": 6.35
+    },
+    {
+     "expr": "happy",
+     "start": 6.35,
+     "end": 6.75
+    },
+    {
+     "expr": "talk",
+     "start": 6.75,
+     "end": 7.05
+    },
+    {
+     "expr": "talk2",
+     "start": 7.05,
+     "end": 7.35
+    },
+    {
+     "expr": "talk",
+     "start": 7.35,
+     "end": 7.65
+    },
+    {
+     "expr": "neutral",
+     "start": 7.65,
+     "end": 7.95
+    },
+    {
+     "expr": "talk",
+     "start": 7.95,
+     "end": 8.1
+    },
+    {
+     "expr": "happy",
+     "start": 8.1,
+     "end": 8.4
+    },
+    {
+     "expr": "neutral",
+     "start": 8.4,
+     "end": 9.0
+    },
+    {
+     "expr": "neutral",
+     "start": 9.0,
+     "end": 9.35
+    },
+    {
+     "expr": "happy",
+     "start": 9.35,
+     "end": 9.75
+    },
+    {
+     "expr": "talk",
+     "start": 9.75,
+     "end": 10.05
+    },
+    {
+     "expr": "talk2",
+     "start": 10.05,
+     "end": 10.35
+    },
+    {
+     "expr": "talk",
+     "start": 10.35,
+     "end": 10.65
+    },
+    {
+     "expr": "neutral",
+     "start": 10.65,
+     "end": 10.95
+    },
+    {
+     "expr": "talk",
+     "start": 10.95,
+     "end": 11.1
+    },
+    {
+     "expr": "happy",
+     "start": 11.1,
+     "end": 11.4
+    },
+    {
+     "expr": "neutral",
+     "start": 11.4,
+     "end": 12.0
+    },
+    {
+     "expr": "neutral",
+     "start": 12.0,
+     "end": 12.8
+    },
+    {
+     "expr": "neutral",
+     "start": 12.8,
+     "end": 14.05
+    },
+    {
+     "expr": "neutral",
+     "start": 14.05,
+     "end": 14.350000000000001
+    },
+    {
+     "expr": "neutral",
+     "start": 14.350000000000001,
+     "end": 14.65
+    },
+    {
+     "expr": "neutral",
+     "start": 14.65,
+     "end": 15.0
+    },
+    {
+     "expr": "neutral",
+     "start": 15.0,
+     "end": 15.15
+    },
+    {
+     "expr": "shocked",
+     "start": 15.15,
+     "end": 16.75
+    },
+    {
+     "expr": "neutral",
+     "start": 16.75,
+     "end": 17.05
+    },
+    {
+     "expr": "shocked",
+     "start": 17.05,
+     "end": 17.4
+    },
+    {
+     "expr": "neutral",
+     "start": 17.4,
+     "end": 18.0
+    },
+    {
+     "expr": "neutral",
+     "start": 18.0,
+     "end": 18.8
+    },
+    {
+     "expr": "neutral",
+     "start": 18.8,
+     "end": 20.05
+    },
+    {
+     "expr": "neutral",
+     "start": 20.05,
+     "end": 20.35
+    },
+    {
+     "expr": "neutral",
+     "start": 20.35,
+     "end": 20.65
+    },
+    {
+     "expr": "neutral",
+     "start": 20.65,
+     "end": 21.0
+    },
+    {
+     "expr": "neutral",
+     "start": 21.0,
+     "end": 21.35
+    },
+    {
+     "expr": "sad",
+     "start": 21.35,
+     "end": 21.8
+    },
+    {
+     "expr": "neutral",
+     "start": 21.8,
+     "end": 22.1
+    },
+    {
+     "expr": "neutral",
+     "start": 22.1,
+     "end": 22.650000000000002
+    },
+    {
+     "expr": "neutral",
+     "start": 22.650000000000002,
+     "end": 23.4
+    },
+    {
+     "expr": "neutral",
+     "start": 23.4,
+     "end": 24.0
+    },
+    {
+     "expr": "neutral",
+     "start": 24.0,
+     "end": 24.8
+    },
+    {
+     "expr": "neutral",
+     "start": 24.8,
+     "end": 25.25
+    },
+    {
+     "expr": "neutral",
+     "start": 25.25,
+     "end": 25.55
+    },
+    {
+     "expr": "neutral",
+     "start": 25.55,
+     "end": 26.1
+    },
+    {
+     "expr": "neutral",
+     "start": 26.1,
+     "end": 26.65
+    },
+    {
+     "expr": "neutral",
+     "start": 26.65,
+     "end": 27.0
+    },
+    {
+     "expr": "neutral",
+     "start": 27.0,
+     "end": 27.35
+    },
+    {
+     "expr": "laugh",
+     "start": 27.35,
+     "end": 27.75
+    },
+    {
+     "expr": "talk",
+     "start": 27.75,
+     "end": 28.05
+    },
+    {
+     "expr": "talk2",
+     "start": 28.05,
+     "end": 28.35
+    },
+    {
+     "expr": "talk",
+     "start": 28.35,
+     "end": 28.65
+    },
+    {
+     "expr": "neutral",
+     "start": 28.65,
+     "end": 28.95
+    },
+    {
+     "expr": "talk",
+     "start": 28.95,
+     "end": 29.1
+    },
+    {
+     "expr": "laugh",
+     "start": 29.1,
+     "end": 29.4
+    },
+    {
+     "expr": "neutral",
+     "start": 29.4,
+     "end": 30.0
+    },
+    {
+     "expr": "neutral",
+     "start": 30.0,
+     "end": 30.35
+    },
+    {
+     "expr": "sad",
+     "start": 30.35,
+     "end": 30.8
+    },
+    {
+     "expr": "neutral",
+     "start": 30.8,
+     "end": 31.1
+    },
+    {
+     "expr": "neutral",
+     "start": 31.1,
+     "end": 31.650000000000002
+    },
+    {
+     "expr": "neutral",
+     "start": 31.650000000000002,
+     "end": 32.4
+    },
+    {
+     "expr": "neutral",
+     "start": 32.4,
+     "end": 33.0
+    },
+    {
+     "expr": "neutral",
+     "start": 33.0,
+     "end": 33.15
+    },
+    {
+     "expr": "shocked",
+     "start": 33.15,
+     "end": 34.75
+    },
+    {
+     "expr": "neutral",
+     "start": 34.75,
+     "end": 35.05
+    },
+    {
+     "expr": "shocked",
+     "start": 35.05,
+     "end": 35.4
+    },
+    {
+     "expr": "neutral",
+     "start": 35.4,
+     "end": 36.0
+    },
+    {
+     "expr": "neutral",
+     "start": 36.0,
+     "end": 36.8
+    },
+    {
+     "expr": "neutral",
+     "start": 36.8,
+     "end": 38.05
+    },
+    {
+     "expr": "neutral",
+     "start": 38.05,
+     "end": 38.349999999999994
+    },
+    {
+     "expr": "neutral",
+     "start": 38.349999999999994,
+     "end": 38.65
+    },
+    {
+     "expr": "neutral",
+     "start": 38.65,
+     "end": 39.0
+    },
+    {
+     "expr": "neutral",
+     "start": 39.0,
+     "end": 39.15
+    },
+    {
+     "expr": "neutral",
+     "start": 39.15,
+     "end": 40.75
+    },
+    {
+     "expr": "neutral",
+     "start": 40.75,
+     "end": 41.05
+    },
+    {
+     "expr": "neutral",
+     "start": 41.05,
+     "end": 41.4
+    },
+    {
+     "expr": "neutral",
+     "start": 41.4,
+     "end": 42.0
+    },
+    {
+     "expr": "neutral",
+     "start": 42.0,
+     "end": 42.35
+    },
+    {
+     "expr": "happy",
+     "start": 42.35,
+     "end": 42.75
+    },
+    {
+     "expr": "talk",
+     "start": 42.75,
+     "end": 43.05
+    },
+    {
+     "expr": "talk2",
+     "start": 43.05,
+     "end": 43.35
+    },
+    {
+     "expr": "talk",
+     "start": 43.35,
+     "end": 43.65
+    },
+    {
+     "expr": "neutral",
+     "start": 43.65,
+     "end": 43.95
+    },
+    {
+     "expr": "talk",
+     "start": 43.95,
+     "end": 44.1
+    },
+    {
+     "expr": "happy",
+     "start": 44.1,
+     "end": 44.4
+    },
+    {
+     "expr": "neutral",
+     "start": 44.4,
+     "end": 45.0
+    },
+    {
+     "expr": "neutral",
+     "start": 45.0,
+     "end": 45.8
+    },
+    {
+     "expr": "neutral",
+     "start": 45.8,
+     "end": 47.05
+    },
+    {
+     "expr": "neutral",
+     "start": 47.05,
+     "end": 47.349999999999994
+    },
+    {
+     "expr": "neutral",
+     "start": 47.349999999999994,
+     "end": 47.65
+    },
+    {
+     "expr": "neutral",
+     "start": 47.65,
+     "end": 48.0
+    },
+    {
+     "expr": "neutral",
+     "start": 48.0,
+     "end": 48.35
+    },
+    {
+     "expr": "happy",
+     "start": 48.35,
+     "end": 48.75
+    },
+    {
+     "expr": "talk",
+     "start": 48.75,
+     "end": 49.05
+    },
+    {
+     "expr": "talk2",
+     "start": 49.05,
+     "end": 49.35
+    },
+    {
+     "expr": "talk",
+     "start": 49.35,
+     "end": 49.65
+    },
+    {
+     "expr": "neutral",
+     "start": 49.65,
+     "end": 49.95
+    },
+    {
+     "expr": "talk",
+     "start": 49.95,
+     "end": 50.1
+    },
+    {
+     "expr": "happy",
+     "start": 50.1,
+     "end": 50.4
+    },
+    {
+     "expr": "neutral",
+     "start": 50.4,
+     "end": 51.0
+    },
+    {
+     "expr": "neutral",
+     "start": 51.0,
+     "end": 51.35
+    },
+    {
+     "expr": "happy",
+     "start": 51.35,
+     "end": 51.75
+    },
+    {
+     "expr": "talk",
+     "start": 51.75,
+     "end": 52.05
+    },
+    {
+     "expr": "talk2",
+     "start": 52.05,
+     "end": 52.35
+    },
+    {
+     "expr": "talk",
+     "start": 52.35,
+     "end": 52.65
+    },
+    {
+     "expr": "neutral",
+     "start": 52.65,
+     "end": 52.95
+    },
+    {
+     "expr": "talk",
+     "start": 52.95,
+     "end": 53.1
+    },
+    {
+     "expr": "happy",
+     "start": 53.1,
+     "end": 53.4
+    },
+    {
+     "expr": "neutral",
+     "start": 53.4,
+     "end": 54.0
+    },
+    {
+     "expr": "neutral",
+     "start": 54.0,
+     "end": 54.35
+    },
+    {
+     "expr": "happy",
+     "start": 54.35,
+     "end": 54.75
+    },
+    {
+     "expr": "talk",
+     "start": 54.75,
+     "end": 55.05
+    },
+    {
+     "expr": "talk2",
+     "start": 55.05,
+     "end": 55.35
+    },
+    {
+     "expr": "talk",
+     "start": 55.35,
+     "end": 55.65
+    },
+    {
+     "expr": "neutral",
+     "start": 55.65,
+     "end": 55.95
+    },
+    {
+     "expr": "talk",
+     "start": 55.95,
+     "end": 56.1
+    },
+    {
+     "expr": "happy",
+     "start": 56.1,
+     "end": 56.4
+    },
+    {
+     "expr": "neutral",
+     "start": 56.4,
+     "end": 57.0
+    },
+    {
+     "expr": "neutral",
+     "start": 57.0,
+     "end": 57.8
+    },
+    {
+     "expr": "neutral",
+     "start": 57.8,
+     "end": 59.05
+    },
+    {
+     "expr": "neutral",
+     "start": 59.05,
+     "end": 59.349999999999994
+    },
+    {
+     "expr": "neutral",
+     "start": 59.349999999999994,
+     "end": 59.65
+    },
+    {
+     "expr": "neutral",
+     "start": 59.65,
+     "end": 60.0
+    }
+   ],
+   "look_target": {
+    "actor": 1
+   },
+   "speaking": [
+    [
+     0.0,
+     2.4
+    ],
+    [
+     6.0,
+     8.4
+    ],
+    [
+     9.0,
+     11.4
+    ],
+    [
+     15.0,
+     17.4
+    ],
+    [
+     21.0,
+     23.4
+    ],
+    [
+     27.0,
+     29.4
+    ],
+    [
+     30.0,
+     32.4
+    ],
+    [
+     33.0,
+     35.4
+    ],
+    [
+     42.0,
+     44.4
+    ],
+    [
+     48.0,
+     50.4
+    ],
+    [
+     51.0,
+     53.4
+    ],
+    [
+     54.0,
+     56.4
+    ]
+   ],
+   "head_turn": [
+    [
+     0,
+     0.68
+    ],
+    [
+     9,
+     0.78
+    ],
+    [
+     12,
+     0.68
+    ],
+    [
+     39,
+     -0.3
+    ],
+    [
+     42,
+     0.68
+    ],
+    [
+     57,
+     0.2
+    ],
+    [
+     60,
+     0.0
+    ]
+   ],
+   "segments": [
+    {
+     "motion": "wave",
+     "start": 0.0,
+     "end": 3.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.0,
+     "dx_to": 0.0
+    },
+    {
+     "motion": "talk_excited",
+     "start": 3.0,
+     "end": 6.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.0,
+     "dx_to": 0.0
+    },
+    {
+     "motion": "point",
+     "start": 6.0,
+     "end": 8.66,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.0,
+     "dx_to": 0.0
+    },
+    {
+     "motion": "walk",
+     "start": 8.66,
+     "end": 12.0,
+     "params": {
+      "intensity": 0.92,
+      "travel": 0.087,
+      "stride": 46
+     },
+     "dx_from": 0.0,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "crouch",
+     "start": 12.0,
+     "end": 15.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "catch",
+     "start": 15.0,
+     "end": 18.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "hold_stone",
+     "start": 18.0,
+     "end": 21.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "hold_stone",
+     "start": 21.0,
+     "end": 24.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "shake_head",
+     "start": 24.0,
+     "end": 27.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "talk_excited",
+     "start": 27.0,
+     "end": 30.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "shrug",
+     "start": 30.0,
+     "end": 33.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "talk_excited",
+     "start": 33.0,
+     "end": 36.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "dance",
+     "start": 36.0,
+     "end": 39.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "fall",
+     "start": 39.0,
+     "end": 42.0,
+     "params": {
+      "intensity": 0.92,
+      "dir": -1,
+      "duration": 2.6
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "throw",
+     "start": 42.0,
+     "end": 45.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "clap",
+     "start": 45.0,
+     "end": 48.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "wave",
+     "start": 48.0,
+     "end": 51.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "wave",
+     "start": 51.0,
+     "end": 54.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "talk",
+     "start": 54.0,
+     "end": 57.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    },
+    {
+     "motion": "idle",
+     "start": 57.0,
+     "end": 60.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.326,
+     "dx_to": 0.326
+    }
+   ]
+  },
+  {
+   "char": "puchu",
+   "x": 830,
+   "y": 655,
+   "height": 300,
+   "z": 0,
+   "mirror": true,
+   "look_target": {
+    "actor": 0
+   },
+   "speaking": [
+    [
+     3.0,
+     5.4
+    ],
+    [
+     12.0,
+     14.4
+    ],
+    [
+     18.0,
+     20.4
+    ],
+    [
+     24.0,
+     26.4
+    ],
+    [
+     36.0,
+     38.4
+    ],
+    [
+     45.0,
+     47.4
+    ],
+    [
+     57.0,
+     59.4
+    ]
+   ],
+   "face": [
+    {
+     "expr": "blink",
+     "start": 2.75,
+     "end": 2.91
+    },
+    {
+     "expr": "blink",
+     "start": 5.05,
+     "end": 5.21
+    },
+    {
+     "expr": "blink",
+     "start": 7.35,
+     "end": 7.51
+    },
+    {
+     "expr": "blink",
+     "start": 9.65,
+     "end": 9.81
+    },
+    {
+     "expr": "blink",
+     "start": 11.95,
+     "end": 12.11
+    },
+    {
+     "expr": "blink",
+     "start": 14.25,
+     "end": 14.41
+    },
+    {
+     "expr": "blink",
+     "start": 18.85,
+     "end": 19.01
+    },
+    {
+     "expr": "blink",
+     "start": 21.15,
+     "end": 21.31
+    },
+    {
+     "expr": "blink",
+     "start": 23.45,
+     "end": 23.61
+    },
+    {
+     "expr": "blink",
+     "start": 25.75,
+     "end": 25.91
+    },
+    {
+     "expr": "blink",
+     "start": 28.05,
+     "end": 28.21
+    },
+    {
+     "expr": "blink",
+     "start": 30.35,
+     "end": 30.51
+    },
+    {
+     "expr": "blink",
+     "start": 32.65,
+     "end": 32.81
+    },
+    {
+     "expr": "blink",
+     "start": 37.25,
+     "end": 37.41
+    },
+    {
+     "expr": "blink",
+     "start": 44.15,
+     "end": 44.31
+    },
+    {
+     "expr": "blink",
+     "start": 46.45,
+     "end": 46.61
+    },
+    {
+     "expr": "blink",
+     "start": 48.75,
+     "end": 48.91
+    },
+    {
+     "expr": "blink",
+     "start": 51.05,
+     "end": 51.21
+    },
+    {
+     "expr": "blink",
+     "start": 53.35,
+     "end": 53.51
+    },
+    {
+     "expr": "blink",
+     "start": 55.65,
+     "end": 55.81
+    },
+    {
+     "expr": "neutral",
+     "start": 0.0,
+     "end": 1.1
+    },
+    {
+     "expr": "neutral",
+     "start": 1.1,
+     "end": 2.1
+    },
+    {
+     "expr": "neutral",
+     "start": 2.1,
+     "end": 2.4
+    },
+    {
+     "expr": "neutral",
+     "start": 2.4,
+     "end": 2.65
+    },
+    {
+     "expr": "neutral",
+     "start": 2.65,
+     "end": 3.0
+    },
+    {
+     "expr": "neutral",
+     "start": 3.0,
+     "end": 4.1
+    },
+    {
+     "expr": "neutral",
+     "start": 4.1,
+     "end": 4.5
+    },
+    {
+     "expr": "neutral",
+     "start": 4.5,
+     "end": 4.8
+    },
+    {
+     "expr": "talk2",
+     "start": 4.8,
+     "end": 5.1
+    },
+    {
+     "expr": "talk",
+     "start": 5.1,
+     "end": 5.1
+    },
+    {
+     "expr": "neutral",
+     "start": 5.1,
+     "end": 5.4
+    },
+    {
+     "expr": "neutral",
+     "start": 5.4,
+     "end": 6.0
+    },
+    {
+     "expr": "neutral",
+     "start": 6.0,
+     "end": 7.1
+    },
+    {
+     "expr": "neutral",
+     "start": 7.1,
+     "end": 8.1
+    },
+    {
+     "expr": "neutral",
+     "start": 8.1,
+     "end": 8.4
+    },
+    {
+     "expr": "neutral",
+     "start": 8.4,
+     "end": 8.65
+    },
+    {
+     "expr": "neutral",
+     "start": 8.65,
+     "end": 9.0
+    },
+    {
+     "expr": "neutral",
+     "start": 9.0,
+     "end": 9.8
+    },
+    {
+     "expr": "neutral",
+     "start": 9.8,
+     "end": 10.8
+    },
+    {
+     "expr": "neutral",
+     "start": 10.8,
+     "end": 11.100000000000001
+    },
+    {
+     "expr": "neutral",
+     "start": 11.100000000000001,
+     "end": 11.65
+    },
+    {
+     "expr": "neutral",
+     "start": 11.65,
+     "end": 12.0
+    },
+    {
+     "expr": "neutral",
+     "start": 12.0,
+     "end": 12.35
+    },
+    {
+     "expr": "happy",
+     "start": 12.35,
+     "end": 12.75
+    },
+    {
+     "expr": "talk",
+     "start": 12.75,
+     "end": 13.05
+    },
+    {
+     "expr": "talk2",
+     "start": 13.05,
+     "end": 13.35
+    },
+    {
+     "expr": "talk",
+     "start": 13.35,
+     "end": 13.65
+    },
+    {
+     "expr": "neutral",
+     "start": 13.65,
+     "end": 13.95
+    },
+    {
+     "expr": "talk",
+     "start": 13.95,
+     "end": 14.1
+    },
+    {
+     "expr": "happy",
+     "start": 14.1,
+     "end": 14.4
+    },
+    {
+     "expr": "neutral",
+     "start": 14.4,
+     "end": 15.0
+    },
+    {
+     "expr": "neutral",
+     "start": 15.0,
+     "end": 15.15
+    },
+    {
+     "expr": "neutral",
+     "start": 15.15,
+     "end": 16.75
+    },
+    {
+     "expr": "neutral",
+     "start": 16.75,
+     "end": 17.05
+    },
+    {
+     "expr": "neutral",
+     "start": 17.05,
+     "end": 17.6
+    },
+    {
+     "expr": "neutral",
+     "start": 17.6,
+     "end": 17.65
+    },
+    {
+     "expr": "neutral",
+     "start": 17.65,
+     "end": 18.0
+    },
+    {
+     "expr": "neutral",
+     "start": 18.0,
+     "end": 18.35
+    },
+    {
+     "expr": "laugh",
+     "start": 18.35,
+     "end": 18.75
+    },
+    {
+     "expr": "talk",
+     "start": 18.75,
+     "end": 19.05
+    },
+    {
+     "expr": "talk2",
+     "start": 19.05,
+     "end": 19.35
+    },
+    {
+     "expr": "talk",
+     "start": 19.35,
+     "end": 19.65
+    },
+    {
+     "expr": "neutral",
+     "start": 19.65,
+     "end": 19.95
+    },
+    {
+     "expr": "talk",
+     "start": 19.95,
+     "end": 20.1
+    },
+    {
+     "expr": "laugh",
+     "start": 20.1,
+     "end": 20.4
+    },
+    {
+     "expr": "neutral",
+     "start": 20.4,
+     "end": 21.0
+    },
+    {
+     "expr": "neutral",
+     "start": 21.0,
+     "end": 21.8
+    },
+    {
+     "expr": "neutral",
+     "start": 21.8,
+     "end": 22.8
+    },
+    {
+     "expr": "neutral",
+     "start": 22.8,
+     "end": 23.1
+    },
+    {
+     "expr": "neutral",
+     "start": 23.1,
+     "end": 23.65
+    },
+    {
+     "expr": "neutral",
+     "start": 23.65,
+     "end": 24.0
+    },
+    {
+     "expr": "neutral",
+     "start": 24.0,
+     "end": 24.35
+    },
+    {
+     "expr": "sad",
+     "start": 24.35,
+     "end": 24.8
+    },
+    {
+     "expr": "neutral",
+     "start": 24.8,
+     "end": 25.1
+    },
+    {
+     "expr": "neutral",
+     "start": 25.1,
+     "end": 25.650000000000002
+    },
+    {
+     "expr": "neutral",
+     "start": 25.650000000000002,
+     "end": 26.4
+    },
+    {
+     "expr": "neutral",
+     "start": 26.4,
+     "end": 27.0
+    },
+    {
+     "expr": "neutral",
+     "start": 27.0,
+     "end": 27.8
+    },
+    {
+     "expr": "neutral",
+     "start": 27.8,
+     "end": 28.8
+    },
+    {
+     "expr": "neutral",
+     "start": 28.8,
+     "end": 29.1
+    },
+    {
+     "expr": "neutral",
+     "start": 29.1,
+     "end": 29.65
+    },
+    {
+     "expr": "neutral",
+     "start": 29.65,
+     "end": 30.0
+    },
+    {
+     "expr": "neutral",
+     "start": 30.0,
+     "end": 30.8
+    },
+    {
+     "expr": "neutral",
+     "start": 30.8,
+     "end": 31.25
+    },
+    {
+     "expr": "neutral",
+     "start": 31.25,
+     "end": 31.55
+    },
+    {
+     "expr": "neutral",
+     "start": 31.55,
+     "end": 32.1
+    },
+    {
+     "expr": "neutral",
+     "start": 32.1,
+     "end": 32.65
+    },
+    {
+     "expr": "neutral",
+     "start": 32.65,
+     "end": 33.0
+    },
+    {
+     "expr": "neutral",
+     "start": 33.0,
+     "end": 33.15
+    },
+    {
+     "expr": "sleep",
+     "start": 33.15,
+     "end": 34.15
+    },
+    {
+     "expr": "neutral",
+     "start": 34.15,
+     "end": 34.449999999999996
+    },
+    {
+     "expr": "sleep",
+     "start": 34.449999999999996,
+     "end": 35.0
+    },
+    {
+     "expr": "sleep",
+     "start": 35.0,
+     "end": 36.0
+    },
+    {
+     "expr": "neutral",
+     "start": 36.0,
+     "end": 36.35
+    },
+    {
+     "expr": "laugh",
+     "start": 36.35,
+     "end": 36.75
+    },
+    {
+     "expr": "talk",
+     "start": 36.75,
+     "end": 37.05
+    },
+    {
+     "expr": "talk2",
+     "start": 37.05,
+     "end": 37.35
+    },
+    {
+     "expr": "talk",
+     "start": 37.35,
+     "end": 37.65
+    },
+    {
+     "expr": "neutral",
+     "start": 37.65,
+     "end": 37.95
+    },
+    {
+     "expr": "talk",
+     "start": 37.95,
+     "end": 38.1
+    },
+    {
+     "expr": "laugh",
+     "start": 38.1,
+     "end": 38.4
+    },
+    {
+     "expr": "neutral",
+     "start": 38.4,
+     "end": 39.0
+    },
+    {
+     "expr": "neutral",
+     "start": 39.0,
+     "end": 39.15
+    },
+    {
+     "expr": "neutral",
+     "start": 39.15,
+     "end": 40.75
+    },
+    {
+     "expr": "neutral",
+     "start": 40.75,
+     "end": 41.05
+    },
+    {
+     "expr": "neutral",
+     "start": 41.05,
+     "end": 41.6
+    },
+    {
+     "expr": "neutral",
+     "start": 41.6,
+     "end": 41.65
+    },
+    {
+     "expr": "neutral",
+     "start": 41.65,
+     "end": 42.0
+    },
+    {
+     "expr": "neutral",
+     "start": 42.0,
+     "end": 42.8
+    },
+    {
+     "expr": "neutral",
+     "start": 42.8,
+     "end": 43.8
+    },
+    {
+     "expr": "neutral",
+     "start": 43.8,
+     "end": 44.099999999999994
+    },
+    {
+     "expr": "neutral",
+     "start": 44.099999999999994,
+     "end": 44.65
+    },
+    {
+     "expr": "neutral",
+     "start": 44.65,
+     "end": 45.0
+    },
+    {
+     "expr": "neutral",
+     "start": 45.0,
+     "end": 45.35
+    },
+    {
+     "expr": "laugh",
+     "start": 45.35,
+     "end": 45.75
+    },
+    {
+     "expr": "talk",
+     "start": 45.75,
+     "end": 46.05
+    },
+    {
+     "expr": "talk2",
+     "start": 46.05,
+     "end": 46.35
+    },
+    {
+     "expr": "talk",
+     "start": 46.35,
+     "end": 46.65
+    },
+    {
+     "expr": "neutral",
+     "start": 46.65,
+     "end": 46.95
+    },
+    {
+     "expr": "talk",
+     "start": 46.95,
+     "end": 47.1
+    },
+    {
+     "expr": "laugh",
+     "start": 47.1,
+     "end": 47.4
+    },
+    {
+     "expr": "neutral",
+     "start": 47.4,
+     "end": 48.0
+    },
+    {
+     "expr": "neutral",
+     "start": 48.0,
+     "end": 48.8
+    },
+    {
+     "expr": "neutral",
+     "start": 48.8,
+     "end": 49.8
+    },
+    {
+     "expr": "neutral",
+     "start": 49.8,
+     "end": 50.099999999999994
+    },
+    {
+     "expr": "neutral",
+     "start": 50.099999999999994,
+     "end": 50.65
+    },
+    {
+     "expr": "neutral",
+     "start": 50.65,
+     "end": 51.0
+    },
+    {
+     "expr": "neutral",
+     "start": 51.0,
+     "end": 51.8
+    },
+    {
+     "expr": "neutral",
+     "start": 51.8,
+     "end": 52.8
+    },
+    {
+     "expr": "neutral",
+     "start": 52.8,
+     "end": 53.099999999999994
+    },
+    {
+     "expr": "neutral",
+     "start": 53.099999999999994,
+     "end": 53.65
+    },
+    {
+     "expr": "neutral",
+     "start": 53.65,
+     "end": 54.0
+    },
+    {
+     "expr": "neutral",
+     "start": 54.0,
+     "end": 54.8
+    },
+    {
+     "expr": "neutral",
+     "start": 54.8,
+     "end": 55.8
+    },
+    {
+     "expr": "neutral",
+     "start": 55.8,
+     "end": 56.099999999999994
+    },
+    {
+     "expr": "neutral",
+     "start": 56.099999999999994,
+     "end": 56.65
+    },
+    {
+     "expr": "neutral",
+     "start": 56.65,
+     "end": 57.0
+    },
+    {
+     "expr": "neutral",
+     "start": 57.0,
+     "end": 57.15
+    },
+    {
+     "expr": "sleep",
+     "start": 57.15,
+     "end": 58.15
+    },
+    {
+     "expr": "neutral",
+     "start": 58.15,
+     "end": 58.449999999999996
+    },
+    {
+     "expr": "sleep",
+     "start": 58.449999999999996,
+     "end": 59.0
+    },
+    {
+     "expr": "sleep",
+     "start": 59.0,
+     "end": 59.4
+    }
+   ],
+   "head_turn": [
+    [
+     0,
+     -0.68
+    ],
+    [
+     9,
+     -0.78
+    ],
+    [
+     12,
+     -0.68
+    ],
+    [
+     36,
+     0.3
+    ],
+    [
+     39,
+     -0.68
+    ],
+    [
+     57,
+     -0.2
+    ],
+    [
+     60,
+     0.0
+    ]
+   ],
+   "segments": [
+    {
+     "motion": "idle",
+     "start": 0.0,
+     "end": 3.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.0,
+     "dx_to": 0.0
+    },
+    {
+     "motion": "think",
+     "start": 3.0,
+     "end": 6.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.0,
+     "dx_to": 0.0
+    },
+    {
+     "motion": "sneak",
+     "start": 6.0,
+     "end": 8.66,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.0,
+     "dx_to": 0.0
+    },
+    {
+     "motion": "run",
+     "start": 8.66,
+     "end": 12.0,
+     "params": {
+      "intensity": 0.92,
+      "travel": 0.067,
+      "stride": 58
+     },
+     "dx_from": 0.0,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "hop",
+     "start": 12.0,
+     "end": 15.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "startle",
+     "start": 15.0,
+     "end": 18.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "clap",
+     "start": 18.0,
+     "end": 21.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "nod",
+     "start": 21.0,
+     "end": 24.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "bow",
+     "start": 24.0,
+     "end": 27.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "laugh",
+     "start": 27.0,
+     "end": 30.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "angry",
+     "start": 30.0,
+     "end": 33.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "sleep",
+     "start": 33.0,
+     "end": 36.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "spin",
+     "start": 36.0,
+     "end": 39.0,
+     "params": {
+      "intensity": 0.92,
+      "dir": -1
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "sit",
+     "start": 39.0,
+     "end": 42.0,
+     "params": {
+      "intensity": 0.92,
+      "duration": 4.5
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "kick",
+     "start": 42.0,
+     "end": 45.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "dance",
+     "start": 45.0,
+     "end": 48.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "clap",
+     "start": 48.0,
+     "end": 51.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "hop",
+     "start": 51.0,
+     "end": 54.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "laugh",
+     "start": 54.0,
+     "end": 57.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    },
+    {
+     "motion": "sleep",
+     "start": 57.0,
+     "end": 60.0,
+     "params": {
+      "intensity": 0.92
+     },
+     "dx_from": 0.55,
+     "dx_to": 0.55
+    }
+   ]
+  }
+ ],
+ "props": [
+  {
+   "file": "assets-library/props/prop-contact-shadow.png",
+   "desc": "shadow-arif",
+   "x": 430,
+   "y": 656,
+   "w": 300,
+   "h": 54,
+   "z": -1,
+   "follow_actor": 0
+  },
+  {
+   "file": "assets-library/props/prop-contact-shadow.png",
+   "desc": "shadow-puchu",
+   "x": 830,
+   "y": 660,
+   "w": 240,
+   "h": 44,
+   "z": -1,
+   "follow_actor": 1
+  },
+  {
+   "file": "assets-library/props/prop-contact-shadow.png",
+   "desc": "shadow-stone",
+   "x": 640,
+   "y": 656,
+   "w": 96,
+   "h": 22,
+   "z": -1,
+   "follow_prop": 3,
+   "ground": 656
+  },
+  {
+   "file": "assets-library/props/prop-stone.png",
+   "desc": "stone",
+   "x": 640,
+   "y": 640,
+   "w": 74,
+   "h": 56,
+   "z": 5,
+   "visible": [
+    15.55,
+    60.0
+   ],
+   "parabolic": true,
+   "lifecycle": [
+    [
+     0,
+     "hidden"
+    ],
+    [
+     15.55,
+     "trajectory"
+    ],
+    [
+     17.55,
+     "attached"
+    ],
+    [
+     21.55,
+     "trajectory"
+    ],
+    [
+     24.4,
+     "resting"
+    ]
+   ],
+   "path": [
+    [
+     15.55,
+     -70,
+     644
+    ],
+    [
+     16.05,
+     180,
+     644
+    ],
+    [
+     16.45,
+     410,
+     643
+    ],
+    [
+     16.8,
+     600,
+     642
+    ],
+    [
+     17.15,
+     742,
+     566
+    ],
+    [
+     17.55,
+     772,
+     522
+    ],
+    [
+     21.55,
+     775,
+     517
+    ],
+    [
+     21.85,
+     800,
+     560
+    ],
+    [
+     22.15,
+     825,
+     620
+    ],
+    [
+     22.45,
+     845,
+     648
+    ],
+    [
+     22.7,
+     858,
+     620
+    ],
+    [
+     22.95,
+     868,
+     648
+    ],
+    [
+     23.7,
+     872,
+     648
+    ],
+    [
+     24.4,
+     872,
+     648
+    ]
+   ],
+   "spin": [
+    [
+     15.55,
+     0
+    ],
+    [
+     17.55,
+     -70
+    ],
+    [
+     21.55,
+     -70
+    ],
+    [
+     22.7,
+     160
+    ],
+    [
+     23.7,
+     300
+    ],
+    [
+     24.4,
+     330
+    ]
+   ],
+   "attach": {
+    "actor": 0,
+    "joint": "handR",
+    "dx": -12,
+    "dy": -20,
+    "from": 17.55,
+    "to": 21.55
+   }
+  },
+  {
+   "file": "assets-library/props/prop-contact-shadow.png",
+   "desc": "shadow-jar",
+   "x": 1080,
+   "y": 660,
+   "w": 150,
+   "h": 28,
+   "z": -1,
+   "follow_prop": 5,
+   "ground": 660
+  },
+  {
+   "file": "assets-library/props/prop-biscuit-jar.png",
+   "desc": "biscuit-jar",
+   "x": 1082,
+   "y": 637,
+   "w": 104,
+   "h": 150,
+   "z": 5,
+   "visible": [
+    26.3,
+    60.0
+   ],
+   "lifecycle": [
+    [
+     0,
+     "hidden"
+    ],
+    [
+     26.3,
+     "trajectory"
+    ],
+    [
+     27.5,
+     "resting"
+    ]
+   ],
+   "path": [
+    [
+     26.3,
+     1370,
+     640
+    ],
+    [
+     26.55,
+     1265,
+     640
+    ],
+    [
+     26.7,
+     1206,
+     636
+    ],
+    [
+     26.82,
+     1158,
+     638
+    ],
+    [
+     26.92,
+     1112,
+     641
+    ],
+    [
+     27.0,
+     1082,
+     643
+    ],
+    [
+     27.17,
+     1074,
+     640
+    ],
+    [
+     27.33,
+     1084,
+     637
+    ],
+    [
+     27.5,
+     1082,
+     637
+    ],
+    [
+     39.0,
+     1082,
+     637
+    ],
+    [
+     39.4,
+     1086,
+     638
+    ],
+    [
+     39.8,
+     1082,
+     637
+    ],
+    [
+     60.0,
+     1082,
+     637
+    ]
+   ],
+   "spin": [
+    [
+     26.3,
+     -6
+    ],
+    [
+     26.5,
+     -6
+    ],
+    [
+     26.75,
+     -4
+    ],
+    [
+     27.0,
+     3
+    ],
+    [
+     27.17,
+     -2
+    ],
+    [
+     27.33,
+     1
+    ],
+    [
+     27.5,
+     0
+    ],
+    [
+     39.0,
+     0
+    ],
+    [
+     39.4,
+     2
+    ],
+    [
+     39.8,
+     0
+    ],
+    [
+     60.0,
+     0
+    ]
+   ]
+  },
+  {
+   "file": "assets-library/props/prop-contact-shadow.png",
+   "desc": "shadow-ball",
+   "x": 770,
+   "y": 660,
+   "w": 92,
+   "h": 22,
+   "z": -1,
+   "follow_prop": 7,
+   "ground": 660
+  },
+  {
+   "file": "assets-library/props/prop-red-ball.png",
+   "desc": "red-ball",
+   "x": 985,
+   "y": 648,
+   "w": 64,
+   "h": 64,
+   "z": 5,
+   "visible": [
+    38.2,
+    60.0
+   ],
+   "lifecycle": [
+    [
+     0,
+     "hidden"
+    ],
+    [
+     38.2,
+     "trajectory"
+    ],
+    [
+     42.55,
+     "resting"
+    ]
+   ],
+   "parabolic": true,
+   "path": [
+    [
+     38.2,
+     1420,
+     600
+    ],
+    [
+     38.6,
+     1340,
+     648
+    ],
+    [
+     39.0,
+     1260,
+     648
+    ],
+    [
+     39.35,
+     1180,
+     505
+    ],
+    [
+     39.7,
+     1085,
+     470
+    ],
+    [
+     40.0,
+     950,
+     648
+    ],
+    [
+     40.45,
+     880,
+     585
+    ],
+    [
+     41.0,
+     815,
+     648
+    ],
+    [
+     41.45,
+     775,
+     612
+    ],
+    [
+     41.85,
+     745,
+     648
+    ],
+    [
+     42.55,
+     730,
+     648
+    ],
+    [
+     44.4,
+     730,
+     648
+    ],
+    [
+     48.0,
+     730,
+     648
+    ],
+    [
+     52.0,
+     730,
+     648
+    ],
+    [
+     60.0,
+     730,
+     648
+    ]
+   ],
+   "spin": [
+    [
+     38.6,
+     0
+    ],
+    [
+     42.55,
+     -360
+    ],
+    [
+     43.5,
+     -80
+    ],
+    [
+     44.95,
+     60
+    ],
+    [
+     45.8,
+     110
+    ],
+    [
+     60.0,
+     110
+    ]
+   ]
+  },
+  {
+   "file": "assets-library/props/prop-contact-shadow.png",
+   "desc": "shadow-handL",
+   "x": 340,
+   "y": 662,
+   "w": 150,
+   "h": 34,
+   "z": -1,
+   "visible": [
+    40.1,
+    42.1
+   ],
+   "follow_joint": {
+    "actor": 0,
+    "joint": "handL",
+    "ground": 662
+   }
+  },
+  {
+   "file": "assets-library/props/prop-contact-shadow.png",
+   "desc": "shadow-handR",
+   "x": 560,
+   "y": 662,
+   "w": 150,
+   "h": 34,
+   "z": -1,
+   "visible": [
+    40.1,
+    42.1
+   ],
+   "follow_joint": {
+    "actor": 0,
+    "joint": "handR",
+    "ground": 662
+   }
+  }
+ ],
+ "rig": "deform",
+ "background": "assets-library/backgrounds/bg-uthan-new.png",
+ "light": "left"
+}

@@ -1,77 +1,77 @@
 {
-  "_note": "Fractions of characters/<char>-front.png (trimmed PNG). Place mouth sprite centered at (mx,my), width = mw * charWidth. Blink PNG is full front-pose size: overlay at 0,0 at same size as front pose. Source: FACE in episodes/yt02-hater-panch/v3/remotion/src/Yt02V3.tsx.",
-  "shapes": {
-    "A": "closed smile",
-    "B": "slight open",
-    "C": "open, teeth+tongue",
-    "D": "wide open shout/laugh",
-    "E": "round O (ooh/shock)",
-    "X": "teeth grimace (effort/angry)"
+ "_note": "Fractions of characters/<char>-front.png (trimmed PNG). Place mouth sprite centered at (mx,my), width = mw * charWidth. Blink PNG is full front-pose size: overlay at 0,0 at same size as front pose. Source: FACE in episodes/yt02-hater-panch/v3/remotion/src/Yt02V3.tsx.",
+ "shapes": {
+  "A": "closed smile",
+  "B": "slight open",
+  "C": "open, teeth+tongue",
+  "D": "wide open shout/laugh",
+  "E": "round O (ooh/shock)",
+  "X": "teeth grimace (effort/angry)"
+ },
+ "characters": {
+  "arif": {
+   "front_png": "characters/arif-front.png",
+   "front_size": [
+    297,
+    697
+   ],
+   "mx": 0.5050505050505051,
+   "my": 0.34146341463414637,
+   "mw": 0.22,
+   "eye_y": 0.255,
+   "eye_x": [
+    0.425,
+    0.575
+   ],
+   "skin": "#f2b183"
   },
-  "characters": {
-    "arif": {
-      "front_png": "characters/arif-front.png",
-      "front_size": [
-        297,
-        697
-      ],
-      "mx": 0.5,
-      "my": 0.33,
-      "mw": 0.16,
-      "eye_y": 0.255,
-      "eye_x": [
-        0.425,
-        0.575
-      ],
-      "skin": "#f2b183"
-    },
-    "puchu": {
-      "front_png": "characters/puchu-front.png",
-      "front_size": [
-        367,
-        590
-      ],
-      "mx": 0.5,
-      "my": 0.4,
-      "mw": 0.14,
-      "eye_y": 0.3,
-      "eye_x": [
-        0.4,
-        0.6
-      ],
-      "skin": "#f7c873"
-    },
-    "rasel": {
-      "front_png": "characters/rasel-front.png",
-      "front_size": [
-        308,
-        685
-      ],
-      "mx": 0.5,
-      "my": 0.3,
-      "mw": 0.15,
-      "eye_y": 0.235,
-      "eye_x": [
-        0.43,
-        0.57
-      ],
-      "skin": "#eaa06f"
-    },
-    "karim-chacha": {
-      "front_png": "characters/karim-chacha-front.png",
-      "front_size": [
-        382,
-        745
-      ],
-      "mx": 0.5,
-      "my": 0.235,
-      "mw": 0.13,
-      "eye_y": 0.185,
-      "eye_x": [
-        0.44,
-        0.56
-      ],
-      "skin": "#d98e5f"
-    }
+  "puchu": {
+   "front_png": "characters/puchu-front.png",
+   "front_size": [
+    367,
+    590
+   ],
+   "mx": 0.5,
+   "my": 0.43,
+   "mw": 0.2,
+   "eye_y": 0.3,
+   "eye_x": [
+    0.4,
+    0.6
+   ],
+   "skin": "#f7c873"
+  },
+  "rasel": {
+   "front_png": "characters/rasel-front.png",
+   "front_size": [
+    308,
+    685
+   ],
+   "mx": 0.5,
+   "my": 0.3,
+   "mw": 0.15,
+   "eye_y": 0.235,
+   "eye_x": [
+    0.43,
+    0.57
+   ],
+   "skin": "#eaa06f"
+  },
+  "karim-chacha": {
+   "front_png": "characters/karim-chacha-front.png",
+   "front_size": [
+    382,
+    745
+   ],
+   "mx": 0.5,
+   "my": 0.235,
+   "mw": 0.13,
+   "eye_y": 0.185,
+   "eye_x": [
+    0.44,
+    0.56
+   ],
+   "skin": "#d98e5f"
   }
+ }
 }

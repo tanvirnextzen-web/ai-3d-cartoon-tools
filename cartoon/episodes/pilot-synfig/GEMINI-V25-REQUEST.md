@@ -1,0 +1,2 @@
+# Gemini V25 request (target 100)
+Visual only, every frame detail, do not PASS unverified. You sample at 1fps: check specifically that run/walk poses ALTERNATE at each sampled second 9s/10s/11s (Arif walk-3/walk-1/walk-3, Puchu move-3/move-2/move-1) — not frozen/same pose. Fall 40s vs 41s must differ (settle), hem/shorts clean no fin/warp. Ball: bounces over jar, never on jar/Puchu chest, ground at 40/41/42s, rests open ground. Also lips/mouth center, listener closed, eyes/eyebrows/legs/shoes/arms/background. Score breakdown vs v24.
