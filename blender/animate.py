@@ -399,10 +399,11 @@ def gesture_pose(a, kind, t, t0, t1, g):
             rot(f'forearm_{side}', 0, 0, side_out(side, 15 + 25 * osc) / RAD)
             rot('head', 0, 0, 8)
         else:
-            leg = 'FR' if side == 'R' else 'FL'
-            rot(f'leg_{leg}', -110, 0, 25 * osc * (1 if side == 'R' else -1))
-            rot(f'shin_{leg}', -25)
-            rot('body', -7, 3)
+            leg, zs = ('FR', 1) if side == 'R' else ('FL', -1)
+            # paw up and out beside the cheek (clear of the big head), as in render_test
+            rot(f'leg_{leg}', -20, 0, zs * (130 + 14 * osc))
+            rot(f'shin_{leg}', -35 - 12 * osc)
+            rot('body', -5, 3, -4 * zs)
             rot('head', 0, 0, 9)
     elif kind == 'point':
         if biped:

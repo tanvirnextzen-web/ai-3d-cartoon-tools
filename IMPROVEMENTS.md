@@ -42,3 +42,19 @@ The 2D pipeline's lessons are in `cartoon/IMPROVEMENTS.md`.
   mouths are written into the timeline warnings, so QC names them.
 - **Pilot length:** with estimated durations the Reel is about 46 s. Measure it with real
   voice WAVs before trimming or adding beats.
+
+## 2026-12-17: first Kaggle render (Puchu second pass and 5 s clip)
+- **Look:** cute and reads as Puchu (orange tabby, white chest, green eyes, outline). The
+  expressions read well.
+- **Closed eyes on a protruding eyeball look like puffed-up domes.** A cartoon blink needs a
+  lid seam with a dark lash line. Two lids (the upper comes down, the lower comes up) meet
+  below the centre. Remove the shine from the lid material.
+- **Spherical eyes stick out past the muzzle in profile.** Model them as spheres (so lid and
+  iris rotation stays exact), then flatten with a parent bone's constant scale. The child
+  rotation happens before the scale, so iris and lids stay on the flattened eye.
+- **A quadruped "hi" wave must go up and OUT** (beside the cheek): Puchu's big head blocks
+  any paw raised straight forward, which also reads as a chest-level paw.
+- **Walk-in clips:** start wide and truck with the character, so frame 1 isn't empty.
+- **Kaggle T4 rendered on llvmpipe (CPU, about 25 s/frame).** The container has CUDA but no
+  NVIDIA GL/EGL libraries. Check the renderer name in every speed report; a time measured
+  on llvmpipe is not a GPU time.

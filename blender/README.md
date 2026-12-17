@@ -51,7 +51,7 @@ Outputs go to `renders/`, which is gitignored. PNG and MP4 are never committed.
 - `mouth_A` … `mouth_H`: Rhubarb lip-sync shapes. X (rest) = all zero.
 - `look_x`, `look_z`: −1..1 eye direction
 
-Bones: `root, body, head, ear_L/R, eye_L/R, lid_L/R, tail_1..4, leg_FL/FR/BL/BR, shin_*`.
+Bones: `root, body, head, ear_L/R, eyeS_L/R` (constant depth scale, don't key), `eye_L/R, lid_L/R, lidlo_L/R, tail_1..4, leg_FL/FR/BL/BR, shin_*`.
 Every bone's local X = world X at rest, so `rotation_euler.x` is a side-view
 pitch (+ = leg swings backwards). See `render_test.animate()` for the conventions.
 All drivers are simple expressions, so they work headless without Python auto-run.
@@ -60,8 +60,17 @@ All drivers are simple expressions, so they work headless without Python auto-ru
 Verified means a render was checked by eye. Everything else is code only: py_compile passed,
 plus pure-Python smoke tests of the timeline and subtitles.
 - 1.2 common.py: **verified.** Test frame rendered on the laptop, before the code-only rule.
-- 1.3 puchu_model.py: first pass **verified rendering**. Second-pass fixes are **coded, not rendered.**
-- 1.4 render_test.py: **coded, not rendered.**
+- 1.3 puchu_model.py: second pass **rendered on Kaggle** (2026-12-17, commit 527b393, tag
+  `puchu-v1`): cute, reads as Puchu; this is the fallback version. Third pass **coded, not rendered**:
+  - blink no longer puffy: lower lid rises to meet the upper lid, with a dark lash line on the seam;
+    no shine on the lids;
+  - eyes flattened front-to-back (eyeS bones, depth 0.70) so they no longer stick out in side view;
+  - wider ground (no horizon step in back and 3/4 views).
+- 1.4 render_test.py: **rendered on Kaggle**, but on the CPU (llvmpipe, about 25 s/frame), not the T4.
+  Fixes are **coded, not rendered**: the camera starts wider and trucks with Puchu (he's in frame
+  from frame 1), then pushes in at the turn. The wave paw now rises beside the cheek instead of
+  stopping at the chest. The Kaggle setup now installs NVIDIA EGL, and the test script reports
+  which renderer it used.
 - 1.1 kaggle/setup_blender.sh (+ Node, Bangla font) and kaggle/run_all_tests.sh: **coded, not run on Kaggle.**
 - 2.1 cast (rigkit, cast/, cast_sheet.py): **coded, never rendered.** Every character is a draft
   until Tanvir approves its sheet.

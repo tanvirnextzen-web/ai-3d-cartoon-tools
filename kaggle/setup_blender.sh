@@ -60,6 +60,46 @@ if ! command -v node >/dev/null 2>&1 || [ "$(node -p 'process.versions.node.spli
 fi
 node --version
 
+# NVIDIA OpenGL/EGL for Eevee. Kaggle mounts only the CUDA part of the driver, so
+# Blender finds Mesa's EGL and renders on the CPU ("llvmpipe", ~25 s/frame). Extract
+# the GL/EGL user-space libraries of the EXACT running driver version from NVIDIA's
+# official installer (no kernel module, nothing else installed) and register the
+# EGL vendor file. Non-fatal: if anything fails, rendering still works on llvmpipe.
+nvidia_egl() {
+  command -v nvidia-smi >/dev/null 2>&1 || { echo "no nvidia-smi: CPU session, skip"; return 0; }
+  local DRV GL=/opt/nvidia-gl RUN X
+  DRV="$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -n1 | tr -d ' ')"
+  echo "driver $DRV"
+  if ! ldconfig -p | grep -q 'libEGL_nvidia.so.0'; then
+    RUN="NVIDIA-Linux-x86_64-${DRV}.run"
+    curl -fsSL -o "$WORK/$RUN" "https://us.download.nvidia.com/tesla/${DRV}/${RUN}" \
+      || curl -fsSL -o "$WORK/$RUN" "https://us.download.nvidia.com/XFree86/Linux-x86_64/${DRV}/${RUN}" \
+      || { echo "driver $DRV installer not found on download.nvidia.com"; return 1; }
+    sh "$WORK/$RUN" --check || return 1           # installer's own integrity check
+    (cd "$WORK" && sh "$RUN" -x >/dev/null) || return 1
+    X="$WORK/NVIDIA-Linux-x86_64-${DRV}"
+    mkdir -p "$GL"
+    for l in libEGL_nvidia libGLESv2_nvidia libGLESv1_CM_nvidia libGLX_nvidia libnvidia-eglcore \
+             libnvidia-glcore libnvidia-glsi libnvidia-tls libnvidia-gpucomp libnvidia-glvkspirv; do
+      [ -f "$X/$l.so.$DRV" ] && cp "$X/$l.so.$DRV" "$GL/"
+    done
+    ln -sf "libEGL_nvidia.so.$DRV" "$GL/libEGL_nvidia.so.0"
+    ln -sf "libGLESv2_nvidia.so.$DRV" "$GL/libGLESv2_nvidia.so.2"
+    ln -sf "libGLESv1_CM_nvidia.so.$DRV" "$GL/libGLESv1_CM_nvidia.so.1"
+    ln -sf "libGLX_nvidia.so.$DRV" "$GL/libGLX_nvidia.so.0"
+    echo "$GL" > /etc/ld.so.conf.d/zz-nvidia-gl.conf
+    ldconfig
+    rm -rf "$X" "$WORK/$RUN"
+  fi
+  mkdir -p /usr/share/glvnd/egl_vendor.d
+  [ -f /usr/share/glvnd/egl_vendor.d/10_nvidia.json ] || \
+    printf '{"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_nvidia.so.0"}}\n' \
+      > /usr/share/glvnd/egl_vendor.d/10_nvidia.json
+  ldconfig -p | grep -q 'libEGL_nvidia.so.0' && echo "NVIDIA EGL ready"
+}
+echo "== NVIDIA EGL for Eevee =="
+nvidia_egl || echo "WARN: NVIDIA EGL setup failed; Eevee will render on the CPU (llvmpipe)"
+
 rm -rf "$WORK"
 ln -sf "$DEST/blender" /usr/local/bin/blender 2>/dev/null || true
 

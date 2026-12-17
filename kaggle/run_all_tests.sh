@@ -50,7 +50,7 @@ stage() {
   local log="$OUT/logs/$name.log" t0=$SECONDS rc res
   echo "== [$name] $(date -u +%H:%M:%S) =="
   "$@" > "$log" 2>&1; rc=$?
-  if [ $rc -eq 0 ] && { [ -z "$expect" ] || [ -s "$expect" ]; }; then res=PASS; else res=FAIL; FAILS+=("$name"); fi
+  if [ $rc -eq 0 ] && { [ -z "$expect" ] || [ -s "$expect" ]; }; then res=PASS; else res=FAIL; [[ $name == gl_* ]] || FAILS+=("$name"); fi
   echo "| $name | $res | $((SECONDS - t0)) | ${expect#$OUT/} (exit $rc) |" >> "$SUM"
   echo "   -> $res (exit $rc, $((SECONDS - t0)) s)"
   if [ $res = FAIL ]; then
@@ -60,17 +60,40 @@ stage() {
   fi
 }
 
-# --- 1. GL context: plain background, else xvfb. A wrapper keeps the choice for every stage.
+# --- 1. GL context. Try, in order: NVIDIA EGL (GPU), default EGL, xvfb (always CPU).
+# The first that renders AND is not llvmpipe wins; else the first that renders at all.
+# A wrapper script keeps the choice for every later stage.
 BL=/usr/local/bin/blender-run
 BARGS=(-b --factory-startup --offline-mode --python-exit-code 1)
+NV_JSON=/usr/share/glvnd/egl_vendor.d/10_nvidia.json
+wrap() { printf '#!/usr/bin/env bash\n%bexec %s"%s" "$@"\n' "$1" "$2" "$BL_REAL" > "$BL"; chmod +x "$BL"; }
+renderer() { grep -o 'gpu=.*  engine' "$OUT/logs/$1.log" 2>/dev/null | sed 's/gpu=//; s/  engine//' | tail -n1; }
 if want gl || [ ! -x "$BL" ]; then
-  printf '#!/usr/bin/env bash\nexec "%s" "$@"\n' "$BL_REAL" > "$BL"; chmod +x "$BL"
-  stage gl_plain "$OUT/test_frame.png" "$BL" "${BARGS[@]}" -P blender/common.py -- --out "$OUT/test_frame.png"
-  if [ ! -s "$OUT/test_frame.png" ]; then
-    printf '#!/usr/bin/env bash\nexec xvfb-run -a -s "-screen 0 1920x1920x24" "%s" "$@"\n' "$BL_REAL" > "$BL"; chmod +x "$BL"
-    stage gl_xvfb "$OUT/test_frame.png" "$BL" "${BARGS[@]}" -P blender/common.py -- --out "$OUT/test_frame.png"
-  fi
-  echo "- blender wrapper: \`$(tail -n1 "$BL")\`" >> "$OUT/env.md"
+  CHOSEN=""; FALLBACK=""
+  for mode in gl_nvidia gl_default gl_xvfb; do
+    case $mode in
+      gl_nvidia) [ -f "$NV_JSON" ] || continue
+                 wrap "export __EGL_VENDOR_LIBRARY_FILENAMES=$NV_JSON\n" "" ;;
+      gl_default) wrap "" "" ;;
+      gl_xvfb)   wrap "" 'xvfb-run -a -s "-screen 0 1920x1920x24" ' ;;
+    esac
+    rm -f "$OUT/test_frame.png"
+    stage "$mode" "$OUT/test_frame.png" "$BL" "${BARGS[@]}" -P blender/common.py -- --out "$OUT/test_frame.png"
+    R="$(renderer "$mode")"
+    echo "   renderer: ${R:-?}"
+    [ -s "$OUT/test_frame.png" ] || continue
+    [ -z "$FALLBACK" ] && FALLBACK="$mode" && cp "$BL" "$BL.fallback"
+    if ! echo "$R" | grep -qi 'llvmpipe\|softpipe\|swrast'; then CHOSEN="$mode"; break; fi
+  done
+  if [ -z "$CHOSEN" ] && [ -n "$FALLBACK" ]; then cp "$BL.fallback" "$BL"; CHOSEN="$FALLBACK (CPU)"; fi
+  [ -z "$CHOSEN" ] && FAILS+=("gl(no mode rendered)")
+  R="$(renderer "${CHOSEN%% *}")"
+  {
+    echo "- blender wrapper: $CHOSEN"
+    echo "- **renderer: ${R:-unknown}**"
+    echo "$R" | grep -qi 'llvmpipe\|softpipe\|swrast' && \
+      echo "- **WARNING: Eevee is on the CPU (software GL), not the T4.** Times are not GPU times. Send logs/gl_*.log."
+  } >> "$SUM.head"
 fi
 
 # --- 2. Puchu approval stills (1.3) and the 5 s clip + sec/frame report (1.4)
@@ -116,6 +139,7 @@ fi
 
 # --- 7. Report + backup zip (raw frames left out: they are rebuildable and large)
 {
+  [ -f "$SUM.head" ] && { echo; echo "## GL / renderer"; cat "$SUM.head"; rm -f "$SUM.head"; }
   echo
   if [ ${#FAILS[@]} -eq 0 ]; then echo "**All stages PASS.** Still look at every sheet/video by eye; PASS only means the file was made."
   else echo "**FAILED: ${FAILS[*]}**. See ERRORS.md and logs/<stage>.log. Send them to the coding agent."; fi
