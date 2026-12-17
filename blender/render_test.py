@@ -162,7 +162,10 @@ def animate(rig):
                  loc=(0.0, bob + 0.01 * wave_on, 0.0))
 
         # ---- head: counter-bob, leads the turn, cute tilt while waving -------
-        lead = math.radians(-38) * pulse(t, 1.95, 2.62, rise=0.18)
+        # cartoon "cheat": while walking in profile the head is turned ~22 deg towards
+        # the camera so the face reads (pure profile hides it behind the big head)
+        cheat = math.radians(-22) * (1.0 - ramp(t, 1.9, 2.6))
+        lead = cheat + math.radians(-38) * pulse(t, 1.95, 2.62, rise=0.18)
         tilt = math.radians(9) * ramp(t, 2.85, 3.2) * (1 - ramp(t, 4.6, 4.95))
         nod = math.radians(-2.5) * s * math.cos(2 * phase) - math.radians(4) * ramp(t, 2.5, 2.8)
         key_bone(pb['head'], f, rot=(nod, lead, tilt))
@@ -182,9 +185,9 @@ def animate(rig):
             key_bone(pb[f'tail_{k + 1}'], f, rot=(lift_t, 0.0, sway))
 
         # ---- face: eyes lead the turn, blink, happy ---------------------------
-        look_x = -0.8 * pulse(t, 1.98, 2.50, rise=0.10)
+        look_x = -0.8 * pulse(t, 1.98, 2.50, rise=0.10) - 0.25 * (1.0 - ramp(t, 1.9, 2.4))
         key_prop(rig, 'look_x', look_x, f)
-        key_prop(rig, 'look_z', 0.15 * ramp(t, 2.5, 2.8), f)
+        key_prop(rig, 'look_z', 0.0, f)   # eye contact with the camera (0.15 looked over it)
         blink = max(pulse(t, 2.62, 2.80, rise=0.07), pulse(t, 4.80, 4.96, rise=0.06),
                     pulse(t, 0.90, 1.05, rise=0.06))
         key_prop(rig, 'blink', blink, f)
