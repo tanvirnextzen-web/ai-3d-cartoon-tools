@@ -91,7 +91,7 @@ def main():
     ap.add_argument('--font', default='Noto Sans Bengali' if os.name != 'nt' else 'Nirmala UI')
     ap.add_argument('--skip-render', action='store_true', help='stop after timeline + subtitles (dry run)')
     ap.add_argument('--style', choices=('toon', 'soft'), default=None,
-                    help='render look: toon (approved cel + ink) or soft (smooth film look); default toon')
+                    help='render look: soft (smooth film look, default) or toon (cel + ink lines)')
     ap.add_argument('--version', help='resume an existing version folder instead of a new one')
     ap.add_argument('--promote', help='mark build/vNNN as best (fallback) and exit')
     a = ap.parse_args()

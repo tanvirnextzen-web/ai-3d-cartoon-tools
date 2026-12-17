@@ -59,24 +59,39 @@ $B -b ... -P blender/cast_sheet.py          -- --who arif --out renders/cast_v2
 - drives the face shape keys from the rig controls;
 - rotates the eyeballs for looking.
 
-## Two looks: `toon` (default, approved) and `soft` (smooth film look, experiment)
-Add `--style soft` after `--` on any Blender command, or set `CARTOON_STYLE=soft`
-(`make_episode_3d.py --style soft`, `STYLE=soft bash kaggle/run_all_tests.sh`).
+## Two looks: `soft` (default since 2026-12-17) and `toon` (option)
+Tanvir approved `soft` as the default for new work (UPGRADE-SOFT.md). Add `--style toon`
+after `--` on any Blender command, or set `CARTOON_STYLE=toon`
+(`make_episode_3d.py --style toon`, `STYLE=toon bash kaggle/run_all_tests.sh`) for the old look.
 
-| | toon | soft |
+| | soft | toon |
 |---|---|---|
-| Shading | 2 cel bands + highlight | Principled: soft light, AgX, screen-space GI |
-| Fur | flat colour | velvet sheen + slight subsurface (warm edges) |
-| Eyes | flat | glossy coat |
-| Outline | ink hull | none |
-| Markings | crisp edges | blended edges |
-| Light | sharp sun | wide soft sun + fill + warm rim from behind |
+| Shading | Principled: soft light, AgX Punchy, screen-space GI | 2 cel bands + highlight |
+| Fur | velvet sheen, slight subsurface, fuzz bump, patchy colour, +20% saturation | flat colour |
+| Hair / cloth | strand bands / weave bump | flat colour |
+| Eyes, nose | glossy coat | flat |
+| Outline | none | ink hull |
+| Light | warm wide sun + cool fill + warm rim | sharp sun + fill |
+| Sky, depth | sky gradient, mist-pass fog on distant scenery | flat sky |
+| Grade | warm highlights, teal shadows (compositor) | none |
+| Set | textured grass, dirt, wood grain, tin, bamboo, stone; faint sun shafts | flat colours |
 
-The soft look changes only how surfaces are lit. The models are still built from separate
-parts, so the joints (head on body, legs) show more without outlines. A truly smooth
-film character needs one continuous sculpted mesh with skinning, and fur for the fuzzy
-edge. That is a separate, bigger step. Use a different `--out` folder for each look, and
-keep the toon version as the fallback.
+Geometry upgrades from UPGRADE-SOFT.md apply to both looks:
+- **Arif** (`'detail': True` in `cast/specs.py`; outfit stays as on the locked sheet):
+  bigger head and eyes, chubby cheeks, curly clump hair with a warm highlight, ribbed collar,
+  real short sleeves and shorts legs with hems, pocket seams, cloth folds, hands with
+  fingers, sneakers with sole, toe cap and laces, thicker limbs, nose bridge, inner ears.
+  Other humans get the same by adding `'detail': True` once Tanvir approves Arif.
+- **Puchu**: flatter cheek tufts (no bump in profile). Soft only: deeper orange, bigger
+  muzzle, glossy pink nose, thinner and lighter whiskers.
+- **Set**: lumpy many-clump trees, bushes with flowers, grass tufts, flowers, pebbles and
+  dry leaves, clay pots, a distant tree line.
+- **Sheets** frame the character bigger; **animation** adds idle head drift and a chin lift
+  on open vowels while talking.
+
+Fallback for everything before this upgrade: git tag `cast-v0` (Puchu also `puchu-v1`).
+The models are still built from separate parts, not one sculpted mesh; hand-made models
+(MODEL-SPEC.md) are the route to a fully continuous film character.
 
 ## Puchu rig controls (custom properties on the `Puchu` armature, keyframe these)
 - `happy`, `sad`, `scared`, `surprised`: 0..1 (face shape keys, eyelids, ears)

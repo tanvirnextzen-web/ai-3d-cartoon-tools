@@ -8,15 +8,20 @@ what he names, and keep the approved version as fallback.
 """
 
 ARIF = {   # 9yo boy, curly hair, coral tee + yellow stripe, navy shorts, navy sneakers
-    'name': 'Arif', 'label_bn': 'আরিফ', 'voice': 'Puck',
-    'skin': '#f6c08e', 'hair': '#2b1a12', 'hair_style': 'curly',
-    'eye_in': '#9a6a3e', 'eye_out': '#2e170a',
-    'head_r': (0.25, 0.23, 0.26), 'thigh': 0.24, 'shin': 0.24, 'torso': 0.36,
+    # 2026-12-17 UPGRADE-SOFT P1 (identity/outfit unchanged, Tanvir chose the locked
+    # sheet over a hoodie redesign): bigger head + glossy eyes, chubby cheeks, curly
+    # clump hair with warm highlight, collar/sleeve/shorts hems, pocket seams, cloth
+    # folds, fingers, sneakers with sole + laces, thicker limbs ('detail').
+    # Fallback = the pre-upgrade version: git tag cast-v0.
+    'name': 'Arif', 'label_bn': 'আরিফ', 'voice': 'Puck', 'detail': True,
+    'skin': '#f6c08e', 'hair': '#2b1a12', 'hair_hi': '#6e4630', 'hair_style': 'curly',
+    'eye_in': '#9a6a3e', 'eye_out': '#2e170a', 'eye_r': 0.066, 'eye_sep': 0.095,
+    'head_r': (0.27, 0.25, 0.28), 'cheeks': 0.07, 'thigh': 0.24, 'shin': 0.24, 'torso': 0.36,
     'hip_w': 0.085, 'shoulder_w': 0.19, 'torso_r': (0.165, 0.12),
-    'arm_upper': 0.19, 'arm_lower': 0.18,
+    'arm_upper': 0.19, 'arm_lower': 0.18, 'arm_r': 0.050, 'leg_r': 0.066, 'neck_r': 0.050,
     'top': {'color': '#ff7a58', 'stripe': '#ffd968', 'stripe_at': 0.55, 'sleeve': 'short'},
     'bottom': {'type': 'shorts', 'color': '#2a4a7d'},
-    'shoes': {'color': '#2c4f8c', 'sole': '#ffffff'},
+    'shoes': {'color': '#2c4f8c', 'sole': '#ffffff', 'type': 'sneaker'},
     'gait_T': 0.9, 'gait_A': 24.0,
 }
 

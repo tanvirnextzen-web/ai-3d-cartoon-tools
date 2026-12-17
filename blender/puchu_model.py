@@ -45,6 +45,11 @@ PAL = {
     'mouth': '#5c1a28', 'tongue': '#ff7f9b', 'brow': '#b4561c', 'pad': '#f49ab4',
     'whisker': '#ffffff',
 }
+SOFT = C.STYLE == 'soft'
+if SOFT:   # UPGRADE-SOFT P2: deeper, saturated orange (the first soft render was pale)
+    PAL.update({'fur': '#f28a22', 'stripe': '#c2530a', 'nose': '#f06c93', 'whisker': '#fff6ea'})
+MUZZLE_R = (0.088, 0.062, 0.067) if SOFT else (0.078, 0.055, 0.060)
+WHISKER_R = 0.0034 if SOFT else 0.0055
 
 HEAD_C = Vector((0.0, -0.30, 0.86))
 HEAD_R = Vector((0.38, 0.335, 0.345))
@@ -294,14 +299,16 @@ def build_head(M):
     C.point_attr_from(head, 'blush', blush)
     C.add_outline(head, 0.012)
 
-    # cheek fur tufts (two spikes a side, like the 2D sheet)
+    # cheek fur tufts (two spikes a side, like the 2D sheet). Flat front-to-back and
+    # rooted inside the head, so the side profile shows no round bump (UPGRADE-SOFT P2)
     bm = bmesh.new()
     for sx in (1, -1):
-        for z0, dz, ln in ((0.80, -0.10, 0.11), (0.71, -0.20, 0.09)):
-            base = Vector((sx * 0.34, HEAD_C.y - 0.05, z0))
+        for z0, dz, ln in ((0.80, -0.10, 0.13), (0.71, -0.20, 0.11)):
+            base = Vector((sx * 0.31, HEAD_C.y - 0.05, z0))
             d = Vector((sx * 1.0, -0.15, dz)).normalized()
             pts = [base, base + d * ln * 0.5, base + d * ln]
-            tb, _ = C.tube_bm(pts, lambda t: 0.055 * (1 - t) + 0.006, segments=16, cap_rings=3)
+            tb, _ = C.tube_bm(pts, lambda t: 0.048 * (1 - t) + 0.005, segments=16, cap_rings=3)
+            C.transform_bm(tb, lambda co, b=base: Vector((co.x, b.y + (co.y - b.y) * 0.45, co.z)))
             merge(bm, tb)
     tufts = C.bm_object(bm, 'Puchu_cheeks')
     mats(tufts, M['fur_plain'])
@@ -313,8 +320,8 @@ def build_muzzle(M):
     bm = bmesh.new()
     for sx in (1, -1):
         frame = surface_frame(sx * 0.060, 0.748, out=0.030)
-        merge(bm, C.ellipsoid_bm((0.078, 0.055, 0.060), subdiv=4), 0, frame)
-    nose_frame = surface_frame(0.0, 0.800, out=0.062)
+        merge(bm, C.ellipsoid_bm(MUZZLE_R, subdiv=4), 0, frame)
+    nose_frame = surface_frame(0.0, 0.800, out=0.069 if SOFT else 0.062)   # sits on the bigger muzzle
 
     def nose_shape(n):
         return Vector((n.x * (0.55 + 0.45 * (n.z + 1) / 2), n.y, n.z))
@@ -333,7 +340,7 @@ def build_whiskers(M):
             end = start + Vector((sx * 0.26, -0.02, dz * 1.5))
             mid = (start + end) / 2 + Vector((0, 0, curve))
             pts = C.smooth_path([start, mid, end], samples=12)
-            tb, _ = C.tube_bm(pts, lambda t: 0.0055 * (1 - 0.6 * t), segments=8, cap_rings=2)
+            tb, _ = C.tube_bm(pts, lambda t: WHISKER_R * (1 - 0.6 * t), segments=8, cap_rings=2)
             merge(bm, tb)
     wh = C.bm_object(bm, 'Puchu_whiskers')
     mats(wh, M['whisker'])

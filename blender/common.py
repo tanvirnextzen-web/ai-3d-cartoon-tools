@@ -29,13 +29,14 @@ INK = '#2a1a1f'           # outline colour used by the 2D model sheets
 
 
 def _pick_style():
-    """'toon' (cel bands + ink outline, the approved look) or 'soft' (smooth,
-    feature-film style: soft light, sheen fur, glossy eyes, no outline).
-    Chosen by `-- --style soft` on the Blender command line or CARTOON_STYLE=soft."""
+    """'soft' (smooth, feature-film style: soft light, sheen fur, glossy eyes, no
+    outline, textures, colour grade; the default for new work since 2026-12-17,
+    UPGRADE-SOFT.md) or 'toon' (cel bands + ink outline, kept as an option).
+    Chosen by `-- --style toon` on the Blender command line or CARTOON_STYLE=toon."""
     a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     st = a[a.index('--style') + 1] if '--style' in a and a.index('--style') + 1 < len(a) else None
-    st = (st or os.environ.get('CARTOON_STYLE') or 'toon').strip().lower()
-    return st if st in ('toon', 'soft') else 'toon'
+    st = (st or os.environ.get('CARTOON_STYLE') or 'soft').strip().lower()
+    return st if st in ('toon', 'soft') else 'soft'
 
 
 STYLE = _pick_style()
@@ -116,15 +117,24 @@ def setup_render(width=VERTICAL[0], height=VERTICAL[1], fps=FPS, samples=16, per
                    use_shadow_jitter_viewport=False)
         try:
             scene.view_settings.view_transform = 'AgX'
-            scene.view_settings.look = 'AgX - Medium High Contrast'
+            # 'Punchy' keeps the palette saturated (Medium High Contrast washed the
+            # orange fur out in the first soft test render)
+            scene.view_settings.look = 'AgX - Punchy'
         except TypeError:
-            pass
+            try:
+                scene.view_settings.look = 'AgX - Medium High Contrast'
+            except TypeError:
+                pass
     return scene
 
 
-def setup_world(bg='#cfe8f5', ambient=0.35):
-    """Camera rays see `bg`; lighting only gets a dim `ambient` share of it."""
-    if STYLE == 'soft':
+def setup_world(bg='#cfe8f5', ambient=0.35, sky_top=None, fog=0.45, fog_start=9.0, fog_depth=45.0):
+    """Camera rays see `bg`; lighting only gets a dim `ambient` share of it.
+    Soft style: the camera sees a sky gradient (`bg` at the horizon -> `sky_top`
+    overhead), distant scenery fades into the horizon colour (mist-pass fog, `fog`
+    = max strength) and the frame gets a warm-highlight / teal-shadow grade."""
+    soft = STYLE == 'soft'
+    if soft:
         ambient = max(ambient, 0.55)   # soft look: more sky bounce in the shadows
     scene = bpy.context.scene
     world = bpy.data.worlds.new('World')
@@ -136,6 +146,18 @@ def setup_world(bg='#cfe8f5', ambient=0.35):
     path = nt.nodes.new('ShaderNodeLightPath')
     cam_bg = nt.nodes.new('ShaderNodeBackground')
     cam_bg.inputs['Color'].default_value = rgba(bg)
+    if soft:
+        top = sky_top or _sky_top_for(bg)
+        coord = nt.nodes.new('ShaderNodeTexCoord')
+        sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+        nt.links.new(coord.outputs['Generated'], sep.inputs[0])   # world: view direction
+        rng = nt.nodes.new('ShaderNodeMapRange')
+        rng.interpolation_type = 'SMOOTHSTEP'
+        rng.inputs['From Min'].default_value = 0.0
+        rng.inputs['From Max'].default_value = 0.55
+        nt.links.new(sep.outputs['Z'], rng.inputs['Value'])
+        nt.links.new(_mix(nt.nodes, nt.links, rng.outputs[0], rgba(bg), rgba(top)),
+                     cam_bg.inputs['Color'])
     amb_bg = nt.nodes.new('ShaderNodeBackground')
     amb_bg.inputs['Color'].default_value = rgba(bg)
     amb_bg.inputs['Strength'].default_value = ambient
@@ -144,7 +166,62 @@ def setup_world(bg='#cfe8f5', ambient=0.35):
     nt.links.new(amb_bg.outputs[0], mix.inputs[1])
     nt.links.new(cam_bg.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs['Surface'])
+    if soft:
+        _soft_grade(scene, world, bg, fog, fog_start, fog_depth)
     return world
+
+
+def _sky_top_for(bg):
+    """A deeper, more saturated blue for the zenith than the horizon colour."""
+    h = bg.lstrip('#')
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return '#%02x%02x%02x' % (int(r * 0.55), int(g * 0.78), min(255, int(b * 1.0)))
+
+
+def _soft_grade(scene, world, fog_hex, fog, fog_start, fog_depth):
+    """Compositor: depth fog from the mist pass, then a gentle colour grade (lift ->
+    teal in the shadows, gain -> warm in the highlights). Skipped with a warning
+    where this Blender's compositor API differs (it changed in Blender 5)."""
+    try:
+        ms = world.mist_settings
+        ms.start, ms.depth, ms.falloff = fog_start, fog_depth, 'LINEAR'
+        bpy.context.view_layer.use_pass_mist = True
+        scene.use_nodes = True
+        tree = scene.node_tree
+        tree.nodes.clear()
+        rl = tree.nodes.new('CompositorNodeRLayers')
+        comp = tree.nodes.new('CompositorNodeComposite')
+        amt = tree.nodes.new('CompositorNodeMath')
+        amt.operation = 'MULTIPLY'
+        amt.use_clamp = True
+        tree.links.new(rl.outputs['Mist'], amt.inputs[0])
+        amt.inputs[1].default_value = fog
+        fogmix = tree.nodes.new('CompositorNodeMixRGB')
+        fogmix.blend_type = 'MIX'
+        tree.links.new(amt.outputs[0], fogmix.inputs[0])
+        tree.links.new(rl.outputs['Image'], fogmix.inputs[1])
+        fogmix.inputs[2].default_value = rgba(fog_hex)
+        tree.links.new(fogmix.outputs[0], comp.inputs['Image'])   # fog works even if grade fails
+    except (AttributeError, KeyError, RuntimeError, TypeError) as e:   # Blender 5 API
+        print(f'[common] fog + colour grade skipped: {e}')
+        try:
+            scene.use_nodes = False        # never leave a half-built compositor (black frames)
+        except (AttributeError, TypeError):
+            pass
+        return
+    try:
+        cb = tree.nodes.new('CompositorNodeColorBalance')
+        cb.correction_method = 'LIFT_GAMMA_GAIN'
+        lift, gain = (0.975, 1.0, 1.03), (1.045, 1.01, 0.955)
+        if hasattr(cb, 'lift'):
+            cb.lift, cb.gain = lift, gain
+        else:                              # newer Blender: values are node inputs
+            _set_inputs(cb, Lift=lift + (1.0,), Gain=gain + (1.0,))
+        img_in = cb.inputs.get('Image') or cb.inputs[1]
+        tree.links.new(fogmix.outputs[0], img_in)
+        tree.links.new(cb.outputs[0], comp.inputs['Image'])
+    except (AttributeError, KeyError, RuntimeError, TypeError, IndexError) as e:
+        print(f'[common] colour grade skipped (fog kept): {e}')
 
 
 def look_rotation(direction, track='-Z', up='Y'):
@@ -186,9 +263,9 @@ def add_lights(key_strength=2.2, fill_strength=0.45):
     light from behind that makes the fur sheen glow along the silhouette."""
     if STYLE == 'soft':
         key = add_sun('Key', (0.55, 0.75, -0.75), key_strength * 1.35, shadow=True,
-                      angle_deg=14.0, color='#fff1dc')
+                      angle_deg=14.0, color='#ffe7c7')     # warm sun
         fill = add_sun('Fill', (-0.8, 0.45, -0.25), fill_strength * 1.8, shadow=False,
-                       angle_deg=30.0, color='#dcebff')
+                       angle_deg=30.0, color='#cfe1ff')     # cool sky fill
         rim = add_sun('Rim', (-0.35, -0.85, -0.40), 2.4, shadow=False, angle_deg=8.0,
                       color='#ffe2b8')
         return key, fill, rim
@@ -293,33 +370,197 @@ def toon_material(name, base, layers=(), shade_tint=(0.80, 0.62, 0.58), band=0.4
     return mat
 
 
+_CLOTH_SUFFIX = ('_top', '_bottom', '_shoe', '_sole', '_lace', '_cap', '_gamchha', '_ribbon',
+                 '_collar', '_seam', '_drape', '_cup', '_glasses', '_stick')
+
+
+def _soft_kind(lname, flat):
+    if lname.endswith('_eye') or 'iris' in lname:
+        return 'eye'
+    if flat:
+        return 'flat'
+    if lname.startswith(('set_', 'ground')):
+        return 'set'
+    if 'nose' in lname or 'tongue' in lname:
+        return 'gloss'
+    if lname.endswith('_hair') or lname.endswith('_beard'):
+        return 'hair'
+    if 'skin' in lname or lname.endswith(('_arm', '_leg')):
+        return 'skin'
+    if lname.endswith(_CLOTH_SUFFIX):
+        return 'cloth'
+    return 'fur'
+
+
 def _soft_surface(mat, nodes, links, out, emit, color, name, highlight, flat):
-    """Soft style: Principled BSDF. Fur = matte + sheen (velvet edge glow) + a little
-    subsurface (warm light bleed); eyes = glossy coat; flat parts (pupils, eye
-    shines, mouth, brows, whiskers) keep a little self-light so they never go muddy."""
+    """Soft style: Principled BSDF + small procedural textures.
+    Fur  = matte + sheen (velvet edge glow) + a little subsurface, fine fuzz bump and
+           patchy colour; hair = strand bands; cloth = weave bump; skin = warm light
+           bleed; eyes and noses = glossy coat; scenery = per-material texture (grass
+           patches, dirt, wood grain, corrugated tin, bamboo rings, stone cracks);
+    flat parts (pupils, eye shines, mouth, brows, whiskers) keep a little self-light."""
     nodes.remove(emit)
     bsdf = nodes.new('ShaderNodeBsdfPrincipled')
-    links.new(color, bsdf.inputs['Base Color'])
     links.new(bsdf.outputs[0], out.inputs['Surface'])
     lname = name.lower()
-    if lname.endswith('_eye') or 'iris' in lname:
+    kind = _soft_kind(lname, flat)
+    color = _saturate(nodes, links, color, {'fur': 1.20, 'cloth': 1.12, 'hair': 1.05, 'skin': 1.04,
+                                            'set': 1.10, 'gloss': 1.10}.get(kind, 1.0))
+    color = _soft_texture(nodes, links, bsdf, color, kind, lname)
+    links.new(color, bsdf.inputs['Base Color'])
+    if kind == 'eye':
         _set_inputs(bsdf, Roughness=0.18, Coat_Weight=1.0, Coat_Roughness=0.03,
                     Specular_IOR_Level=0.5)
-    elif flat:
+    elif kind == 'flat':
         _set_inputs(bsdf, Roughness=0.35, Emission_Strength=0.35)
         links.new(color, bsdf.inputs['Emission Color'])
-    elif lname.startswith(('set_', 'ground')):         # scenery: matte (water glossy)
-        _set_inputs(bsdf, Roughness=0.15 if 'water' in lname else 0.85,
-                    Specular_IOR_Level=0.5 if 'water' in lname else 0.2)
-    elif 'skin' in lname:                               # people: warm light bleed
+    elif kind == 'gloss':                               # pink nose, tongue: wet gloss
+        _set_inputs(bsdf, Roughness=0.30, Coat_Weight=0.7, Coat_Roughness=0.08,
+                    Subsurface_Weight=0.15, Subsurface_Scale=0.02, Specular_IOR_Level=0.5)
+    elif kind == 'set':
+        key = lname.split('set_', 1)[-1]
+        if 'water' in key:
+            _set_inputs(bsdf, Roughness=0.08, Specular_IOR_Level=0.6)
+        elif key in ('tin', 'kettle'):
+            _set_inputs(bsdf, Metallic=0.55 if key == 'tin' else 0.8,
+                        Roughness=0.42 if key == 'tin' else 0.28)
+        else:
+            _set_inputs(bsdf, Roughness=0.85, Specular_IOR_Level=0.2,
+                        Sheen_Weight=0.25 if key.startswith(('leaf', 'palm', 'grass', 'hill')) else 0.0)
+    elif kind == 'skin':                                # people: warm light bleed
         _set_inputs(bsdf, Roughness=0.5, Subsurface_Weight=0.25, Subsurface_Radius=(1.0, 0.4, 0.25),
                     Subsurface_Scale=0.03, Sheen_Weight=0.15, Specular_IOR_Level=0.35)
-    else:                                               # fur and cloth: velvet sheen
+    elif kind == 'hair':
+        _set_inputs(bsdf, Roughness=0.38, Sheen_Weight=0.35, Sheen_Tint=(1.0, 0.85, 0.7, 1.0),
+                    Specular_IOR_Level=0.45, Coat_Weight=0.15, Coat_Roughness=0.25)
+    elif kind == 'cloth':
+        _set_inputs(bsdf, Roughness=0.82, Sheen_Weight=0.45, Sheen_Roughness=0.5,
+                    Specular_IOR_Level=0.2)
+    else:                                               # fur: velvet sheen
         _set_inputs(bsdf, Roughness=max(0.25, min(0.8, 0.78 - 1.2 * highlight)),
-                    Sheen_Weight=0.55, Sheen_Roughness=0.45, Sheen_Tint=(1.0, 0.92, 0.82, 1.0),
+                    Sheen_Weight=0.65, Sheen_Roughness=0.40, Sheen_Tint=(1.0, 0.92, 0.82, 1.0),
                     Subsurface_Weight=0.10, Subsurface_Radius=(1.0, 0.45, 0.25),
                     Subsurface_Scale=0.04, Specular_IOR_Level=0.30)
     return mat
+
+
+def _saturate(nodes, links, color, amount):
+    if abs(amount - 1.0) < 1e-3:
+        return color
+    hs = nodes.new('ShaderNodeHueSaturation')
+    hs.inputs['Hue'].default_value = 0.5
+    hs.inputs['Saturation'].default_value = amount
+    hs.inputs['Value'].default_value = 1.0
+    hs.inputs['Fac'].default_value = 1.0
+    links.new(color, hs.inputs['Color'])
+    return hs.outputs['Color']
+
+
+def _coords(nodes, links, stretch=(1.0, 1.0, 1.0)):
+    tc = nodes.new('ShaderNodeTexCoord')
+    if stretch == (1.0, 1.0, 1.0):
+        return tc.outputs['Object']
+    mp = nodes.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = stretch
+    links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    return mp.outputs[0]
+
+
+def _noise(nodes, links, scale, detail=4.0, rough=0.55, stretch=(1.0, 1.0, 1.0)):
+    n = nodes.new('ShaderNodeTexNoise')
+    _set_inputs(n, Scale=scale, Detail=detail, Roughness=rough)
+    links.new(_coords(nodes, links, stretch), n.inputs['Vector'])
+    return n.outputs['Fac']
+
+
+def _wave(nodes, links, scale, direction='X', distortion=6.0, detail=3.0, rings=False):
+    w = nodes.new('ShaderNodeTexWave')
+    w.wave_type = 'RINGS' if rings else 'BANDS'
+    if rings:
+        w.rings_direction = direction
+    else:
+        w.bands_direction = direction
+    _set_inputs(w, Scale=scale, Distortion=distortion, Detail=detail)
+    links.new(_coords(nodes, links), w.inputs['Vector'])
+    return w.outputs['Fac']
+
+
+def _cracks(nodes, links, scale):
+    v = nodes.new('ShaderNodeTexVoronoi')
+    v.feature = 'DISTANCE_TO_EDGE'
+    _set_inputs(v, Scale=scale)
+    links.new(_coords(nodes, links), v.inputs['Vector'])
+    return v.outputs['Distance']
+
+
+def _vary(nodes, links, color, fac, lo, hi, src_min=0.3, src_max=0.7):
+    """Multiply `color` by `fac` remapped to lo..hi (patchy / grainy colour)."""
+    mr = nodes.new('ShaderNodeMapRange')
+    mr.clamp = True
+    mr.inputs['From Min'].default_value = src_min
+    mr.inputs['From Max'].default_value = src_max
+    mr.inputs['To Min'].default_value = lo
+    mr.inputs['To Max'].default_value = hi
+    links.new(fac, mr.inputs['Value'])
+    return _mix(nodes, links, 1.0, color, mr.outputs[0], blend='MULTIPLY')
+
+
+def _bump(nodes, links, bsdf, height, strength, distance=0.01):
+    b = nodes.new('ShaderNodeBump')
+    _set_inputs(b, Strength=strength, Distance=distance)
+    links.new(height, b.inputs['Height'])
+    links.new(b.outputs['Normal'], bsdf.inputs['Normal'])
+
+
+def _soft_texture(nodes, links, bsdf, color, kind, lname):
+    """Procedural detail per material kind (object-space, so it sticks to the part)."""
+    if kind == 'fur':
+        color = _vary(nodes, links, color, _noise(nodes, links, 14.0, 3.0), 0.90, 1.08)
+        _bump(nodes, links, bsdf, _noise(nodes, links, 160.0, 6.0, 0.7), 0.12, 0.002)
+    elif kind == 'hair':
+        strands = _wave(nodes, links, 55.0, 'Z', distortion=7.0, detail=4.0)
+        color = _vary(nodes, links, color, strands, 0.78, 1.15)
+        _bump(nodes, links, bsdf, strands, 0.25, 0.003)
+    elif kind == 'cloth':
+        color = _vary(nodes, links, color, _noise(nodes, links, 8.0, 2.0), 0.95, 1.03)
+        _bump(nodes, links, bsdf, _noise(nodes, links, 420.0, 2.0), 0.06, 0.001)
+    elif kind == 'skin':
+        _bump(nodes, links, bsdf, _noise(nodes, links, 260.0, 2.0), 0.02, 0.001)
+    elif kind == 'set':
+        key = lname.split('set_', 1)[-1]
+        if key.startswith(('grass', 'hill')) or lname.startswith('ground'):
+            color = _vary(nodes, links, color, _noise(nodes, links, 0.6, 2.0), 0.80, 1.12)
+            color = _vary(nodes, links, color, _noise(nodes, links, 6.0, 3.0), 0.92, 1.05)
+            _bump(nodes, links, bsdf, _noise(nodes, links, 40.0, 4.0), 0.15, 0.02)
+        elif key in ('earth', 'path', 'bank', 'clay'):
+            color = _vary(nodes, links, color, _noise(nodes, links, 1.5, 3.0), 0.84, 1.08)
+            color = _vary(nodes, links, color, _noise(nodes, links, 30.0, 2.0), 0.92, 1.05)
+            _bump(nodes, links, bsdf, _noise(nodes, links, 25.0, 5.0), 0.25, 0.02)
+        elif key in ('wood', 'door', 'trunk', 'bamboo'):
+            if key == 'bamboo':
+                fac = _wave(nodes, links, 3.0, 'Z', distortion=0.5, detail=1.0)
+            else:
+                fac = _wave(nodes, links, 5.0 if key != 'trunk' else 9.0,
+                            'Z' if key == 'wood' else 'X', distortion=9.0, detail=4.0)
+            color = _vary(nodes, links, color, fac, 0.78, 1.10, 0.2, 0.8)
+            _bump(nodes, links, bsdf, fac, 0.5 if key == 'trunk' else 0.25, 0.01)
+        elif key == 'tin':
+            ridges = _wave(nodes, links, 40.0, 'X', distortion=0.0, detail=0.0)
+            color = _vary(nodes, links, color, _noise(nodes, links, 2.0, 4.0), 0.80, 1.06)
+            _bump(nodes, links, bsdf, ridges, 0.6, 0.02)
+        elif key in ('mud_wall', 'wall_trim'):
+            color = _vary(nodes, links, color, _noise(nodes, links, 4.0, 4.0), 0.88, 1.06)
+            _bump(nodes, links, bsdf, _noise(nodes, links, 12.0, 5.0), 0.20, 0.02)
+        elif key == 'stone':
+            cr = _cracks(nodes, links, 3.0)
+            color = _vary(nodes, links, color, cr, 0.65, 1.0, 0.0, 0.06)
+            _bump(nodes, links, bsdf, cr, 0.4, 0.01)
+        elif key.startswith(('leaf', 'palm', 'bush')):
+            color = _vary(nodes, links, color, _noise(nodes, links, 3.0, 3.0), 0.80, 1.10)
+            _bump(nodes, links, bsdf, _noise(nodes, links, 20.0, 4.0), 0.30, 0.02)
+        elif 'water' in key:
+            _bump(nodes, links, bsdf, _noise(nodes, links, 3.0, 2.0), 0.15, 0.02)
+    return color
 
 
 def gradient_material(name, inner, outer, attr_name, flat=True):

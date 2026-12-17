@@ -56,9 +56,13 @@ Never run regular Page production renders here. Main render route = Home PC
      and QC reports this.
    - Kaggle has no Edge/Chrome, so sheet labels fall back to English. The video
      subtitles are burned in with libass and the Noto Bengali font, which shapes Bangla correctly.
-   **Smooth "film" look test:** run it again with `!STYLE=soft bash kaggle/run_all_tests.sh`.
-   It writes to `out_soft/` and `outputs_soft.zip`, so Tanvir can compare toon and soft side by side.
-   Run only the Puchu stages first, to save quota: `!STYLE=soft ONLY="puchu clip" bash kaggle/run_all_tests.sh`.
+   The default look is now **soft** (smooth film look): results go to `out_soft/` and
+   `outputs_soft.zip`. For the old cel look, run `!STYLE=toon bash kaggle/run_all_tests.sh`
+   (`out/`, `outputs_toon.zip`). To save quota, run a few stages first, e.g.
+   `!ONLY="cast set" bash kaggle/run_all_tests.sh` for the Arif sheet and the set stills.
+   **Google Colab (T4)** works the same way (`!bash kaggle/setup_blender.sh`, then
+   `!bash kaggle/run_all_tests.sh`); results go under `/content/` instead of `/kaggle/working/`.
+   Colab sessions are wiped too: download the zip before closing.
 5. **Backup before stopping (rule 3):** download `/kaggle/working/outputs_<style>.zip` from
    the Output panel. Copy it to the Home PC. Then stop the session.
 

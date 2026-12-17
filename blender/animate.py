@@ -562,6 +562,27 @@ def base_pose(a, f, tb):
     return P
 
 
+MOUTH_OPEN = {'A': 0.0, 'B': 0.2, 'C': 0.6, 'D': 1.0, 'E': 0.7, 'F': 0.4, 'G': 0.2, 'H': 0.5, 'X': 0.0}
+
+
+def micro_life(a, f, tb, P):
+    """Keeps still characters alive (UPGRADE-SOFT P5): a slow, per-character head
+    drift when not walking, and while speaking a small chin lift on open vowels
+    (smoothed over 5 frames so it never jitters)."""
+    if 'head' not in P or P['head'].get('rot') is None:
+        return
+    sd = (sum(map(ord, a.rig.name)) % 97) * 0.37
+    idle = max(0.0, 1.0 - 3.0 * a.s[f])
+    P['head']['rot'][2] += idle * 1.8 * RAD * math.sin(2 * math.pi * 0.21 * tb + sd)
+    P['head']['rot'][0] += idle * 1.2 * RAD * math.sin(2 * math.pi * 0.29 * tb + 1.3 * sd)
+    if a.speaking[f]:
+        n = len(a.vis)
+        win = [MOUTH_OPEN.get(a.vis[k] or 'X', 0.0) for k in range(max(0, f - 2), min(n, f + 3))]
+        opn = sum(win) / max(1, len(win))
+        P['head']['rot'][0] += -2.2 * RAD * opn
+        P['head']['rot'][2] += 1.0 * RAD * opn * math.sin(2 * math.pi * 0.5 * tb + sd)
+
+
 def apply_look(a, f, P, props, cam_pos):
     tgt = a.look[f]
     if tgt is None or not a.present[f]:
@@ -627,6 +648,7 @@ def key_actor(a, chan, n, tl, cam_positions):
             props[f'mouth_{ch}'] = 1.0
             if a.kind != 'biped' and ch in 'CDE':
                 P['head']['rot'][0] += -2.5 * RAD
+        micro_life(a, f, tb, P)
         if a.speaking[f] and a.kind == 'biped' and a.s[f] < 0.05:
             G, _ = gesture_pose(a, 'talk', tb, 0, 1e9, {'side': 'R' if (f // 48) % 2 else 'L'})
             blend_pose(P, G, 0.5)

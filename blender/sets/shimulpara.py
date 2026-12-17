@@ -33,7 +33,10 @@ PAL = {'grass': '#8cc66b', 'grass_dark': '#6fae52', 'earth': '#e2c79a', 'path': 
        'window': '#3b5a6b', 'water': '#5fb3d9', 'water_hi': '#9fd8f0', 'bank': '#b98a55',
        'trunk': '#8a5a34', 'leaf': '#4fa84a', 'leaf2': '#6cc25a', 'palm': '#3f9a46',
        'wood': '#a86a38', 'awning1': '#d9433b', 'awning2': '#fff4e0', 'kettle': '#c9ccd0',
-       'stone': '#cfc6b4', 'hill': '#a7d08f', 'flower': '#ff6f61', 'bamboo': '#c9b26a'}
+       'stone': '#cfc6b4', 'hill': '#a7d08f', 'flower': '#ff6f61', 'bamboo': '#c9b26a',
+       'flower2': '#ffd23f', 'flower3': '#fff7f0', 'stem': '#4f8f3a', 'grass_tuft': '#7dbd5a',
+       'grass_tuft2': '#5f9e45', 'dry_leaf': '#b9803f', 'pebble': '#b9ae9c', 'clay': '#c4683c',
+       'leaf_far': '#6a9f74', 'shaft': '#fff1c8'}
 
 
 def spot_origin(spot):
@@ -108,17 +111,35 @@ def disc_points(cx, cy, rx, ry, n=40, wobble=0.0, seed=0):
             for i in range(n)]
 
 
-def round_tree(name, base, h=3.2, r=1.1, seed=0):
+def _lumpy(seed, amt=0.10):
+    return lambda n: n * (1.0 + amt * math.sin(7 * n.x + seed) * math.sin(7 * n.y + 2 * seed)
+                          * math.sin(7 * n.z + 1.0))
+
+
+def round_tree(name, base, h=3.2, r=1.1, seed=0, clumps=18):
+    """Trunk with two branches + a canopy of many lumpy leaf clumps (UPGRADE-SOFT P3)."""
+    base = Vector(base)
     bm = bmesh.new()
-    tb, _ = C.tube_bm([base, base + Vector((0.05, 0, h * 0.5)), base + Vector((0, 0, h * 0.75))],
-                      lambda t: 0.16 * (1 - 0.4 * t), segments=10, cap_rings=2)
+    tb, _ = C.tube_bm([base, base + Vector((0.05, 0, h * 0.5)), base + Vector((0, 0, h * 0.78))],
+                      lambda t: 0.17 * (1 - 0.45 * t), segments=10, cap_rings=2)
     merge(bm, tb, 0)
-    for k in range(6):
-        a = 2 * math.pi * k / 6 + seed
-        c = base + Vector((math.cos(a) * r * 0.55, math.sin(a) * r * 0.45, h * (0.80 + 0.15 * hash01(k, seed))))
-        rr = r * (0.55 + 0.2 * hash01(k, seed + 1))
-        merge(bm, C.ellipsoid_bm((rr, rr, rr * 0.85), subdiv=2, center=c), 1 + (k % 2))
-    merge(bm, C.ellipsoid_bm((r * 0.8, r * 0.8, r * 0.7), subdiv=2, center=base + Vector((0, 0, h * 1.05))), 1)
+    for k, sx in enumerate((1, -1)):
+        b0 = base + Vector((0.03, 0, h * (0.52 + 0.08 * k)))
+        tb, _ = C.tube_bm([b0, b0 + Vector((sx * r * 0.45, 0.1 * sx, h * 0.22))],
+                          lambda t: 0.08 * (1 - 0.5 * t), segments=8, cap_rings=2)
+        merge(bm, tb, 0)
+    top = base + Vector((0, 0, h * 0.95))
+    for k in range(clumps):
+        u, v, w = hash01(k, seed + 11), hash01(k, seed + 12), hash01(k, seed + 13)
+        a = 2 * math.pi * u
+        rad = math.sqrt(v)
+        c = top + Vector((math.cos(a) * r * 0.85 * rad, math.sin(a) * r * 0.70 * rad,
+                          (w - 0.35) * r * 0.75 * (1.1 - 0.5 * rad)))
+        rr = r * (0.30 + 0.18 * hash01(k, seed + 14))
+        merge(bm, C.ellipsoid_bm((rr, rr, rr * 0.85), subdiv=2, center=c,
+                                 deform=_lumpy(seed + k)), 1 + (k % 2))
+    merge(bm, C.ellipsoid_bm((r * 0.75, r * 0.70, r * 0.60), subdiv=3, center=top,
+                             deform=_lumpy(seed, 0.08)), 1)
     return obj_from(bm, name, mat('trunk'), mat('leaf'), mat('leaf2'), outline=0.025)
 
 
@@ -139,13 +160,185 @@ def palm_tree(name, base, h=4.5, lean=0.4, seed=0):
     return obj_from(bm, name, mat('trunk'), mat('palm'), outline=0.02)
 
 
-def bush(name, c, r=0.5, seed=0):
+def bush(name, c, r=0.5, seed=0, flowers=True):
+    """Lumpy leaf clumps; most bushes carry a few flowers (UPGRADE-SOFT P3)."""
     bm = bmesh.new()
-    for k in range(4):
-        off = Vector(((hash01(k, seed) - 0.5) * r * 1.4, (hash01(k, seed + 3) - 0.5) * r, r * 0.45))
-        rr = r * (0.45 + 0.25 * hash01(k, seed + 7))
-        merge(bm, C.ellipsoid_bm((rr, rr, rr * 0.8), subdiv=2, center=Vector(c) + off), k % 2)
-    return obj_from(bm, name, mat('leaf'), mat('leaf2'), outline=0.018)
+    c = Vector(c)
+    for k in range(7):
+        off = Vector(((hash01(k, seed) - 0.5) * r * 1.6, (hash01(k, seed + 3) - 0.5) * r * 1.1,
+                      r * (0.35 + 0.25 * hash01(k, seed + 5))))
+        rr = r * (0.36 + 0.22 * hash01(k, seed + 7))
+        merge(bm, C.ellipsoid_bm((rr, rr, rr * 0.8), subdiv=2, center=c + off,
+                                 deform=_lumpy(seed + k, 0.12)), k % 2)
+    if flowers and hash01(seed, 99) > 0.3:
+        fk = 2 + (seed % 3)
+        for k in range(6):
+            a = 2 * math.pi * hash01(k, seed + 40)
+            p = c + Vector((math.cos(a) * r * 0.75, -abs(math.sin(a)) * r * 0.55 - 0.05,
+                            r * (0.45 + 0.35 * hash01(k, seed + 41))))
+            merge(bm, C.ellipsoid_bm((0.045, 0.045, 0.02), subdiv=1, center=p), fk)
+    return obj_from(bm, name, mat('leaf'), mat('leaf2'), mat('flower'), mat('flower2'),
+                    mat('flower3'), outline=0.018)
+
+
+# --------------------------------------------------------------------------
+# ground cover + props (UPGRADE-SOFT P3)
+# --------------------------------------------------------------------------
+def scatter_points(o, n, seed, keep, xr=(-10.0, 10.0), yr=(-3.5, 10.0)):
+    pts = []
+    for i in range(n):
+        x = o.x + xr[0] + (xr[1] - xr[0]) * hash01(i, seed)
+        y = o.y + yr[0] + (yr[1] - yr[0]) * hash01(i, seed + 1)
+        if keep(x, y):
+            pts.append((x, y))
+    return pts
+
+
+def grass_tufts(name, pts, seed=0, h=0.17):
+    """Clusters of thin blades (one flat-shaded mesh, no outline)."""
+    bm = bmesh.new()
+    for i, (x, y) in enumerate(pts):
+        for b in range(5):
+            j = i * 7 + b
+            a = 2 * math.pi * hash01(j, seed)
+            lean = 0.45 * hash01(j, seed + 1)
+            hh = h * (0.55 + 0.7 * hash01(j, seed + 2))
+            dx, dy = math.cos(a), math.sin(a)
+            w = 0.013
+            ox, oy = 0.04 * (hash01(j, seed + 3) - 0.5), 0.04 * (hash01(j, seed + 4) - 0.5)
+            vs = [bm.verts.new((x + ox - dy * w, y + oy + dx * w, 0.0)),
+                  bm.verts.new((x + ox + dy * w, y + oy - dx * w, 0.0)),
+                  bm.verts.new((x + ox + dx * lean * hh, y + oy + dy * lean * hh, hh))]
+            f = bm.faces.new(vs)
+            f.material_index = b % 2
+    return obj_from(bm, name, mat('grass_tuft'), mat('grass_tuft2'), outline=0, smooth=False)
+
+
+def flowers(name, pts, seed=0):
+    bm = bmesh.new()
+    for i, (x, y) in enumerate(pts):
+        hh = 0.10 + 0.12 * hash01(i, seed)
+        tb, _ = C.tube_bm([(x, y, 0.0), (x + 0.01, y, hh)], lambda t: 0.004, segments=5, cap_rings=1)
+        merge(bm, tb, 0)
+        merge(bm, C.ellipsoid_bm((0.032, 0.032, 0.012), subdiv=1, center=(x + 0.01, y, hh)),
+              1 + i % 3)
+        merge(bm, C.ellipsoid_bm((0.011, 0.011, 0.009), subdiv=1, center=(x + 0.01, y - 0.002, hh + 0.008)), 2)
+    return obj_from(bm, name, mat('stem'), mat('flower'), mat('flower2'), mat('flower3'), outline=0)
+
+
+def pebbles_leaves(name, pts, seed=0):
+    """Small stones and dry leaves lying on bare earth."""
+    bm = bmesh.new()
+    for i, (x, y) in enumerate(pts):
+        if i % 2:
+            r = 0.03 + 0.05 * hash01(i, seed)
+            merge(bm, C.ellipsoid_bm((r, r * 0.8, r * 0.45), subdiv=1, center=(x, y, r * 0.15),
+                                     deform=_lumpy(i, 0.15)), 0)
+        else:
+            a = 2 * math.pi * hash01(i, seed + 2)
+            leaf = C.ellipsoid_bm((0.05, 0.022, 0.004), subdiv=1)
+            C.transform_bm(leaf, lambda co, a=a: Matrix.Rotation(a, 3, 'Z') @ co + Vector((x, y, 0.006)))
+            merge(bm, leaf, 1)
+    return obj_from(bm, name, mat('pebble'), mat('dry_leaf'), outline=0, smooth=True)
+
+
+def clay_pot(name, base, size=1.0):
+    """Kolshi: round belly, narrow neck, flared lip."""
+    base = Vector(base)
+
+    def r(t):
+        if t < 0.78:
+            return size * (0.07 + 0.15 * math.sin(math.pi * (0.12 + t / 0.78 * 0.88)) ** 0.9)
+        if t < 0.92:
+            return size * (0.075 - 0.01 * math.sin(math.pi * (t - 0.78) / 0.14))
+        return size * (0.075 + 0.025 * (t - 0.92) / 0.08)
+    tb, _ = C.tube_bm([base, base + Vector((0, 0, 0.22 * size)), base + Vector((0, 0, 0.44 * size))],
+                      r, segments=20, cap_rings=2)
+    return obj_from(tb, name, mat('clay', highlight=0.2), outline=0.012)
+
+
+def tree_line(y0=17.0, x0=-34.0, x1=54.0, seed=50):
+    """Distant row of simple trees: depth behind every spot (the fog fades it)."""
+    bm = bmesh.new()
+    x, k = x0, 0
+    while x < x1:
+        h = 3.0 + 2.2 * hash01(k, seed)
+        r = 1.2 + 0.9 * hash01(k, seed + 1)
+        c = Vector((x, y0 + 3.0 * hash01(k, seed + 2), h))
+        for j in range(3):
+            off = Vector(((hash01(j, k) - 0.5) * r, 0.0, (hash01(j, k + 9) - 0.4) * r * 0.6))
+            merge(bm, C.ellipsoid_bm((r * 0.7, r * 0.6, r * 0.65), subdiv=2, center=c + off,
+                                     deform=_lumpy(k + j, 0.08)))
+        tb, _ = C.tube_bm([Vector((x, c.y, 0)), Vector((x, c.y, h))], lambda t: 0.15, segments=6,
+                          cap_rings=1)
+        merge(bm, tb)
+        x += 2.0 + 2.4 * hash01(k, seed + 3)
+        k += 1
+    return obj_from(bm, 'set_treeline', C.toon_material('set_leaf_far', PAL['leaf_far'], highlight=0.0),
+                    outline=0)
+
+
+def light_shafts(o, ground_pts, length=7.0):
+    """Soft style only: faint sun shafts (fake god rays) slanting along the key light."""
+    if C.STYLE != 'soft':
+        return None
+    d = Vector((0.55, 0.75, -0.75)).normalized()          # key-light travel direction
+    bm = bmesh.new()
+    for i, (x, y) in enumerate(ground_pts):
+        g = o + Vector((x, y, 0.0))
+        tb, _ = C.tube_bm([g - d * length, g], lambda t: 0.30 + 0.35 * t + 0.1 * hash01(i, 3),
+                          segments=16, cap_rings=1)
+        merge(bm, tb)
+    obj = C.bm_object(bm, 'set_shafts_%d' % int(o.x))
+    m = bpy.data.materials.new('set_shaft_mat')
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    N, Lk = nt.nodes, nt.links
+    out = N.new('ShaderNodeOutputMaterial')
+    lw = N.new('ShaderNodeLayerWeight')
+    lw.inputs['Blend'].default_value = 0.5
+    inv = N.new('ShaderNodeMath')
+    inv.operation = 'SUBTRACT'
+    inv.inputs[0].default_value = 1.0
+    Lk.new(lw.outputs['Facing'], inv.inputs[1])
+    sq = N.new('ShaderNodeMath')
+    sq.operation = 'POWER'
+    Lk.new(inv.outputs[0], sq.inputs[0])
+    sq.inputs[1].default_value = 2.5
+    amt = N.new('ShaderNodeMath')
+    amt.operation = 'MULTIPLY'
+    Lk.new(sq.outputs[0], amt.inputs[0])
+    amt.inputs[1].default_value = 0.10
+    em = N.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = C.rgba(PAL['shaft'])
+    em.inputs['Strength'].default_value = 1.6
+    tr = N.new('ShaderNodeBsdfTransparent')
+    mix = N.new('ShaderNodeMixShader')
+    Lk.new(amt.outputs[0], mix.inputs['Fac'])
+    Lk.new(tr.outputs[0], mix.inputs[1])
+    Lk.new(em.outputs[0], mix.inputs[2])
+    Lk.new(mix.outputs[0], out.inputs['Surface'])
+    if hasattr(m, 'surface_render_method'):
+        m.surface_render_method = 'BLENDED'
+    obj.visible_shadow = False
+    C.assign(obj, m)
+    return obj
+
+
+def dress_spot(o, keep_grass, keep_bare, seed):
+    """Grass tufts + flowers where it is green, pebbles/leaves where it is bare."""
+    actors = lambda x, y: (x - o.x) ** 2 / 2.6 ** 2 + (y - o.y) ** 2 / 1.6 ** 2 > 1.0  # noqa: E731
+    g = scatter_points(o, 2200, seed, lambda x, y: keep_grass(x, y) and actors(x, y))
+    grass_tufts('set_grass_%d' % seed, g, seed)
+    f = scatter_points(o, 260, seed + 5, lambda x, y: keep_grass(x, y) and actors(x, y))
+    flowers('set_flowers_%d' % seed, f, seed)
+    b = scatter_points(o, 260, seed + 9, keep_bare, xr=(-5.0, 5.0), yr=(-2.5, 4.0))
+    pebbles_leaves('set_pebbles_%d' % seed, b, seed)
+
+
+def _in_ellipse(x, y, cx, cy, rx, ry):
+    return (x - cx) ** 2 / rx ** 2 + (y - cy) ** 2 / ry ** 2 < 1.0
 
 
 def bamboo_fence(name, a, b, n=14, h=0.8):
@@ -184,6 +377,12 @@ def build_uthan(o):
     for i, (x, y) in enumerate(((-3.2, 2.4), (3.4, 2.6), (-2.2, 3.0))):
         bush(f'uthan_bush{i}', o + Vector((x, y, 0)), r=0.55, seed=i)
     bamboo_fence('uthan_fence', o + Vector((-5.5, 2.0, 0)), o + Vector((-3.6, 2.2, 0)))
+    for i, (x, y, sz) in enumerate(((-1.7, 2.75, 1.0), (-1.3, 2.85, 0.8), (2.4, 2.8, 0.9))):
+        clay_pot(f'uthan_pot{i}', o + Vector((x, y, 0)), sz)
+    earth = lambda x, y: _in_ellipse(x, y, o.x, o.y + 0.6, 4.2, 2.6)  # noqa: E731
+    house = lambda x, y: abs(x - hx) < 3.0 and abs(y - hy) < 2.0     # noqa: E731
+    dress_spot(o, lambda x, y: not earth(x, y) and not house(x, y), earth, 1)
+    light_shafts(o, [(-2.6, 3.6), (1.6, 6.0), (4.0, 3.2)])
     return [walls, trim, roof, door, win]
 
 
@@ -208,6 +407,11 @@ def build_pukur(o):
     round_tree('pukur_tree', o + Vector((2.5, 8.0, 0)), h=3.4, r=1.3, seed=4)
     for i, x in enumerate((-3.0, 3.6)):
         bush(f'pukur_bush{i}', o + Vector((x, 1.9, 0)), r=0.45, seed=10 + i)
+    clay_pot('pukur_pot', o + Vector((-2.3, 1.55, 0.12)), 0.9)
+    bank = lambda x, y: _in_ellipse(x, y, o.x, o.y + 4.2, 5.7, 3.1)  # noqa: E731
+    near = lambda x, y: _in_ellipse(x, y, o.x, o.y + 0.4, 3.2, 1.3)  # noqa: E731
+    dress_spot(o, lambda x, y: not bank(x, y), lambda x, y: near(x, y) and not bank(x, y), 2)
+    light_shafts(o, [(-3.5, 6.5), (3.0, 7.5)])
     return [water]
 
 
@@ -246,6 +450,11 @@ def build_chadokan(o):
     round_tree('chadokan_tree', o + Vector((-4.6, 4.0, 0)), h=3.6, r=1.4, seed=7)
     palm_tree('chadokan_palm', o + Vector((4.4, 5.0, 0)), h=4.8, lean=-0.4, seed=2)
     bush('chadokan_bush', o + Vector((3.0, 2.0, 0)), r=0.5, seed=21)
+    clay_pot('chadokan_pot', o + Vector((1.9, 2.4, 0)), 0.85)
+    earth = lambda x, y: _in_ellipse(x, y, o.x, o.y + 0.8, 3.8, 2.4)  # noqa: E731
+    stall = lambda x, y: abs(x - sx) < 1.7 and abs(y - sy - 0.2) < 1.1  # noqa: E731
+    dress_spot(o, lambda x, y: not earth(x, y) and not stall(x, y), earth, 3)
+    light_shafts(o, [(-3.8, 4.5), (2.5, 6.0)])
     return [counter, back, awn]
 
 
@@ -262,6 +471,9 @@ def build_rasta(o):
             palm_tree(f'rasta_palm{i}', o + Vector((x, 3.8, 0)), h=4.6, lean=0.3 * (1 if i % 4 else -1), seed=i)
         bush(f'rasta_bush{i}', o + Vector((x + 1.0, 1.9, 0)), r=0.4, seed=30 + i)
     bamboo_fence('rasta_fence', o + Vector((-6, 1.6, 0)), o + Vector((-2, 1.7, 0)))
+    path = lambda x, y: abs(y - (o.y + 0.4 * math.sin((x - o.x + 9) * 0.5))) < 1.05  # noqa: E731
+    dress_spot(o, lambda x, y: not path(x, y), path, 4)
+    light_shafts(o, [(-4.0, 3.8), (0.5, 4.5), (5.0, 3.6)])
     return []
 
 
@@ -279,6 +491,7 @@ def build_set(spots=None):
     """Build the whole village (or only some spots). Returns {spot: origin}."""
     ground()
     hills()
+    tree_line()
     builders = {'uthan': build_uthan, 'pukur': build_pukur, 'chadokan': build_chadokan,
                 'rasta': build_rasta}
     for s in (spots or SPOTS):
@@ -290,7 +503,7 @@ def render_stills(out_dir):
     out_dir = os.path.abspath(out_dir)
     C.reset_scene()
     C.setup_render(1280, 720, samples=24)
-    C.setup_world(bg='#bfe3f6')
+    C.setup_world(bg='#cfe9f4', sky_top='#5fa9e0')
     C.add_lights()
     build_set()
     cam = C.add_camera(lens=28)

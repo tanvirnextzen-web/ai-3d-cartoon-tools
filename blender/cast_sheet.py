@@ -54,8 +54,8 @@ def render_cast_member(who, out_root):
     h = float(rig['height'])
     cam = C.add_camera()
     times = []
-    d = 2.9 * h
-    mid = (0, 0.1, 0.48 * h)
+    d = 2.1 * h          # closer than before: the character fills ~70% of the frame
+    mid = (0, 0.1, 0.50 * h)
     views = {'front': (0, -d, 0.62 * h), 'side': (d, 0.1, 0.62 * h),
              'back': (0, d, 0.65 * h), 'three_quarter': (0.68 * d, -0.76 * d, 0.80 * h)}
     for v, loc in views.items():

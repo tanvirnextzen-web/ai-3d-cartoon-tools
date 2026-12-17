@@ -4,16 +4,17 @@
 # Usage (notebook cell, from the repo root, after setup_blender.sh):
 #   !bash kaggle/run_all_tests.sh
 # Options (env vars):
-#   OUT=/kaggle/working/out   where results go
+#   OUT=/kaggle/working/out_soft  where results go (Colab: /content/out_soft)
 #   PILOT=reel                reel = pilot Reel cut at test quality | skip | both
 #   PILOT_SAMPLES=8           Eevee samples for the pilot render
-#   STYLE=soft                render in the smooth film look (default toon); results go
-#                             to /kaggle/working/out_soft so both looks can be compared
+#   STYLE=toon                render the old cel look instead of the default soft film
+#                             look; results go to out/ (soft: out_soft/) to compare both
 #   ONLY="puchu cast"         run only these stages
 #                             (gl models puchu clip cast set dialogue pilot)
 #   CARTOON_ASSETS=/kaggle/input/<dataset>/assets3d   hand-made models (blender/MODEL-SPEC.md);
 #                             when present they replace the procedural cast everywhere
 #
+# Also runs on Google Colab (T4): results then go under /content.
 # Each stage writes OUT/logs/<stage>.log. A failing stage is recorded and the script
 # moves on to the next one. OUT/SUMMARY.md lists PASS/FAIL for every stage, with times
 # and the last error lines. At the end everything except raw frames is zipped to
@@ -23,9 +24,10 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-STYLE="${STYLE:-toon}"
+STYLE="${STYLE:-soft}"
 export CARTOON_STYLE="$STYLE"            # read by blender/common.py
-if [ "$STYLE" = soft ]; then OUT="${OUT:-/kaggle/working/out_soft}"; else OUT="${OUT:-/kaggle/working/out}"; fi
+if [ -d /kaggle/working ]; then BASE=/kaggle/working; elif [ -d /content ]; then BASE=/content; else BASE="$ROOT/renders"; fi
+if [ "$STYLE" = soft ]; then OUT="${OUT:-$BASE/out_soft}"; else OUT="${OUT:-$BASE/out}"; fi
 PILOT="${PILOT:-reel}"
 PILOT_SAMPLES="${PILOT_SAMPLES:-8}"
 ONLY="${ONLY:-gl models puchu clip cast set dialogue pilot}"

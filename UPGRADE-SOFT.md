@@ -48,3 +48,10 @@ Default style for new work: soft (toon kept as option).
 - Keep best version fallback; small commits, pull before push
 - No telemetry, no secrets, public repo
 - Render test on Colab T4 (STYLE=soft), report sec/frame + sheets
+
+## Code status (2026-12-17, coded only, NOT rendered yet)
+- Arif: kept the locked-sheet outfit (Tanvir's choice, no hoodie redesign); every other
+  P1 item is coded behind `'detail': True` (see blender/README.md "Two looks").
+- P2 Puchu, P3 set, P4 light/grade/fog, P5 framing + micro-life: coded.
+- Soft is now the default look (`STYLE=toon` for the old one). Fallback: git tag `cast-v0`.
+- Next: Colab/Kaggle `bash kaggle/run_all_tests.sh` (default soft) -> sheets to Tanvir.
