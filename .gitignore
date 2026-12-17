@@ -25,3 +25,7 @@ agent/skills/
 *.bak
 # derived: deform auto-rig cache (rebuilt from deform-rigs.json)
 cartoon/assets-library/rig-drawings/auto-rigs.json
+
+# 3D render outputs (frames, stills, reports) — generated locally
+renders/
+*.blend1
