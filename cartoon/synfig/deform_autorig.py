@@ -77,6 +77,54 @@ def _seg_dist(px, py, ax, ay, bx, by):
     return math.hypot(px - ax - vx * t, py - ay - vy * t)
 
 
+def _cap_dist(px, py, cap):
+    """(distance to the capsule centre line, capsule radius there)."""
+    _p, (ax, ay), (bx, by), r0, r1 = cap[:5]
+    vx, vy = bx - ax, by - ay
+    t = max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy)
+                     / (vx * vx + vy * vy or 1.0)))
+    return (math.hypot(px - ax - vx * t, py - ay - vy * t),
+            r0 + (r1 - r0) * t)
+
+
+def cover_art(im, bones):
+    """Grow capsule radii so every opaque pixel lies in some capsule.
+
+    Synfig's skeleton_deformation drops pixels outside every bone
+    capsule, so a hand-tuned rig with a misplaced or thin bone silently
+    cuts locked art (v38: Arif's back arm, front hand, toes and hair
+    were missing in all three walk drawings). Each uncovered pixel goes
+    to its nearest bone, whose radius grows just enough to reach it.
+    Returns (bones, number of grid cells that were uncovered)."""
+    mask = _mask(im)
+    out = {n: list(c) for n, c in bones.items()}
+    need = {}
+    missed = 0
+    for gy, row in enumerate(mask):
+        for gx, on in enumerate(row):
+            if not on:
+                continue
+            px, py = (gx + 0.5) * DOWN, (gy + 0.5) * DOWN
+            best, bd = None, 1e9
+            inside = False
+            for n, c in out.items():
+                d, r = _cap_dist(px, py, c)
+                if d <= r:
+                    inside = True
+                    break
+                if d < bd:
+                    best, bd = n, d
+            if inside:
+                continue
+            missed += 1
+            need[best] = max(need.get(best, 0.0), bd + DOWN * 1.5 + 3)
+    for n, r in need.items():
+        c = out[n]
+        c[3] = round(max(c[3], r), 1)
+        c[4] = round(max(c[4], r), 1)
+    return out, missed
+
+
 def _skin_near(px, w, h, cx, cy, r):
     """Median colour of opaque pixels on a ring around (cx, cy)."""
     ring = []
@@ -418,6 +466,27 @@ def library(hand, assets, cache_path):
     for char, rig in out.items():
         if char.startswith("_"):
             continue
+        # a hand-tuned drawing whose PNG is not on this machine (art is
+        # gitignored, synced separately) is dropped with a warning; the
+        # actor falls back to its other drawings instead of the whole
+        # library failing to load
+        gone = [k for k, d in rig["drawings"].items()
+                if not (assets / d["source"]).exists()]
+        if gone:
+            import warnings
+            warnings.warn(f"deform rig {char}: missing art, dropped "
+                          + ", ".join(f"{k} ({rig['drawings'][k]['source']})"
+                                      for k in gone))
+            rig["drawings"] = {k: d for k, d in rig["drawings"].items()
+                               if k not in gone}
+            cyc = {}
+            for name, frames in (rig.get("cycles") or {}).items():
+                frames = [f for f in frames if f in rig["drawings"]]
+                if len(frames) >= 2:
+                    cyc[name] = frames
+            rig["cycles"] = cyc
+            if rig.get("default") not in rig["drawings"]:
+                rig["default"] = "front"
         ce = cast.get(char, {})
         m = mouths.get(ce.get("mouths") or "")
         for key, d in rig["drawings"].items():
@@ -447,6 +516,45 @@ def library(hand, assets, cache_path):
             d.setdefault("joints", got["joints"])
             if got.get("mouth") and "mouth" not in d:
                 d["mouth"] = got["mouth"]
+    # no locked pixel may fall outside every capsule (hand-tuned rigs;
+    # auto rigs are fitted by construction)
+    for char, rig in out.items():
+        if char.startswith("_"):
+            continue
+        for key, d in rig["drawings"].items():
+            if d.get("auto"):
+                continue
+            path = assets / d["source"]
+            # no locked pixel may fall outside every capsule
+            cstamp = f"{os.path.getmtime(path)}|{me}|" + \
+                json.dumps(d["bones"], sort_keys=True)
+            cck = f"{char}/{key}/cover"
+            if cache.get(cck, {}).get("stamp") != cstamp:
+                fixed, missed = cover_art(
+                    Image.open(path).convert("RGBA"), d["bones"])
+                cache[cck] = {"stamp": cstamp, "bones": fixed,
+                              "missed": missed}
+                changed = True
+            if cache[cck]["missed"]:
+                import warnings
+                grown = {n: c[3:5] for n, c in cache[cck]["bones"].items()
+                         if c[3:5] != list(d["bones"][n][3:5])}
+                warnings.warn(f"deform rig {char}/{key}: "
+                              f"{cache[cck]['missed']} art cells outside "
+                              f"every capsule; radii grown {grown}")
+                d["bones"] = {n: list(c)
+                              for n, c in cache[cck]["bones"].items()}
+    # viseme sprites (mouths/<char>-A..X) are drawn for a FRONT face: on
+    # a profile/back drawing they stick out past the cheek (v38 run
+    # "protruding O"). Side, back and cycle drawings keep their own
+    # baked mouth; lip-sync there needs side-view mouth art.
+    for char, rig in out.items():
+        if char.startswith("_"):
+            continue
+        for key, d in rig["drawings"].items():
+            if d.get("faces", "front") != "front" or \
+                    d.get("view", "front") in ("left", "right", "back"):
+                d.pop("mouth", None)
     if changed:
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         cache_path.write_text(json.dumps(cache), encoding="utf-8")

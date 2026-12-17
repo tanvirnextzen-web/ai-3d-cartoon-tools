@@ -234,3 +234,41 @@ Tanvir: "video make korio na but code compleate kore deo".
 - Still art-limited (needs Tanvir-locked art): full expression set,
   separately drawn arms, human stride, more mouth sprites, Puchu happy
   tail (candidate waiting for lock).
+
+## 2026-12-17 v38 Gemini (80/100) verified frame by frame + engine fixes
+Every Gemini claim checked on pilot-deform-v38.mp4 frames first.
+- TRUE: fall 39.5-41 s leg garbled + red seam. Cause is the art itself
+  (candidates/poses/arif-fall.png built by redraw/arm-transplant
+  scripts v30-v38, not locked art) -> needs an approved fall drawing;
+  code cannot repair it.
+- TRUE: shirt-hem pull on arm raises. Cause: Arif front arm limits
+  raised from +-5/6 to +-28/40 deg although limits_why says >6 deg
+  stretches the shirt. Restored +-5/6.
+- TRUE, worse than reported: run "protruding O" = front-view viseme
+  sprites on side/run drawings stick out past the cheek. Mouth slots
+  are now front-facing drawings only (side views keep their baked
+  mouth until side-view mouth art exists).
+- MISSED by Gemini (1 fps sampling): ghost double exposure on every
+  pose swap (30.04 s, 39.33 s) and a 1-frame tall open-mouth flash
+  right before it. Both from the v38 2-frame crossfade: on the swap
+  frame the OLD drawing carried the new drawing's overshoot stretch
+  with its overlay mouth off (locked baked smile showed). Reverted to
+  the switch-layer hard cut on the squash/stretch beat. Rule: never
+  dissolve between drawings.
+- MISSED by Gemini: Arif walk-1/2/3 hand-tuned capsules dropped
+  764-1526 art cells each (back arm, front hand, toes, back of hair
+  missing while running); front capsules narrowed 165->62 + 16 px leg
+  capsules dropped 855 cells of the locked front. New
+  deform_autorig.cover_art grows the nearest bone's radius for any
+  uncovered pixel of a hand-tuned drawing (warns), so no rig can drop
+  locked art again; Arif front bones restored (hair lag bone kept).
+- Robustness: a hand-tuned drawing whose PNG is missing on this
+  machine is dropped with a warning (cycles filtered) instead of the
+  whole rig library failing to load.
+- Verified: Synfig single-frame renders of pilot-v38.scene.json at
+  6.5/9.5/10.0/39.292/39.333 s (no video): clean cut, both arms,
+  hands, shoes, hair; no protruding mouth; no hem pull. 367 tests pass
+  (5 new v38 regression tests).
+- Kept VM changes that were right: Puchu move-3 faces left (my earlier
+  data was wrong), walk/run cycle phase sync, listener closed mouth,
+  fall face priority, cast shadow without body rotation.

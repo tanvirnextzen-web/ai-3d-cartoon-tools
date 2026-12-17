@@ -700,8 +700,8 @@
        150,
        320
       ],
-      62,
-      62
+      165,
+      165
      ],
      "head": [
       "body",
@@ -713,86 +713,60 @@
        150,
        4
       ],
-      118,
-      118
+      165,
+      155
      ],
      "armL": [
       "body",
       [
-       48,
-       348
+       60,
+       345
       ],
       [
-       34,
-       442
+       38,
+       440
       ],
-      40,
-      34
+      34,
+      30
      ],
      "foreL": [
       "armL",
       [
-       34,
-       442
+       38,
+       440
       ],
       [
-       28,
-       542
+       30,
+       540
       ],
-      32,
-      26
+      30,
+      32
      ],
      "armR": [
       "body",
       [
-       252,
-       348
+       240,
+       345
       ],
       [
-       266,
-       442
+       260,
+       440
       ],
-      40,
-      34
+      34,
+      30
      ],
      "foreR": [
       "armR",
       [
-       266,
-       442
+       260,
+       440
       ],
       [
-       274,
-       542
+       272,
+       540
       ],
-      32,
-      26
-     ],
-     "legL": [
-      "body",
-      [
-       112,
-       578
-      ],
-      [
-       108,
-       690
-      ],
-      16,
-      16
-     ],
-     "legR": [
-      "body",
-      [
-       188,
-       578
-      ],
-      [
-       192,
-       690
-      ],
-      16,
-      16
+      30,
+      32
      ],
      "hair": [
       "head",
@@ -810,31 +784,23 @@
     },
     "limits": {
      "armL": [
-      -28,
-      28
+      -5,
+      5
      ],
      "armR": [
-      -32,
-      32
+      -5,
+      5
      ],
      "foreL": [
-      -36,
-      36
+      -6,
+      6
      ],
      "foreR": [
-      -40,
-      40
-     ],
-     "legL": [
-      -20,
-      20
-     ],
-     "legR": [
-      -20,
-      20
+      -6,
+      6
      ]
     },
-    "limits_why": "front arms lie against shirt/shorts with no hidden art behind; bigger bends stretch the shirt (verified 28deg test). Big gestures = drawing swap (angry fist) or new separately drawn arm art.",
+    "limits_why": "front arms lie against shirt/shorts with no hidden art behind; bigger bends stretch the shirt (verified 28deg test; v38 Gemini 'triangular shirt-hem pull' at +-28-40deg). Body/head capsules 165 cover the whole drawing (v38 narrowed them to 62 + 16px leg capsules and 855 px of locked art fell outside every capsule = dropped). Big gestures = drawing swap or separately drawn arm art.",
     "idle": [
      [
       "head",

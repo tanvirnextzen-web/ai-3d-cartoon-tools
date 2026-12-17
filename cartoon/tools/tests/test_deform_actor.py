@@ -188,10 +188,11 @@ def _episode_spec(**over):
 
 def test_motion_library_complete():
     import math
-    assert len(dm.NAMES) == 30
     motions = json.loads((CARTOON / "synfig" / "motions.json")
                          .read_text(encoding="utf-8"))["motions"]
-    assert set(dm.NAMES) == set(motions)
+    # every cut-part motion exists here; deform-only extras allowed
+    # (catch, hold_stone)
+    assert set(motions) <= set(dm.NAMES) and len(dm.NAMES) >= 30
     for name in dm.NAMES:
         for i in range(11):
             c = dm.channels(name, i / 10, i * 0.3, 3.0, {"intensity": 0.9})
@@ -233,16 +234,25 @@ def test_episode_scene_engine():
     # lip-sync: visemes while speaking, none after, mouthless art used
     talk = [a["mouth"] for a in arif[6:42]]
     assert all(talk) and len(set(talk)) >= 3
-    assert all(a["mouth"] is None for a in arif[48:])
+    # listener: closed mouth "A" on the mouthless art, never a flap
+    assert all(a["mouth"] == "A" for a in arif[48:])
     assert "front-mouthless" in sif and "front-mouth-" in sif
     # angry face track swaps to the angry drawing (held >= MIN_HOLD)
     assert {a["drawing"] for a in arif[105:135]} == {"angry"}
-    # walking right: travels, uses Arif's right-facing side view
-    assert arif[72]["drawing"] == "right" and arif[95]["dx"] > 0.2
+    # walking right: travels on Arif's walk-cycle drawings (right-facing)
+    walk = set(da.load_rigs()["arif"]["cycles"]["walk"])
+    assert {a["drawing"] for a in arif[50:95]} <= walk
+    assert not any(a["mirror"] for a in arif[50:95])
+    assert arif[95]["dx"] > 0.2
     # running left: Puchu's run cycle frames, mirrored to face left
     run = {a["drawing"] for a in puchu[30:70]}
-    assert run == {"move-1", "move-2"}
-    assert all(a["mirror"] for a in puchu[30:70])
+    assert len(run) >= 2
+    assert run <= set(da.load_rigs()["puchu"]["cycles"]["run"])
+    pdr = da.load_rigs()["puchu"]["drawings"]
+    flip = {"left": "right", "right": "left"}
+    seen = {pdr[a["drawing"]]["faces"] if not a["mirror"]
+            else flip[pdr[a["drawing"]]["faces"]] for a in puchu[30:70]}
+    assert seen == {"left"}        # every run frame faces the travel way
     # jump lifts off the ground; contact shadow stays on the ground
     assert min(a["dy"] for a in puchu[72:108]) < -0.1
     # sleep holds the eyes shut
@@ -333,3 +343,63 @@ def test_scene_level_rig_default():
     sif = sc.to_sif(step=0.5)
     assert "puchu-pose" in sif and "arif-pose" in sif
     assert "arif-torso" in sif                   # the cut-part Arif
+
+
+# ---------------- v38 regressions ----------------
+from synfig import deform_autorig as dar  # noqa: E402
+
+
+@needs_art
+def test_pose_swaps_are_hard_cuts_not_crossfades():
+    """v38 crossfade showed two drawings at once (ghost) and the old
+    drawing with the new one's stretch + no mouth overlay (flash)."""
+    sif = Scene(_spec()).to_sif(step=0.25)
+    for a in _spec()["actors"]:
+        assert f'desc="{a["char"]}-pose"' in sif     # one switch per actor
+
+
+def test_missing_art_drops_only_that_drawing(tmp_path):
+    hand = json.loads((CARTOON / "assets-library" / "rigs"
+                       / "deform-rigs.json").read_text(encoding="utf-8"))
+    hand = {"_cast": {}, "puchu": hand["puchu"]}
+    hand["puchu"]["drawings"]["ghost"] = dict(
+        hand["puchu"]["drawings"]["front"], source="nowhere/missing.png")
+    hand["puchu"]["cycles"] = {"run": ["front", "ghost"]}
+    with pytest.warns(UserWarning, match="missing art"):
+        lib = dar.library(hand, CARTOON / "assets-library",
+                          tmp_path / "cache.json")
+    assert "ghost" not in lib["puchu"]["drawings"]
+    assert "front" in lib["puchu"]["drawings"]
+    assert "run" not in lib["puchu"]["cycles"]   # <2 frames left
+
+
+def test_cover_art_grows_thin_capsule():
+    im = Image.new("RGBA", (120, 120), (0, 0, 0, 0))
+    for y in range(10, 110):
+        for x in range(30, 90):
+            im.putpixel((x, y), (200, 80, 40, 255))
+    thin = {"body": [None, [60, 110], [60, 10], 8, 8]}
+    fixed, missed = dar.cover_art(im, thin)
+    assert missed > 0 and fixed["body"][3] >= 30 and fixed["body"][4] >= 30
+    again, missed2 = dar.cover_art(im, fixed)
+    assert missed2 == 0 and again == fixed
+
+
+@needs_art
+def test_mouth_slots_only_on_front_drawings():
+    for char, rig in RIGS.items():
+        if char.startswith("_"):
+            continue
+        for key, d in rig["drawings"].items():
+            if d.get("mouth"):
+                assert d.get("faces", "front") == "front", (char, key)
+                assert d.get("view", "front") not in (
+                    "left", "right", "back"), (char, key)
+
+
+@needs_art
+def test_arif_front_arms_stay_on_shirt():
+    """Front arms lie on the shirt: >6 deg stretches it (v38 hem pull)."""
+    lim = RIGS["arif"]["drawings"]["front"]["limits"]
+    for bone in ("armL", "armR", "foreL", "foreR"):
+        assert max(abs(v) for v in lim[bone]) <= 6, bone

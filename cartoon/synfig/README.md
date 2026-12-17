@@ -151,6 +151,13 @@ Examples: `episodes/deform-test/scene.json` (Arif + Puchu),
 ~13 s with no validator errors. Local render:
 `python tools/render-scene-local.py <scene.json>`.
 
+Rules learned the hard way (v38): drawing swaps are hard cuts on the
+squash/stretch beat — never crossfade drawings (ghost + flash). Capsules
+must cover every opaque pixel: hand-tuned rigs are auto-grown by
+`deform_autorig.cover_art` with a warning. Mouth slots only on
+front-facing drawings. A drawing whose PNG is missing is dropped with a
+warning.
+
 Limits (verified): bones only bend art that exists. Arif's front arms
 lie on his shirt, so >~6° bends stretch it (`limits` clamp) — big
 gestures are drawing swaps. Expressions are limited to the locked

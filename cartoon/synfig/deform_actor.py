@@ -930,26 +930,16 @@ class DeformActor:
                                  (0.35, 0.16, 0.05, 0.26))
             # local unit = 100 art px; 1 art px -> k canvas px
             k = self.height / float(d["art_h"])
-            # 2-frame crossfade on pose swaps (not cycle frames): kills
-            # the hard 1-frame snap Gemini/Tanvir flagged
-            fade = []
-            for fi, (t, f) in enumerate(zip(times, frames)):
-                amt = 1.0 if f["drawing"] == dkey else 0.0
-                for swap in self.swaps or []:
-                    if swap <= t < swap + 0.084:
-                        si = min(range(len(frames)),
-                                 key=lambda i: abs(frames[i]["t"] - swap))
-                        if f["drawing"] == dkey:
-                            amt = (t - swap) / 0.084
-                        elif si and frames[si - 1]["drawing"] == dkey:
-                            amt = 1.0 - (t - swap) / 0.084
-                fade.append((t, round(amt, 3)))
-            chars.append(_group_layer(
-                dkey, [(0, (0, 0))], [(0, 0)], [(0, (k, k))],
-                _static_group(f"{dkey}-char", inner
-                              + self._deform_layer(d, size, pairs, dkey),
-                              W, H),
-                W, H, amounts=_runs(fade)))
+            # drawing swaps are hard cuts on the squash/stretch beat
+            # (TV practice). A crossfade (v38) showed both drawings at
+            # once, and on the swap frame the OLD drawing carried the new
+            # one's overshoot stretch with its overlay mouth switched off
+            # (1-frame tall open-mouth flash + ghost double exposure).
+            chars.append(_static_group(
+                dkey, _static_group(f"{dkey}-char", inner
+                                    + self._deform_layer(d, size, pairs,
+                                                         dkey), W, H),
+                W, H, scale=(k, k)))
             silbent = _static_group(
                 f"{dkey}-silbent",
                 _import_layer(resolve(sil), tl, br, f"{dkey}-sil")
@@ -972,7 +962,7 @@ class DeformActor:
             if not keys or keys[-1][1] != f["drawing"]:
                 keys.append((t, f["drawing"]))
         swkeys = keys if len(keys) > 1 else keys[0][1]
-        sw = "".join(chars)  # stacked, crossfaded by amount
+        sw = deform.switch_layer(chars, swkeys, desc=f"{self.char}-pose")
         csw = deform.switch_layer(casts, swkeys, desc=f"{self.char}-castsw")
         to_u = self.scene.to_units
         hh = self.height
