@@ -7,6 +7,7 @@
 #   OUT=/kaggle/working/out_soft  where results go (Colab: /content/out_soft)
 #   PILOT=reel                reel = pilot Reel cut at test quality | skip | both
 #   PILOT_SAMPLES=8           Eevee samples for the pilot render
+#   CARTOON_QUALITY=draft     speed preset: draft | normal (default) | final (blender/README.md)
 #   STYLE=toon                render the old cel look instead of the default soft film
 #                             look; results go to out/ (soft: out_soft/) to compare both
 #   ONLY="puchu cast"         run only these stages

@@ -42,6 +42,29 @@ def _pick_style():
 STYLE = _pick_style()
 
 
+def _pick_quality():
+    """Render-speed preset: 'draft' (fast previews / speed probes), 'normal' (default,
+    episode quality) or 'final' (stills for approval sheets, thumbnails).
+    `-- --quality draft` on the Blender command line or CARTOON_QUALITY=draft."""
+    a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+    q = a[a.index('--quality') + 1] if '--quality' in a and a.index('--quality') + 1 < len(a) else None
+    q = (q or os.environ.get('CARTOON_QUALITY') or 'normal').strip().lower()
+    return q if q in ('draft', 'normal', 'final') else 'normal'
+
+
+QUALITY = _pick_quality()
+# per preset: sample cap/floor, max resolution %, screen-trace + GI resolution divisor,
+# shadow map scale, soft-shadow rays/steps, GI steps
+_Q = {
+    'draft':  dict(max_samples=6, min_samples=1, max_percent=50, trace='2', gi='4', shadow=0.5,
+                   rays=1, steps=4, gi_steps=4),
+    'normal': dict(max_samples=64, min_samples=1, max_percent=100, trace='2', gi='2', shadow=1.0,
+                   rays=2, steps=6, gi_steps=6),
+    'final':  dict(max_samples=128, min_samples=32, max_percent=100, trace='1', gi='1', shadow=1.0,
+                   rays=3, steps=8, gi_steps=8),
+}[QUALITY]
+
+
 def _set_inputs(node, **values):
     """Set node inputs by name; silently skip names this Blender version lacks."""
     for key, val in values.items():
@@ -87,7 +110,12 @@ def reset_scene():
 
 
 def setup_render(width=VERTICAL[0], height=VERTICAL[1], fps=FPS, samples=16, percent=100):
-    """Eevee, Standard view transform (keeps palette colours exact), PNG output."""
+    """Eevee, PNG output, tuned by the QUALITY preset (draft / normal / final):
+    sample count and resolution are clamped by the preset; soft-style ray tracing and
+    GI run at half resolution (denoised) except for 'final' stills."""
+    q = _Q
+    samples = max(q['min_samples'], min(q['max_samples'], int(samples)))
+    percent = min(q['max_percent'], int(percent))
     scene = bpy.context.scene
     r = scene.render
     try:
@@ -101,6 +129,9 @@ def setup_render(width=VERTICAL[0], height=VERTICAL[1], fps=FPS, samples=16, per
     r.image_settings.color_mode = 'RGB'
     ee = scene.eevee
     ee.taa_render_samples = samples
+    _set_attrs(ee, shadow_resolution_scale=q['shadow'], use_volumetric_shadows=False)
+    _set_attrs(r, use_motion_blur=False, compositor_device='GPU')   # GPU compositor (fog/grade)
+    scene['render_quality'] = QUALITY
     for attr, val in (('use_raytracing', False), ('use_shadows', True),
                       ('use_gtao', False), ('use_bloom', False)):
         if hasattr(ee, attr):
@@ -113,8 +144,12 @@ def setup_render(width=VERTICAL[0], height=VERTICAL[1], fps=FPS, samples=16, per
     if STYLE == 'soft':
         # screen-space GI/AO + soft shadows; AgX for a gentle film roll-off
         _set_attrs(ee, use_raytracing=True, ray_tracing_method='SCREEN', use_fast_gi=True,
-                   fast_gi_method='GLOBAL_ILLUMINATION', shadow_ray_count=2, shadow_step_count=6,
-                   use_shadow_jitter_viewport=False)
+                   fast_gi_method='GLOBAL_ILLUMINATION', shadow_ray_count=q['rays'],
+                   shadow_step_count=q['steps'], use_shadow_jitter_viewport=False,
+                   fast_gi_resolution=q['gi'], fast_gi_step_count=q['gi_steps'])
+        rto = getattr(ee, 'ray_tracing_options', None)
+        if rto is not None:
+            _set_attrs(rto, resolution_scale=q['trace'], use_denoise=True)
         try:
             scene.view_settings.view_transform = 'AgX'
             # 'Punchy' keeps the palette saturated (Medium High Contrast washed the
@@ -831,23 +866,70 @@ def render_still(path):
     return time.perf_counter() - t
 
 
-def render_frames(out_dir, start, end, prefix='f_', skip_existing=True, log=print):
-    """Render frames one by one (resumable). Returns {frame: seconds}."""
+def render_frame_list(frames, out_dir, prefix='f_', digits=4, on_frame=None):
+    """Render the given frame numbers into out_dir/<prefix><frame>.png, fast.
+
+    Contiguous runs are rendered as ONE animation job each (Blender keeps the render
+    engine, scene sync and compiled shaders between frames, instead of starting a
+    fresh still render per frame). Still resumable: every frame is written as soon
+    as it is done. on_frame(frame, seconds) is called after each written frame.
+    Returns {frame: seconds} (wall time between consecutive writes; the first frame
+    of a run includes engine start-up).
+    """
     scene = bpy.context.scene
     out_dir = os.path.abspath(out_dir)
     os.makedirs(out_dir, exist_ok=True)
-    times = {}
-    for f in range(start, end + 1):
-        path = os.path.join(out_dir, f'{prefix}{f:04d}.png')
-        if skip_existing and os.path.exists(path):
-            continue
-        scene.frame_set(f)
-        scene.render.filepath = path
-        t = time.perf_counter()
-        bpy.ops.render.render(write_still=True)
-        times[f] = time.perf_counter() - t
-        log(f'frame {f}/{end}  {times[f]:.2f}s')
+    frames = sorted(set(int(f) for f in frames))
+    if not frames:
+        return {}
+    runs, a = [], frames[0]
+    for prev, f in zip(frames, frames[1:]):
+        if f != prev + 1:
+            runs.append((a, prev))
+            a = f
+    runs.append((a, frames[-1]))
+    r = scene.render
+    saved = (scene.frame_start, scene.frame_end, scene.frame_step, r.filepath,
+             r.use_file_extension, r.use_overwrite, r.use_placeholder)
+    times, clock = {}, {'t': time.perf_counter()}
+
+    def _written(sc, *_):
+        now = time.perf_counter()
+        f = sc.frame_current
+        times[f] = now - clock['t']
+        clock['t'] = now
+        if on_frame:
+            on_frame(f, times[f])
+
+    bpy.app.handlers.render_write.append(_written)
+    try:
+        r.filepath = os.path.join(out_dir, prefix + '#' * digits)
+        r.use_file_extension, r.use_overwrite, r.use_placeholder = True, True, False
+        for a, b in runs:
+            scene.frame_end = max(b, scene.frame_end)
+            scene.frame_start = a
+            scene.frame_end = b
+            scene.frame_step = 1
+            clock['t'] = time.perf_counter()
+            bpy.ops.render.render(animation=True)
+    finally:
+        if _written in bpy.app.handlers.render_write:
+            bpy.app.handlers.render_write.remove(_written)
+        scene.frame_end = max(saved[1], scene.frame_end)
+        scene.frame_start = saved[0]
+        scene.frame_end = saved[1]
+        scene.frame_step = saved[2]
+        (r.filepath, r.use_file_extension, r.use_overwrite, r.use_placeholder) = saved[3:]
     return times
+
+
+def render_frames(out_dir, start, end, prefix='f_', skip_existing=True, log=print):
+    """Render frames start..end (resumable: existing PNGs are skipped). Returns {frame: seconds}."""
+    out_dir = os.path.abspath(out_dir)
+    todo = [f for f in range(start, end + 1)
+            if not (skip_existing and os.path.exists(os.path.join(out_dir, f'{prefix}{f:04d}.png')))]
+    return render_frame_list(todo, out_dir, prefix, 4,
+                             on_frame=lambda f, dt: log(f'frame {f}/{end}  {dt:.2f}s'))
 
 
 def gpu_name():

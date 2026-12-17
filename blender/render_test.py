@@ -243,6 +243,7 @@ def main():
     t_setup = time.perf_counter()
     C.reset_scene()
     scene = C.setup_render(*C.VERTICAL, samples=samples, percent=percent)
+    samples, percent = scene.eevee.taa_render_samples, scene.render.resolution_percentage  # after preset
     scene.frame_start, scene.frame_end = 1, N_FRAMES
     C.setup_world()
     C.add_lights()
@@ -277,7 +278,7 @@ def main():
         'host': platform.node(),
         'resolution': [scene.render.resolution_x * percent // 100,
                        scene.render.resolution_y * percent // 100],
-        'samples': samples,
+        'samples': samples, 'quality': C.QUALITY, 'style': C.STYLE,
         'frames_rendered': len(times),
         'frame_range': [a, b],
         'setup_seconds': round(setup_s, 2),

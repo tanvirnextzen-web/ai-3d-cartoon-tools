@@ -59,6 +59,22 @@ $B -b ... -P blender/cast_sheet.py          -- --who arif --out renders/cast_v2
 - drives the face shape keys from the rig controls;
 - rotates the eyeballs for looking.
 
+## Speed presets (`--quality` / `CARTOON_QUALITY`)
+Add `--quality draft|normal|final` after `--` on any Blender command, or set
+`CARTOON_QUALITY` (e.g. `!CARTOON_QUALITY=draft bash kaggle/run_all_tests.sh`).
+
+| preset | samples | resolution | soft ray tracing / GI | soft shadows | use for |
+|---|---|---|---|---|---|
+| draft | at most 6 | at most 50% | half / quarter res | 1 ray, half-size maps | speed probes, blocking |
+| normal (default) | as asked (16) | as asked | half res, denoised | 2 rays | episodes |
+| final | at least 32 | as asked | full res | 3 rays | approval sheets, thumbnails |
+
+Frame sequences (clip test, episodes) now render each run of consecutive frames as one
+animation job instead of one still render per frame, which avoids restarting the render
+engine every frame. Still resumable: finished PNGs are kept and skipped on the next run.
+Reports (`render_report.json`, `report.json`) record the real samples, resolution,
+preset and style. Speed gains are not measured yet: compare sec/frame on the next run.
+
 ## Two looks: `soft` (default since 2026-12-17) and `toon` (option)
 Tanvir approved `soft` as the default for new work (UPGRADE-SOFT.md). Add `--style toon`
 after `--` on any Blender command, or set `CARTOON_STYLE=toon`

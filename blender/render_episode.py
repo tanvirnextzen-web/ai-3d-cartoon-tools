@@ -84,18 +84,18 @@ def main():
 
     scene = info['scene']
     times = []
-    for i, (f, s) in enumerate(pending):
-        scene.frame_set(f)
-        scene.render.filepath = os.path.join(frames_dir, f'f_{f:05d}.png')
-        ts = time.perf_counter()
-        bpy.ops.render.render(write_still=True)
-        dt = time.perf_counter() - ts
+    shot_of = dict(pending)
+
+    def on_frame(f, dt):
         times.append(dt)
-        recent = times[-20:] if len(times) > 1 else times
-        avg = sum(recent[1:] or recent) / len(recent[1:] or recent)
-        eta = avg * (len(pending) - i - 1)
-        log(f'frame {f}/{n} shot@{s["start"]:.2f}s {s.get("type", "")} {dt:.2f}s '
-            f'| {i + 1}/{len(pending)} | ETA {fmt(eta)}')
+        recent = times[-20:]
+        steady = recent[1:] or recent
+        eta = sum(steady) / len(steady) * (len(pending) - len(times))
+        s = shot_of.get(f, {})
+        log(f'frame {f}/{n} shot@{s.get("start", 0):.2f}s {s.get("type", "")} {dt:.2f}s '
+            f'| {len(times)}/{len(pending)} | ETA {fmt(eta)}')
+    # contiguous frames render as one animation job each (faster than a still per frame)
+    C.render_frame_list([f for f, _ in pending], frames_dir, 'f_', 5, on_frame=on_frame)
 
     video = None
     all_done = all(os.path.exists(os.path.join(frames_dir, f'f_{f:05d}.png')) for f in range(1, n + 1))
@@ -112,7 +112,9 @@ def main():
         'frames_rendered_this_run': len(times), 'all_frames_done': all_done,
         'sec_per_frame_mean': round(sum(steady) / len(steady), 3) if steady else None,
         'first_frame_seconds': round(times[0], 2) if times else None,
-        'wall_seconds': round(time.perf_counter() - t0, 1), 'samples': samples, 'percent': percent,
+        'wall_seconds': round(time.perf_counter() - t0, 1),
+        'samples': scene.eevee.taa_render_samples, 'percent': scene.render.resolution_percentage,
+        'quality': C.QUALITY, 'style': C.STYLE,
         'blender': bpy.app.version_string, 'engine': scene.render.engine, 'gpu': C.gpu_name(),
         'host': platform.node(), 'video_only': video,
     }
