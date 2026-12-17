@@ -1,0 +1,50 @@
+# Soft-style upgrade list (2026-12-17, Tanvir approved)
+
+Goal: get Blender soft look as close as possible to Pixar/AI-video
+reference (smooth models, detailed environment, cinematic color).
+Target ~70-75% of reference detail with consistent cast + lip-sync.
+Style target refs: references/style-target/ (Arif + Puchu smooth).
+Postmortem: POSTMORTEM-realistic-reference.md. Posting stays PAUSED.
+Default style for new work: soft (toon kept as option).
+
+## Priority 1 — Arif geometry (biggest gap)
+- Bigger head, bigger glossy eyes, chubby cheeks + blush discs
+- Hair: sculpted clumps/strands (not ball clusters), side sweep fringe,
+  dark brown with warm highlight, no scalp gaps
+- Outfit: hoodie (teal) with pocket + drawstrings, jeans, sneakers;
+  cloth fold shading via bump/crease geometry, not flat color
+- Thicker arms/legs, proper hands with fingers, neck + ears
+- Skin: warm tone, subsurface-look (sheen + soft wrap light), nose bridge
+
+## Priority 2 — Puchu polish
+- Deeper saturated orange (current soft render is pale/washed)
+- Stripe texture on body/tail/forehead, fur sheen stronger
+- Fix cheek bumps visible in side profile
+- Bigger muzzle, pink nose gloss, whiskers thinner/lighter
+- Eye gloss: two specular highlights, green iris gradient
+
+## Priority 3 — Environment (Shimulpara soft set)
+- Render existing set in soft style first, sheet for approval
+- Foliage density: trees with leaf clumps, bushes, grass tufts, flowers
+- Ground texture: dirt path, grass patches, scattered leaves/stones
+- Props with texture: wood grain, tin roof, clay pots, bamboo fence
+- Background depth: layered trees + fog, sky gradient
+
+## Priority 4 — Lighting + color
+- Warm key sun + cool fill + rim light on characters
+- Soft shadows, contact shadow under feet/paws
+- Fake god rays / light shafts where suitable, dust particles optional
+- Color grade: warm highlights, teal shadows, saturated but not clipped
+- AgX look tuned; check skin/fur not washed out
+
+## Priority 5 — Camera + acting
+- Frame characters bigger (Arif sheet too small in frame)
+- Expression sheets in soft style for full cast, approval per character
+- Blink/breathing/head-bob micro-life in animate.py soft renders
+- 15s dialogue test in soft style, then pilot only on Tanvir approval
+
+## Rules
+- Show sheet, lock only when Tanvir says; change only named element
+- Keep best version fallback; small commits, pull before push
+- No telemetry, no secrets, public repo
+- Render test on Colab T4 (STYLE=soft), report sec/frame + sheets
