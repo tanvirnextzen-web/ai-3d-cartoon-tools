@@ -27,7 +27,7 @@ if command -v apt-get >/dev/null 2>&1; then
   $SUDO apt-get update -qq
   $SUDO apt-get install -y -qq --no-install-recommends \
     libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 \
-    libgl1 libegl1 libglu1-mesa xz-utils xvfb ffmpeg >/dev/null
+    libgl1 libegl1 libglu1-mesa xz-utils xvfb ffmpeg zip fonts-noto-core >/dev/null
 fi
 
 if [ -x "$DEST/blender" ] && "$DEST/blender" --version 2>/dev/null | grep -q "$BLENDER_VERSION"; then
@@ -45,6 +45,21 @@ else
   mkdir -p "$DEST"
   tar -xJf "$WORK/$TARBALL" -C "$DEST" --strip-components=1
 fi
+
+# Node >= 18 for cartoon/tools/gen-audio.mjs (uses node: imports; Ubuntu's apt node is too old)
+NODE_VERSION="${NODE_VERSION:-20.18.1}"
+if ! command -v node >/dev/null 2>&1 || [ "$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)" -lt 18 ]; then
+  echo "== install Node $NODE_VERSION =="
+  NT="node-v${NODE_VERSION}-linux-x64.tar.xz"
+  curl -fsSL -o "$WORK/$NT" "https://nodejs.org/dist/v${NODE_VERSION}/$NT"
+  curl -fsSL -o "$WORK/node.sums" "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt"
+  (cd "$WORK" && awk -v f="$NT" '$2==f {print $1 "  " f; n++} END {exit n?0:1}' node.sums | sha256sum -c -)
+  rm -rf /opt/node && mkdir -p /opt/node
+  tar -xJf "$WORK/$NT" -C /opt/node --strip-components=1
+  ln -sf /opt/node/bin/node /usr/local/bin/node
+fi
+node --version
+
 rm -rf "$WORK"
 ln -sf "$DEST/blender" /usr/local/bin/blender 2>/dev/null || true
 

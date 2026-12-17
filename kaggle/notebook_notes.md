@@ -1,52 +1,66 @@
-# Kaggle notebook steps — 3D Puchu experiments
+# Kaggle notebook steps: run every 3D test in one session
 
 **Experiments only.** Kaggle's terms are personal, non-commercial, and treat
-server farming as abuse. Never run regular Page production renders here. Main
-render route = Home PC (Windows, never-sleep) / InstaBox, Blender Eevee.
+server farming as abuse. Tests, speed checks and test-quality renders are fine.
+Never run regular Page production renders here. Main render route = Home PC
+(Windows, never-sleep) / InstaBox, Blender Eevee.
 
 ## Session facts
 - Accelerator: **GPU T4 x2**. TPU cannot run Blender.
 - Quota is about 30 GPU hours a week. Stop the session as soon as the run is done.
-- `/kaggle/working` is temporary: it is wiped when the session closes, apart from
-  what you explicitly save as notebook output. **Never leave the only copy here.**
-- Internet must be ON in notebook settings, for the Blender download and git.
+- `/kaggle/working` is wiped when the session closes. **Download `outputs.zip` before stopping.**
+- Internet must be ON in notebook settings. Blender and Node are downloaded with checksum checks.
 
 ## Steps
-1. New notebook → Settings → Accelerator: GPU T4 x2, Internet: On.
-2. Get the code (public repo, no token needed to read):
-   ```
-   !git clone --depth 1 -b main https://github.com/tanvirnextzen-web/ai-3d-cartoon-tools.git /kaggle/temp/repo
-   %cd /kaggle/temp/repo
-   ```
-   (For an experiment branch, use `-b <branch>`.)
-3. Install Blender (about 1–2 min) and check it:
+1. New notebook → Settings → Accelerator: **GPU T4 x2**, Internet: **On**.
+2. Get the code. Use one of the two ways (no token in the notebook, ever):
+   - **A. From GitHub** (once the branch is pushed; the repo is public):
+     ```
+     !git clone --depth 1 -b 3d-phase1-puchu https://github.com/tanvirnextzen-web/ai-3d-cartoon-tools.git /kaggle/temp/repo
+     %cd /kaggle/temp/repo
+     ```
+   - **B. From a bundle** (when the push is blocked): upload `ai-3d-cartoon-tools.bundle`
+     as a private Kaggle Dataset, add it to the notebook, then:
+     ```
+     !git clone -b 3d-phase1-puchu /kaggle/input/*/ai-3d-cartoon-tools.bundle /kaggle/temp/repo
+     %cd /kaggle/temp/repo
+     ```
+3. Install Blender 4.5.9, Node 20, ffmpeg, xvfb and the Bangla font (about 2 min):
    ```
    !bash kaggle/setup_blender.sh
-   !blender --version          # acceptance test for plan step 1.1
    ```
-4. One test frame (plan 1.2). Try plain background first. If Eevee cannot
-   create a GPU context, use the xvfb line instead:
+   Plan 1.1 acceptance: it prints `Blender 4.5.9`.
+4. Run every test (a first full run takes roughly 30–90 min; this is a guess,
+   so measure it):
    ```
-   !blender -b --factory-startup --offline-mode --python-exit-code 1 -P blender/common.py -- --out /kaggle/working/test_frame.png
-   !xvfb-run -a -s "-screen 0 1280x1280x24" blender -b --factory-startup --offline-mode --python-exit-code 1 -P blender/common.py -- --out /kaggle/working/test_frame.png
+   !bash kaggle/run_all_tests.sh
    ```
-5. Puchu approval stills (plan 1.3) and the 5 s clip with speed report (plan 1.4):
-   ```
-   !blender -b --factory-startup --offline-mode --python-exit-code 1 -P blender/puchu_model.py -- --out /kaggle/working/puchu
-   !blender -b --factory-startup --offline-mode --python-exit-code 1 -P blender/render_test.py -- --out /kaggle/working/puchu_test
-   ```
-   Kaggle has no Edge/Chrome, so the review sheets fall back to English-only labels.
-6. **Before stopping, back up (rule 3):**
-   ```
-   !cd /kaggle/working && zip -qr outputs.zip puchu puchu_test test_frame.png
-   ```
-   Download `outputs.zip` from the Output panel to the IKri computer, then copy it
-   to the Home PC. Push any code changes to GitHub from your own machine. Never
-   put a GitHub token in a Kaggle notebook: the repo is public.
-7. Stop the session.
+   In order:
 
-## What to report back
-- `blender --version` output (verified or failed).
-- Whether Eevee rendered without xvfb, with xvfb, or not at all. If not at all,
-  give the error lines.
-- `puchu_test/report.md` (seconds per frame), compared with the Home PC numbers.
+   | stage | plan item | output in `/kaggle/working/out` |
+   |---|---|---|
+   | `gl_plain` / `gl_xvfb` | 1.2: Eevee GPU context, test frame | `test_frame.png` |
+   | `puchu` | 1.3: turnaround, expression and mouth sheets | `puchu/*.png` |
+   | `clip` | 1.4: 5 s walk-and-wave clip, sec/frame | `puchu_test/puchu_test.mp4`, `strip.png`, `report.md` |
+   | `cast_<name>` | 2.1: one approval sheet set per character | `cast/<name>/turnaround.png`, `expressions.png`, `mouths.png` |
+   | `set` | 2.2: Shimulpara stills | `set/set_sheet.png` |
+   | `dialogue` | 2.3: 15 s two-character test, full pipeline + QC | `episodes/test-dialogue/yt/final.mp4`, `qc-report.md` |
+   | `pilot_dry`, `pilot` | 3.1–3.4: pilot Reel at test quality (8 samples) | `episodes/pilot-3d/reel/final.mp4`, `qc-report.md`, `contact-sheet.png` |
+
+   - A failed stage does not stop the run.
+   - To re-run only some stages: `!ONLY="cast set" bash kaggle/run_all_tests.sh`.
+   - To skip the pilot: `PILOT=skip`. For both pilot cuts: `PILOT=both`.
+   - The episodes run on placeholder silence unless the real voice WAVs are in
+     `episodes/<ep>/audio-src/`. Those WAVs are not in git; upload them as a Dataset and
+     copy them there. Placeholder audio means the mouths move on estimated timing only,
+     and QC reports this.
+   - Kaggle has no Edge/Chrome, so sheet labels fall back to English. The video
+     subtitles are burned in with libass and the Noto Bengali font, which shapes Bangla correctly.
+5. **Backup before stopping (rule 3):** download `/kaggle/working/outputs.zip` from
+   the Output panel. Copy it to the Home PC. Then stop the session.
+
+## What to send back
+- `out/SUMMARY.md`: PASS/FAIL per stage, times, speed report.
+- `out/ERRORS.md` and `out/logs/<stage>.log` for every FAIL. The coding agent fixes from these.
+- The sheets and videos go to Tanvir for approval. PASS only means the file was made;
+  look at every image and video by eye before calling anything good.

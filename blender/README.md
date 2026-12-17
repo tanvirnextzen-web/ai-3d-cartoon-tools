@@ -8,6 +8,7 @@ Blender 4.5 LTS (tested on 4.5.9), Eevee, run headless. No network, no telemetry
 | `common.py` | Scene setup: Eevee 720x1280 @ 24 fps, toon materials with ink outline, sun + fill, ground, contact shadow, mesh helpers, frame renderer |
 | `puchu_model.py` | Procedural Puchu: model, rig, expressions, mouth shapes. Run it to get approval stills |
 | `sheets.py` | Labelled review sheets. Bangla labels go through headless Edge/Chrome; English-only ffmpeg fallback |
+| `../kaggle/run_all_tests.sh` | Kaggle: runs every test below in one session; writes SUMMARY.md, ERRORS.md and outputs.zip |
 | `render_test.py` | 5 s test clip (walk-in with real travel → turn → look → happy wave), MP4, frame strip and seconds-per-frame report |
 | `rigkit.py` | Shared rig and face kit for the cast: armature builder, eyes and lids, brows, mouth shapes, drivers |
 | `cast/` | Cast registry (`cast.build(name)`), specs for all 8 other characters, `humanoid.py` (people), `critter.py` (Bhulu, Mini) |
@@ -61,7 +62,7 @@ plus pure-Python smoke tests of the timeline and subtitles.
 - 1.2 common.py: **verified.** Test frame rendered on the laptop, before the code-only rule.
 - 1.3 puchu_model.py: first pass **verified rendering**. Second-pass fixes are **coded, not rendered.**
 - 1.4 render_test.py: **coded, not rendered.**
-- 1.1 kaggle/setup_blender.sh: **coded, not run on Kaggle.**
+- 1.1 kaggle/setup_blender.sh (+ Node, Bangla font) and kaggle/run_all_tests.sh: **coded, not run on Kaggle.**
 - 2.1 cast (rigkit, cast/, cast_sheet.py): **coded, never rendered.** Every character is a draft
   until Tanvir approves its sheet.
 - 2.2 sets/shimulpara.py: **coded, never rendered.**
