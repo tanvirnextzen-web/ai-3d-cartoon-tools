@@ -1,0 +1,201 @@
+{
+ "title": "কান খাড়া রাখো!",
+ "idiom": "কান খাড়া রাখা = মন দিয়ে শোনা, সজাগ থাকা",
+ "fps": 24,
+ "bg": "bg-uthan",
+ "voices": {
+  "puchu": "Zephyr",
+  "arif": "Puck",
+  "ma": "Sulafat",
+  "bhulu": "(bark SFX / TBD)"
+ },
+ "lines": [
+  {
+   "speaker": "puchu",
+   "text": "কান খাড়া! আরো খাড়া! একদম আকাশ পর্যন্ত!",
+   "emotion": "excited",
+   "action": "hold_ears",
+   "hook": "পুচু কান টেনে কী করছে?!",
+   "cast": [
+    "puchu",
+    "arif",
+    "bhulu"
+   ],
+   "gapAfter": 0.4
+  },
+  {
+   "speaker": "puchu",
+   "text": "",
+   "actionDur": 2.4,
+   "shot": "wide",
+   "actions": [
+    {
+     "who": "puchu",
+     "type": "walk_to",
+     "to": [
+      0.9,
+      0.35
+     ],
+     "at": 0.0,
+     "heading": -15
+    },
+    {
+     "who": "puchu",
+     "type": "hold_ears",
+     "at": 0.0,
+     "duration": 2.4
+    }
+   ]
+  },
+  {
+   "speaker": "arif",
+   "text": "পুচু! দুই পা দিয়ে কান টেনে ধরেছো কেন?",
+   "emotion": "confused",
+   "reactions": {
+    "bhulu": "curious"
+   },
+   "gapAfter": 0.4
+  },
+  {
+   "speaker": "puchu",
+   "text": "মা বলেছে, দুধওয়ালা আসবে, কান খাড়া রাখতে!",
+   "emotion": "proud",
+   "action": "hold_ears",
+   "gapAfter": 0.45
+  },
+  {
+   "speaker": "arif",
+   "text": "হা হা! কান খাড়া মানে কান টানা না!",
+   "emotion": "laughing",
+   "gapAfter": 0.35
+  },
+  {
+   "speaker": "bhulu",
+   "text": "ঘেউ! ঘেউ!",
+   "emotion": "excited",
+   "action": "bark",
+   "reactions": {
+    "puchu": "scared"
+   },
+   "actions": [
+    {
+     "who": "puchu",
+     "type": "scared_jump",
+     "at": 0.2
+    }
+   ],
+   "gapAfter": 0.3
+  },
+  {
+   "speaker": "puchu",
+   "text": "বাপরে! কান টানতে টানতে কিছুই শুনি না!",
+   "emotion": "scared",
+   "gapAfter": 0.45
+  },
+  {
+   "speaker": "puchu",
+   "text": "",
+   "actionDur": 2.0,
+   "shot": "wide",
+   "actions": [
+    {
+     "who": "puchu",
+     "type": "walk_to",
+     "to": [
+      -1.45,
+      0.55
+     ],
+     "at": 0.0,
+     "heading": 20
+    },
+    {
+     "who": "puchu",
+     "type": "shiver",
+     "at": 1.0,
+     "duration": 1.0
+    }
+   ]
+  },
+  {
+   "speaker": "arif",
+   "text": "কান খাড়া রাখা মানে মন দিয়ে শোনা, সজাগ থাকা।",
+   "emotion": "explaining",
+   "action": "point",
+   "gapAfter": 0.5
+  },
+  {
+   "speaker": "arif",
+   "text": "যেমন ক্লাসে স্যার পড়ালে মন দিয়ে শুনতে হয়।",
+   "emotion": "explaining",
+   "action": "talk",
+   "actions": [
+    {
+     "who": "puchu",
+     "type": "walk_to",
+     "to": [
+      0.0,
+      0.0
+     ],
+     "at": 0.3,
+     "heading": 0
+    }
+   ],
+   "gapAfter": 0.45
+  },
+  {
+   "speaker": "puchu",
+   "text": "তাহলে কান টানা লাগবে না? বাঁচলাম!",
+   "emotion": "happy",
+   "action": "shrug",
+   "gapAfter": 0.45
+  },
+  {
+   "speaker": "ma",
+   "text": "দুধওয়ালা তো এসে চলে গেল! কেউ শুনলে না?",
+   "emotion": "surprised",
+   "enter": "left",
+   "reactions": {
+    "puchu": "shocked",
+    "arif": "surprised"
+   },
+   "gapAfter": 0.4
+  },
+  {
+   "speaker": "puchu",
+   "text": "অ্যাঁ! কান খাড়া ছিল, তবু শুনলাম না!",
+   "emotion": "shocked",
+   "gapAfter": 0.4
+  },
+  {
+   "speaker": "arif",
+   "text": "কারণ তুমি কান টানছিলে, শুনছিলে না!",
+   "emotion": "happy",
+   "reactions": {
+    "ma": "laughing"
+   },
+   "gapAfter": 0.45
+  },
+  {
+   "speaker": "puchu",
+   "text": "এবার থেকে কান খাড়া, মন দিয়ে শুনব!",
+   "emotion": "happy",
+   "action": "nod",
+   "only": "yt",
+   "gapAfter": 0.4
+  },
+  {
+   "speaker": "puchu",
+   "text": "ওহো! আমি তো উল্টাই বুঝলাম!",
+   "emotion": "laughing",
+   "punchline": true,
+   "gapAfter": 0.2
+  },
+  {
+   "speaker": "puchu",
+   "text": "আমি তো উল্টাই বুঝলাম!",
+   "emotion": "happy",
+   "outro": true,
+   "gapAfter": 0
+  }
+ ]
+}

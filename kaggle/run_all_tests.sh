@@ -1,0 +1,128 @@
+#!/usr/bin/env bash
+# run_all_tests.sh: run every 3D test in ONE Kaggle GPU session (EXPERIMENTS ONLY).
+#
+# Usage (notebook cell, from the repo root, after setup_blender.sh):
+#   !bash kaggle/run_all_tests.sh
+# Options (env vars):
+#   OUT=/kaggle/working/out   where results go
+#   PILOT=reel                reel = pilot Reel cut at test quality | skip | both
+#   PILOT_SAMPLES=8           Eevee samples for the pilot render
+#   ONLY="puchu cast"         run only these stages
+#                             (gl puchu clip cast set dialogue pilot)
+#
+# Each stage writes OUT/logs/<stage>.log. A failing stage is recorded and the script
+# moves on to the next one. OUT/SUMMARY.md lists PASS/FAIL for every stage, with times
+# and the last error lines. At the end everything except raw frames is zipped to
+# /kaggle/working/outputs.zip. DOWNLOAD IT before stopping the session (backup rule).
+# Never posts or uploads anything. Kaggle = experiments only, never Page production.
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+OUT="${OUT:-/kaggle/working/out}"
+PILOT="${PILOT:-reel}"
+PILOT_SAMPLES="${PILOT_SAMPLES:-8}"
+ONLY="${ONLY:-gl puchu clip cast set dialogue pilot}"
+FONTS="/usr/share/fonts/truetype/noto"
+BL_REAL="$(command -v blender || echo /opt/blender/blender)"
+mkdir -p "$OUT/logs"
+SUM="$OUT/SUMMARY.md"
+export PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1
+
+want() { [[ " $ONLY " == *" $1 "* ]]; }
+
+{
+  echo "# 3D test run: $(date -u '+%Y-%m-%d %H:%M UTC')"
+  echo
+  echo "- commit: $(git rev-parse --short HEAD 2>/dev/null || echo '?') ($(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo '?'))"
+  echo "- blender: $("$BL_REAL" --version 2>/dev/null | head -n1)"
+  echo "- gpu: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | paste -sd, - || echo none)"
+  echo "- node: $(node --version 2>/dev/null || echo MISSING) | ffmpeg: $(ffmpeg -version 2>/dev/null | head -n1 | cut -d' ' -f3)"
+  echo
+  echo "| stage | result | seconds | check |"
+  echo "|---|---|---|---|"
+} > "$SUM"
+FAILS=()
+
+# stage NAME EXPECTED_FILE CMD... : runs CMD, PASS only if exit 0 AND the file exists
+stage() {
+  local name="$1" expect="$2"; shift 2
+  local log="$OUT/logs/$name.log" t0=$SECONDS rc res
+  echo "== [$name] $(date -u +%H:%M:%S) =="
+  "$@" > "$log" 2>&1; rc=$?
+  if [ $rc -eq 0 ] && { [ -z "$expect" ] || [ -s "$expect" ]; }; then res=PASS; else res=FAIL; FAILS+=("$name"); fi
+  echo "| $name | $res | $((SECONDS - t0)) | ${expect#$OUT/} (exit $rc) |" >> "$SUM"
+  echo "   -> $res (exit $rc, $((SECONDS - t0)) s)"
+  if [ $res = FAIL ]; then
+    { echo; echo "<details><summary>$name: last error lines</summary>"; echo; echo '```';
+      grep -iE "error|traceback|exception|fail" "$log" | tail -n 15; echo '---'; tail -n 25 "$log";
+      echo '```'; echo "</details>"; echo; } >> "$OUT/ERRORS.md"
+  fi
+}
+
+# --- 1. GL context: plain background, else xvfb. A wrapper keeps the choice for every stage.
+BL=/usr/local/bin/blender-run
+BARGS=(-b --factory-startup --offline-mode --python-exit-code 1)
+if want gl || [ ! -x "$BL" ]; then
+  printf '#!/usr/bin/env bash\nexec "%s" "$@"\n' "$BL_REAL" > "$BL"; chmod +x "$BL"
+  stage gl_plain "$OUT/test_frame.png" "$BL" "${BARGS[@]}" -P blender/common.py -- --out "$OUT/test_frame.png"
+  if [ ! -s "$OUT/test_frame.png" ]; then
+    printf '#!/usr/bin/env bash\nexec xvfb-run -a -s "-screen 0 1920x1920x24" "%s" "$@"\n' "$BL_REAL" > "$BL"; chmod +x "$BL"
+    stage gl_xvfb "$OUT/test_frame.png" "$BL" "${BARGS[@]}" -P blender/common.py -- --out "$OUT/test_frame.png"
+  fi
+  echo "- blender wrapper: \`$(tail -n1 "$BL")\`" >> "$OUT/env.md"
+fi
+
+# --- 2. Puchu approval stills (1.3) and the 5 s clip + sec/frame report (1.4)
+want puchu && stage puchu "$OUT/puchu/puchu_turnaround.png" \
+  "$BL" "${BARGS[@]}" -P blender/puchu_model.py -- --out "$OUT/puchu"
+want clip && stage clip "$OUT/puchu_test/puchu_test.mp4" \
+  "$BL" "${BARGS[@]}" -P blender/render_test.py -- --out "$OUT/puchu_test"
+
+# --- 3. Cast sheets (2.1): one stage per character, so a crash in one doesn't hide the rest
+if want cast; then
+  for who in arif rahim-dadu mitu ma rasel karim-chacha bhulu mini; do
+    stage "cast_$who" "$OUT/cast/$who/turnaround.png" \
+      "$BL" "${BARGS[@]}" -P blender/cast_sheet.py -- --who "$who" --out "$OUT/cast"
+  done
+fi
+
+# --- 4. Shimulpara set stills (2.2)
+want set && stage set "$OUT/set/set_sheet.png" \
+  "$BL" "${BARGS[@]}" -P blender/sets/shimulpara.py -- --out "$OUT/set"
+
+# --- 5. 15 s two-character dialogue test (2.3), placeholder audio, full pipeline incl. QC
+latest() { ls -d "episodes/$1/build"/v* 2>/dev/null | sort | tail -n1; }
+keep() {  # copy a build version into OUT without raw frames
+  local src="$1" dst="$OUT/episodes/$2"; [ -n "$src" ] || return 0
+  rm -rf "$dst"; mkdir -p "$dst"; cp -a "$src/." "$dst/"; find "$dst" -name 'f_*.png' -delete
+}
+if want dialogue; then
+  stage dialogue "" python pipeline/make_episode_3d.py episodes/test-dialogue --cuts yt \
+    --blender "$BL" --samples 8 --fonts-dir "$FONTS"
+  keep "$(latest test-dialogue)" test-dialogue
+  [ -s "$OUT/episodes/test-dialogue/yt/final.mp4" ] || { FAILS+=("dialogue_final"); echo "| dialogue_final | FAIL | - | yt/final.mp4 missing |" >> "$SUM"; }
+fi
+
+# --- 6. Pilot (3.1–3.4), at test quality only. Dry run first (timeline + subs), then render.
+if want pilot && [ "$PILOT" != skip ]; then
+  stage pilot_dry "" python pipeline/make_episode_3d.py episodes/pilot-3d --skip-render --fonts-dir "$FONTS"
+  CUTS=reel; [ "$PILOT" = both ] && CUTS=reel,yt
+  stage pilot "" python pipeline/make_episode_3d.py episodes/pilot-3d --cuts "$CUTS" \
+    --blender "$BL" --samples "$PILOT_SAMPLES" --fonts-dir "$FONTS"
+  keep "$(latest pilot-3d)" pilot-3d
+  [ -s "$OUT/episodes/pilot-3d/reel/final.mp4" ] || { FAILS+=("pilot_final"); echo "| pilot_final | FAIL | - | reel/final.mp4 missing |" >> "$SUM"; }
+fi
+
+# --- 7. Report + backup zip (raw frames left out: they are rebuildable and large)
+{
+  echo
+  if [ ${#FAILS[@]} -eq 0 ]; then echo "**All stages PASS.** Still look at every sheet/video by eye; PASS only means the file was made."
+  else echo "**FAILED: ${FAILS[*]}**. See ERRORS.md and logs/<stage>.log. Send them to the coding agent."; fi
+  [ -f "$OUT/puchu_test/report.md" ] && { echo; echo "## Speed (render_test)"; cat "$OUT/puchu_test/report.md"; }
+} >> "$SUM"
+cd "$OUT/.." && rm -f outputs.zip && zip -qr outputs.zip "$(basename "$OUT")" -x '*/frames/*' '*/f_*.png'
+echo
+cat "$SUM"
+echo
+echo "BACKUP: download $(pwd)/outputs.zip ($(du -h outputs.zip | cut -f1)) NOW, then stop the session."
