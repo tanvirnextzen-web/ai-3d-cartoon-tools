@@ -1,0 +1,14 @@
+{
+ "title": "ডায়লগ টেস্ট",
+ "idiom": "plan 2.3 acceptance: 15s two-character dialogue, mouth on the speaking face every frame",
+ "fps": 24,
+ "bg": "bg-uthan",
+ "voices": {"puchu": "Zephyr", "arif": "Puck"},
+ "lines": [
+  {"speaker": "arif", "text": "পুচু, আজকে কী শিখলি?", "emotion": "curious", "cast": ["arif", "puchu"], "to": "puchu", "gapAfter": 0.6, "reactions": {"puchu": "happy"}},
+  {"speaker": "puchu", "text": "আমি শিখলাম, চোখ কপালে তোলা!", "emotion": "excited", "action": "look_around", "to": "arif", "gapAfter": 0.6},
+  {"speaker": "arif", "text": "মানে? তুই কী করলি?", "emotion": "confused", "action": "think", "to": "puchu", "gapAfter": 0.6},
+  {"speaker": "puchu", "text": "চোখ দুটো কপালে তুলতে চেষ্টা করলাম!", "emotion": "proud", "action": "wag", "to": "arif", "gapAfter": 0.6, "reactions": {"arif": "shocked"}},
+  {"speaker": "arif", "text": "হা হা! ওটা তো অবাক হওয়া রে!", "emotion": "laughing", "punchline": true, "to": "puchu", "gapAfter": 0.6, "reactions": {"puchu": "surprised"}}
+ ]
+}
