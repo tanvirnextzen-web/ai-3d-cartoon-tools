@@ -10,7 +10,9 @@
 #   STYLE=soft                render in the smooth film look (default toon); results go
 #                             to /kaggle/working/out_soft so both looks can be compared
 #   ONLY="puchu cast"         run only these stages
-#                             (gl puchu clip cast set dialogue pilot)
+#                             (gl models puchu clip cast set dialogue pilot)
+#   CARTOON_ASSETS=/kaggle/input/<dataset>/assets3d   hand-made models (blender/MODEL-SPEC.md);
+#                             when present they replace the procedural cast everywhere
 #
 # Each stage writes OUT/logs/<stage>.log. A failing stage is recorded and the script
 # moves on to the next one. OUT/SUMMARY.md lists PASS/FAIL for every stage, with times
@@ -26,7 +28,7 @@ export CARTOON_STYLE="$STYLE"            # read by blender/common.py
 if [ "$STYLE" = soft ]; then OUT="${OUT:-/kaggle/working/out_soft}"; else OUT="${OUT:-/kaggle/working/out}"; fi
 PILOT="${PILOT:-reel}"
 PILOT_SAMPLES="${PILOT_SAMPLES:-8}"
-ONLY="${ONLY:-gl puchu clip cast set dialogue pilot}"
+ONLY="${ONLY:-gl models puchu clip cast set dialogue pilot}"
 FONTS="/usr/share/fonts/truetype/noto"
 BL_REAL="$(command -v blender || echo /opt/blender/blender)"
 mkdir -p "$OUT/logs"
@@ -99,6 +101,16 @@ if want gl || [ ! -x "$BL" ]; then
     echo "$R" | grep -qi 'llvmpipe\|softpipe\|swrast' && \
       echo "- **WARNING: Eevee is on the CPU (software GL), not the T4.** Times are not GPU times. Send logs/gl_*.log."
   } >> "$SUM.head"
+fi
+
+# --- 1b. Hand-made models (MODEL-SPEC.md): validate every model file that exists
+if want models; then
+  ADIR="${CARTOON_ASSETS:-$ROOT/assets3d}"
+  if ls "$ADIR"/*/*.blend >/dev/null 2>&1; then
+    stage models "$OUT/validate" "$BL" "${BARGS[@]}" -P blender/validate_model.py -- --who all --out "$OUT/validate"
+  else
+    echo "| models | skip | - | no hand-made models in $ADIR (procedural cast used) |" >> "$SUM"
+  fi
 fi
 
 # --- 2. Puchu approval stills (1.3) and the 5 s clip + sec/frame report (1.4)

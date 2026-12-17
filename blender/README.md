@@ -45,6 +45,20 @@ Frames are resumable: re-running skips frames that already exist. Delete
 
 Outputs go to `renders/`, which is gitignored. PNG and MP4 are never committed.
 
+## Hand-made models (smooth film look): IKri models in Blender
+The rules are in [MODEL-SPEC.md](MODEL-SPEC.md). Once `assets3d/<id>/<id>.blend` exists, that
+model replaces the procedural one everywhere (sheets, clip, episodes); nothing else changes.
+```
+$B -b ... -P blender/make_model_template.py -- --who arif   # start file with joint markers
+$B -b ... -P blender/validate_model.py      -- --who arif   # PASS/FAIL list for the model
+$B -b ... -P blender/cast_sheet.py          -- --who arif --out renders/cast_v2
+```
+`cast/imported.py` does the following:
+- builds our armature from the markers (same bone names and axes, so animate.py is unchanged);
+- skins the meshes, using bone heat or the artist's own vertex groups;
+- drives the face shape keys from the rig controls;
+- rotates the eyeballs for looking.
+
 ## Two looks: `toon` (default, approved) and `soft` (smooth film look, experiment)
 Add `--style soft` after `--` on any Blender command, or set `CARTOON_STYLE=soft`
 (`make_episode_3d.py --style soft`, `STYLE=soft bash kaggle/run_all_tests.sh`).

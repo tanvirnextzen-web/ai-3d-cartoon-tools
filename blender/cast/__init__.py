@@ -35,9 +35,29 @@ def canonical(name):
     return n
 
 
-def build(name, location=(0, 0, 0)):
+KIND = {'puchu': 'quadruped', 'human': 'biped', 'critter': 'quadruped'}
+
+
+def source(name):
+    """'imported' when a hand-made model file exists (assets3d/<id>/<id>.blend), else 'procedural'."""
+    from . import imported
+    return 'imported' if imported.available(canonical(name)) else 'procedural'
+
+
+def build(name, location=(0, 0, 0), procedural=False):
+    """Hand-made model if its file exists (see blender/MODEL-SPEC.md), else the
+    procedural one. procedural=True forces the code-built model (templates, fallback)."""
     n = canonical(name)
     entry = CAST[n]
+    if not procedural and source(n) == 'imported':
+        from .imported import build_imported
+        spec = dict(entry.get('spec') or {})
+        if entry['builder'] == 'puchu':
+            spec.update(name='Puchu', gait_T=0.70, gait_A=22.0)
+        rig = build_imported(n, KIND[entry['builder']], spec, location=location)
+        rig['cast_id'] = n
+        rig['cast_source'] = 'imported'
+        return rig
     if entry['builder'] == 'puchu':
         import puchu_model
         rig = puchu_model.build_puchu(location=location)
@@ -49,6 +69,7 @@ def build(name, location=(0, 0, 0)):
         from .critter import build_critter
         rig = build_critter(entry['spec'], location=location)
     rig['cast_id'] = n
+    rig['cast_source'] = 'procedural'
     return rig
 
 
