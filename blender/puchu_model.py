@@ -6,7 +6,7 @@ chest/belly/paws/tail tip, big green eyes, pink nose + inner ears, forehead and
 back stripes, white whiskers, dark ink outline.
 
 Model: rigid toon parts parented to an armature + a skinned tail.
-  Bones : root, body, head, ear_L/R, eye_L/R, lid_L/R, tail_1..4,
+  Bones : root, body, head, ear_L/R, eyeS_L/R (depth scale), eye_L/R, lid_L/R, lidlo_L/R, tail_1..4,
           leg_FL/FR/BL/BR (upper) + shin_FL/FR/BL/BR (lower + paw).
           Every bone's local X = world X, so rotation_euler.x is a side-view
           pitch (+ = tip swings backwards/down for legs, see animate code).
@@ -52,6 +52,9 @@ BODY_C = Vector((0.0, 0.22, 0.47))
 BODY_R = Vector((0.27, 0.43, 0.26))
 EYE_R = 0.105
 EYE_X, EYE_Z = 0.145, 0.905
+EYE_DEPTH = 0.70        # eyes are flattened front-to-back (side view: no bulge past the muzzle)
+LID_CLOSED_UP = 1.20    # upper-lid angle (rad) when blink = 1: edge meets the lower lid
+LID_OPEN_LO, LID_CLOSED_LO = 3.00, 1.89   # lower lid: hidden below the eye -> up to meet
 MOUTH_Z = 0.700
 
 EXPRESSIONS = ('happy', 'sad', 'scared', 'surprised')
@@ -145,6 +148,9 @@ def build_materials():
     M['white'] = C.toon_material('Puchu_white', PAL['white'], shade_tint=(0.86, 0.80, 0.80))
     M['cream'] = C.toon_material('Puchu_cream', PAL['cream'], shade_tint=(0.88, 0.80, 0.78))
     M['eye'] = C.toon_material('Puchu_eye', PAL['eye'], shade_tint=(0.86, 0.88, 0.92), highlight=0.0)
+    # lids: no shine and a softer shade band, so a closed eye reads as skin, not a ball
+    M['lid'] = C.toon_material('Puchu_lid', PAL['fur'], band=0.30, highlight=0.0)
+    M['lash'] = C.toon_material('Puchu_lash', '#2a1a1f', flat=True)
     M['iris'] = C.gradient_material('Puchu_iris', PAL['iris_in'], PAL['iris_out'], 'rad')
     M['pupil'] = C.toon_material('Puchu_pupil', PAL['pupil'], flat=True)
     M['shine'] = C.toon_material('Puchu_shine', PAL['shine'], flat=True)
@@ -179,8 +185,12 @@ def bone_specs():
     for side, sx in (('L', 1), ('R', -1)):
         specs += [
             (f'ear_{side}', (sx * 0.19, -0.27, 1.09), (sx * 0.27, -0.27, 1.31), 'head'),
-            (f'eye_{side}', (sx * eye_c.x, eye_c.y, eye_c.z), (sx * eye_c.x, eye_c.y - 0.12, eye_c.z), 'head'),
-            (f'lid_{side}', (sx * eye_c.x, eye_c.y, eye_c.z), (sx * eye_c.x, eye_c.y - 0.10, eye_c.z), 'head'),
+            # eyeS = static depth scale (EYE_DEPTH, set by a constant driver): children
+            # rotate on a sphere and are flattened afterwards, so iris + lids stay on the eye
+            (f'eyeS_{side}', (sx * eye_c.x, eye_c.y, eye_c.z), (sx * eye_c.x, eye_c.y - 0.12, eye_c.z), 'head'),
+            (f'eye_{side}', (sx * eye_c.x, eye_c.y, eye_c.z), (sx * eye_c.x, eye_c.y - 0.12, eye_c.z), f'eyeS_{side}'),
+            (f'lid_{side}', (sx * eye_c.x, eye_c.y, eye_c.z), (sx * eye_c.x, eye_c.y - 0.10, eye_c.z), f'eyeS_{side}'),
+            (f'lidlo_{side}', (sx * eye_c.x, eye_c.y, eye_c.z), (sx * eye_c.x, eye_c.y - 0.10, eye_c.z), f'eyeS_{side}'),
         ]
     tp = _tail_points()
     parent = 'body'
@@ -332,18 +342,19 @@ def build_whiskers(M):
 
 
 def build_eyes(M, eye_c):
-    """Returns (sclera object, {side: iris object}, {side: lid object})."""
-    bm = bmesh.new()
-    for sx in (1, -1):
-        merge(bm, C.ellipsoid_bm((EYE_R,) * 3, subdiv=4, center=(sx * eye_c.x, eye_c.y, eye_c.z)))
-    sclera = C.bm_object(bm, 'Puchu_eyes')
-    mats(sclera, M['eye'])
-    C.add_outline(sclera, 0.010)
+    """Returns ({side: sclera}, {side: iris}, {side: (upper lid, lower lid, lash)}).
 
-    irises, lids = {}, {}
+    Everything is modelled as spheres around the eye centre; the eyeS bone flattens
+    it front-to-back in the pose (EYE_DEPTH).
+    """
+    scleras, irises, lids = {}, {}, {}
     for side, sx in (('L', 1), ('R', -1)):
         c = Vector((sx * eye_c.x, eye_c.y, eye_c.z))
         to_c = Matrix.Translation(c)
+        sclera = C.bm_object(C.ellipsoid_bm((EYE_R,) * 3, subdiv=4, center=tuple(c)), f'Puchu_eye_{side}')
+        mats(sclera, M['eye'])
+        C.add_outline(sclera, 0.010)
+        scleras[side] = sclera
         bm = bmesh.new()
         iris_theta = math.asin(0.64)
         merge(bm, cap_bm(EYE_R * 1.004, iris_theta, rings=12), 0, to_c)
@@ -363,13 +374,34 @@ def build_eyes(M, eye_c):
         mats(obj, M['iris'], M['pupil'], M['shine'])
         irises[side] = obj
 
-        # eyelid: hemispherical shell, modelled closed (covering the front)
+        # upper lid: hemispherical shell, modelled closed (covering the front); its
+        # lower rim is the moving lid edge. Lower lid: same, slightly smaller, rises
+        # from below on a blink. They meet a bit below the eye centre.
         lid = C.bm_object(merge(bmesh.new(), cap_bm(EYE_R * 1.05, math.radians(92), rings=14),
                                 0, to_c), f'Puchu_lid_{side}')
-        mats(lid, M['fur_plain'])
+        mats(lid, M['lid'])
         C.add_outline(lid, 0.008)
-        lids[side] = lid
-    return sclera, irises, lids
+        lid_lo = C.bm_object(merge(bmesh.new(), cap_bm(EYE_R * 1.035, math.radians(92), rings=14),
+                                   0, to_c), f'Puchu_lidlo_{side}')
+        mats(lid_lo, M['lid'])
+        C.add_outline(lid_lo, 0.008)
+
+        # lash line on the upper lid's edge (a soft "‿" when closed). Hidden inside the
+        # eyeball (centre r 0.86, tube max 0.0085 < EYE_R) until the 'show' shape key
+        # pushes it out onto the lid surface (r 1.065) on a blink.
+        arc = [c + Vector((math.cos(a), 0.0, math.sin(a))) * EYE_R * 0.86
+               for a in (math.radians(200 + 140 * i / 24) for i in range(25))]
+        tb, _ = C.tube_bm(arc, lambda t: 0.0025 + 0.0060 * math.sin(math.pi * t) ** 0.6,
+                          segments=8, cap_rings=2)
+        lash = C.bm_object(tb, f'Puchu_lash_{side}')
+        mats(lash, M['lash'])
+        lash.shape_key_add(name='Basis')
+        show = lash.shape_key_add(name='show', from_mix=False)
+        k = 1.065 / 0.86
+        for i, v in enumerate(lash.data.vertices):
+            show.data[i].co = c + (v.co - c) * k
+        lids[side] = (lid, lid_lo, lash)
+    return scleras, irises, lids
 
 
 def build_ears(M):
@@ -615,19 +647,25 @@ def build_puchu(name='Puchu', location=(0, 0, 0)):
     head, tufts = build_head(M)
     muzzle = build_muzzle(M)
     whiskers = build_whiskers(M)
-    sclera, irises, lids = build_eyes(M, eye_c)
+    scleras, irises, lids = build_eyes(M, eye_c)
     ears = build_ears(M)
     body = build_body(M)
     legs = build_legs(M)
     face = build_face(M)
     tail = build_tail(M, rig)
 
-    for obj in (head, tufts, muzzle, whiskers, sclera, face):
+    for obj in (head, tufts, muzzle, whiskers, face):
         parent_to_bone(obj, rig, 'head')
     parent_to_bone(body, rig, 'body')
     for side in 'LR':
+        lid, lid_lo, lash = lids[side]
+        parent_to_bone(scleras[side], rig, f'eyeS_{side}')
         parent_to_bone(irises[side], rig, f'eye_{side}')
-        parent_to_bone(lids[side], rig, f'lid_{side}')
+        parent_to_bone(lid, rig, f'lid_{side}')
+        parent_to_bone(lash, rig, f'lid_{side}')
+        parent_to_bone(lid_lo, rig, f'lidlo_{side}')
+        add_driver(lash.data.shape_keys.key_blocks['show'], 'value', None,
+                   'min(1.0, 3.0*blink)', rig, ['blink'])
         parent_to_bone(ears[side], rig, f'ear_{side}')
     for leg, (upper, lower) in legs.items():
         parent_to_bone(upper, rig, f'leg_{leg}')
@@ -637,11 +675,16 @@ def build_puchu(name='Puchu', location=(0, 0, 0)):
     for name_ in EXPRESSIONS + VISEMES:
         add_driver(face.data.shape_keys.key_blocks[name_], 'value', None, name_, rig, [name_])
     pb = rig.pose.bones
-    lid_expr = ('-max(0.0, min(3.05, 2.6 - 2.6*blink - 0.55*sad - 0.12*happy'
-                ' + 0.45*scared + 0.45*surprised))')
+    # upper lid: open 2.6 rad (tucked up and back); blink brings its edge down to
+    # LID_CLOSED_UP where it meets the lower lid. sad/happy/scared/surprised unchanged.
+    lid_expr = (f'-max({LID_CLOSED_UP}, min(3.05, 2.6 - {2.6 - LID_CLOSED_UP:.2f}*blink - 0.55*sad'
+                ' - 0.12*happy + 0.45*scared + 0.45*surprised))')
     lid_vars = ['blink', 'sad', 'happy', 'scared', 'surprised']
+    lo_expr = f'{LID_OPEN_LO} - {LID_OPEN_LO - LID_CLOSED_LO:.2f}*blink'
     for side, sx in (('L', 1), ('R', -1)):
+        add_driver(pb[f'eyeS_{side}'], 'scale', 1, f'{EYE_DEPTH}', rig, [])
         add_driver(pb[f'lid_{side}'], 'rotation_euler', 0, lid_expr, rig, lid_vars)
+        add_driver(pb[f'lidlo_{side}'], 'rotation_euler', 0, lo_expr, rig, ['blink'])
         add_driver(pb[f'eye_{side}'], 'rotation_euler', 0, '-0.45*look_z', rig, ['look_z'])
         add_driver(pb[f'eye_{side}'], 'rotation_euler', 2, '-0.55*look_x', rig, ['look_x'])
         add_driver(pb[f'ear_{side}'], 'rotation_euler', 0,

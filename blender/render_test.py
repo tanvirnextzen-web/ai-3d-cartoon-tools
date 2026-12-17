@@ -140,12 +140,15 @@ def animate(rig):
             lift = math.radians(48) * s * max(0.0, -math.cos(phase + off))
             up, lo = a, lift
             if leg == 'FR' and wave_on > 0:
-                # happy wave: paw raised forward-up, waving side to side
-                osc = math.sin(2 * math.pi * 2.5 * (t - 3.15)) if t > 3.15 else 0.0
-                wave_z = math.radians(25) * osc * ramp(t, 3.10, 3.25)
-                up = (1 - wave_on) * a + wave_on * math.radians(-110)
-                lo = (1 - wave_on) * lift + wave_on * math.radians(-25)
-                key_bone(pb['leg_FR'], f, rot=(up, 0.0, wave_z))
+                # happy "hi" wave: paw raised up and out beside the cheek (clear of the
+                # big head), swinging side to side with a little paw curl.
+                # rotation z + = leg tip swings out to Puchu's right (-X), see bone axes.
+                osc = math.sin(2 * math.pi * 2.2 * (t - 3.15)) if t > 3.15 else 0.0
+                osc *= ramp(t, 3.10, 3.30)
+                up = (1 - wave_on) * a + wave_on * math.radians(-20)
+                side = wave_on * math.radians(130) + math.radians(14) * osc
+                lo = (1 - wave_on) * lift + wave_on * math.radians(-35 - 12 * osc)
+                key_bone(pb['leg_FR'], f, rot=(up, 0.0, side))
                 key_bone(pb['shin_FR'], f, rot=(lo, 0.0, 0.0))
                 continue
             key_bone(pb[f'leg_{leg}'], f, rot=(up, 0.0, 0.0))
@@ -154,8 +157,8 @@ def animate(rig):
         # ---- body: bob with the stride, lean back + shift while waving --------
         bob = 0.012 * s * math.cos(2 * phase)
         key_bone(pb['body'], f,
-                 rot=(math.radians(-7) * wave_on, math.radians(3) * wave_on,
-                      math.radians(1.5) * s * math.sin(phase)),
+                 rot=(math.radians(-5) * wave_on, math.radians(3) * wave_on,
+                      math.radians(1.5) * s * math.sin(phase) - math.radians(4) * wave_on),
                  loc=(0.0, bob + 0.01 * wave_on, 0.0))
 
         # ---- head: counter-bob, leads the turn, cute tilt while waving -------
@@ -189,6 +192,20 @@ def animate(rig):
         key_prop(rig, 'mouth_B', 0.6 * pulse(t, 3.2, 3.7, rise=0.08), f)   # little "hi"
         for name in ('sad', 'scared', 'surprised'):
             key_prop(rig, name, 0.0, f)
+
+
+def animate_camera(cam):
+    """Wide at the start and trucking with Puchu (he is in frame from frame 1),
+    pushing in to the medium shot as he turns to camera. Pure truck (no pan), so
+    the ground and horizon don't skew."""
+    xs = plan_travel()
+    x0 = cam.location.x
+    for i in range(N_FRAMES):
+        f, t = i + 1, i / FPS
+        cam.location.x = x0 + 0.6 * xs[i]
+        cam.keyframe_insert('location', index=0, frame=f)
+        cam.data.lens = 36 + (50 - 36) * ramp(t, 1.5, 2.7)
+        cam.data.keyframe_insert('lens', frame=f)
 
 
 # --------------------------------------------------------------------------
@@ -227,9 +244,10 @@ def main():
     C.setup_world()
     C.add_lights()
     C.add_ground()
-    C.add_camera(location=(0.0, -3.6, 0.85), target=(0.0, 0.0, 0.62), lens=50)
+    cam = C.add_camera(location=(0.0, -3.6, 0.85), target=(0.0, 0.0, 0.62), lens=50)
     rig = P.build_puchu()
     animate(rig)
+    animate_camera(cam)
     setup_s = time.perf_counter() - t_setup
     if opt(args, '--save-blend'):
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(opt(args, '--save-blend')))

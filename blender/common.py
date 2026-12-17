@@ -300,7 +300,7 @@ def assign(obj, *materials):
 # --------------------------------------------------------------------------
 # Ground
 # --------------------------------------------------------------------------
-def add_ground(color='#e8dcc0', size=60.0, name='Ground'):
+def add_ground(color='#e8dcc0', size=400.0, name='Ground'):
     """Big toon-shaded plane; sun shadows land on it as crisp cartoon shadows."""
     bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=size / 2)
