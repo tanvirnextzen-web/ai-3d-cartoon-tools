@@ -30,12 +30,13 @@ def find_browser():
     return None
 
 
-def make_sheet(items, out_png, cols, cell, title='', label_h=56, bg='#fbf5e6'):
-    """items: [(image_path, bangla_label, english_label)], cell: px per tile."""
+def make_sheet(items, out_png, cols, cell, title='', label_h=56, bg='#fbf5e6', cell_h=None):
+    """items: [(image_path, bangla_label, english_label)], cell: tile width px (cell_h: height)."""
+    cell_h = cell_h or cell
     out_png = os.path.abspath(out_png)
     rows = (len(items) + cols - 1) // cols
     title_h = 70 if title else 0
-    w, h = cols * cell, title_h + rows * (cell + label_h)
+    w, h = cols * cell, title_h + rows * (cell_h + label_h)
     browser = find_browser()
     if browser:
         tiles = ''.join(
@@ -47,7 +48,7 @@ body{{margin:0;width:{w}px;background:{bg};font-family:'Nirmala UI','Noto Sans B
 'Vrinda',sans-serif;color:#2a1a1f}}
 h1{{margin:0;height:{title_h}px;line-height:{title_h}px;text-align:center;font-size:34px}}
 .g{{display:grid;grid-template-columns:repeat({cols},{cell}px)}}
-figure{{margin:0;width:{cell}px}} img{{width:{cell}px;height:{cell}px;display:block}}
+figure{{margin:0;width:{cell}px}} img{{width:{cell}px;height:{cell_h}px;display:block}}
 figcaption{{height:{label_h}px;line-height:{label_h}px;text-align:center;font-size:26px}}
 </style></head><body>{f'<h1>{html.escape(title)}</h1>' if title else ''}
 <div class="g">{tiles}</div></body></html>"""
@@ -78,10 +79,10 @@ figcaption{{height:{label_h}px;line-height:{label_h}px;text-align:center;font-si
     for i, (p, _bn, en) in enumerate(items):
         ins += ['-i', p]
         txt = en.replace(':', '\\:').replace("'", '')
-        filt.append(f'[{i}:v]scale={cell}:{cell},pad={cell}:{cell + label_h}:0:0:white,'
+        filt.append(f'[{i}:v]scale={cell}:{cell_h},pad={cell}:{cell_h + label_h}:0:0:white,'
                     f"drawtext=text='{txt}':fontsize=26:fontcolor=0x2a1a1f:"
-                    f'x=(w-text_w)/2:y={cell}+({label_h}-text_h)/2[v{i}]')
-    layout = '|'.join(f'{(i % cols) * cell}_{(i // cols) * (cell + label_h)}'
+                    f'x=(w-text_w)/2:y={cell_h}+({label_h}-text_h)/2[v{i}]')
+    layout = '|'.join(f'{(i % cols) * cell}_{(i // cols) * (cell_h + label_h)}'
                       for i in range(len(items)))
     filt.append(''.join(f'[v{i}]' for i in range(len(items)))
                 + f'xstack=inputs={len(items)}:layout={layout}:fill=white')
