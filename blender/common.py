@@ -1,0 +1,556 @@
+"""common.py — shared Blender helpers for the 3D পুচুর উল্টা বুঝ pipeline.
+
+Scene setup (Eevee, 720x1280 @ 24fps), cartoon toon materials with ink outlines,
+camera, sun + fill lights, ground with contact shadow, and small mesh builders
+used by the character modules.
+
+Runs inside Blender's Python (bpy), tested on Blender 4.5 LTS. No network
+access, no telemetry. Run headless, e.g.:
+
+    blender -b --factory-startup --offline-mode --python-exit-code 1 \
+        -P blender/common.py -- --out renders/test_frame.png
+
+which renders one empty-scene test frame (acceptance test for plan step 1.2).
+"""
+import math
+import os
+import sys
+import time
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+FPS = 24
+VERTICAL = (720, 1280)    # Facebook Reel
+LANDSCAPE = (1280, 720)   # YouTube cut
+
+INK = '#2a1a1f'           # outline colour used by the 2D model sheets
+
+
+# --------------------------------------------------------------------------
+# CLI / colour helpers
+# --------------------------------------------------------------------------
+def script_args(argv=None):
+    """Arguments after the '--' separator on Blender's command line."""
+    argv = sys.argv if argv is None else argv
+    return argv[argv.index('--') + 1:] if '--' in argv else []
+
+
+def srgb_to_linear(c):
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def rgba(hex_color, alpha=1.0):
+    """'#f7a94b' -> linear RGBA tuple for Blender colour sockets."""
+    h = hex_color.lstrip('#')
+    return tuple(srgb_to_linear(int(h[i:i + 2], 16) / 255.0) for i in (0, 2, 4)) + (alpha,)
+
+
+# --------------------------------------------------------------------------
+# Scene / render
+# --------------------------------------------------------------------------
+def reset_scene():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    return bpy.context.scene
+
+
+def setup_render(width=VERTICAL[0], height=VERTICAL[1], fps=FPS, samples=16, percent=100):
+    """Eevee, Standard view transform (keeps palette colours exact), PNG output."""
+    scene = bpy.context.scene
+    r = scene.render
+    try:
+        r.engine = 'BLENDER_EEVEE_NEXT'   # Blender 4.2 – 4.5
+    except TypeError:
+        r.engine = 'BLENDER_EEVEE'        # Blender 5.x renamed it back
+    r.resolution_x, r.resolution_y, r.resolution_percentage = width, height, percent
+    r.fps, r.fps_base = fps, 1.0
+    r.film_transparent = False
+    r.image_settings.file_format = 'PNG'
+    r.image_settings.color_mode = 'RGB'
+    ee = scene.eevee
+    ee.taa_render_samples = samples
+    for attr, val in (('use_raytracing', False), ('use_shadows', True),
+                      ('use_gtao', False), ('use_bloom', False)):
+        if hasattr(ee, attr):
+            setattr(ee, attr, val)
+    scene.display_settings.display_device = 'sRGB'
+    scene.view_settings.view_transform = 'Standard'
+    scene.view_settings.look = 'None'
+    scene.view_settings.exposure = 0.0
+    scene.view_settings.gamma = 1.0
+    return scene
+
+
+def setup_world(bg='#cfe8f5', ambient=0.35):
+    """Camera rays see `bg`; lighting only gets a dim `ambient` share of it."""
+    scene = bpy.context.scene
+    world = bpy.data.worlds.new('World')
+    scene.world = world
+    world.use_nodes = True
+    nt = world.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputWorld')
+    path = nt.nodes.new('ShaderNodeLightPath')
+    cam_bg = nt.nodes.new('ShaderNodeBackground')
+    cam_bg.inputs['Color'].default_value = rgba(bg)
+    amb_bg = nt.nodes.new('ShaderNodeBackground')
+    amb_bg.inputs['Color'].default_value = rgba(bg)
+    amb_bg.inputs['Strength'].default_value = ambient
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(path.outputs['Is Camera Ray'], mix.inputs['Fac'])
+    nt.links.new(amb_bg.outputs[0], mix.inputs[1])
+    nt.links.new(cam_bg.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs['Surface'])
+    return world
+
+
+def look_rotation(direction, track='-Z', up='Y'):
+    return Vector(direction).normalized().to_track_quat(track, up).to_euler()
+
+
+def add_camera(location=(0, -3.6, 0.85), target=(0, 0, 0.6), lens=50, name='Camera'):
+    data = bpy.data.cameras.new(name)
+    data.lens = lens
+    data.sensor_fit = 'AUTO'
+    data.clip_start, data.clip_end = 0.05, 200
+    cam = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(cam)
+    cam.location = location
+    cam.rotation_euler = look_rotation(Vector(target) - Vector(location))
+    bpy.context.scene.camera = cam
+    return cam
+
+
+def aim(obj, target):
+    obj.rotation_euler = look_rotation(Vector(target) - obj.location)
+
+
+def add_sun(name, direction, strength, shadow=True, angle_deg=1.0, color='#ffffff'):
+    data = bpy.data.lights.new(name, 'SUN')
+    data.energy = strength
+    data.color = rgba(color)[:3]
+    data.angle = math.radians(angle_deg)
+    data.use_shadow = shadow
+    obj = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.rotation_euler = look_rotation(direction)   # sun shines along its -Z
+    return obj
+
+
+def add_lights(key_strength=2.2, fill_strength=0.45):
+    """Key sun from camera-left/front/top with shadows, soft fill from the right."""
+    key = add_sun('Key', (0.55, 0.75, -0.75), key_strength, shadow=True, color='#fff4e2')
+    fill = add_sun('Fill', (-0.8, 0.45, -0.25), fill_strength, shadow=False, color='#dfeeff')
+    return key, fill
+
+
+# --------------------------------------------------------------------------
+# Materials
+# --------------------------------------------------------------------------
+def _nodes(mat):
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    return nt, nt.nodes, nt.links
+
+
+def _mix(nodes, links, fac, a, b, blend='MIX'):
+    """Colour mix node; fac/a/b may be sockets or constant values."""
+    m = nodes.new('ShaderNodeMix')
+    m.data_type = 'RGBA'
+    m.blend_type = blend
+    m.clamp_result = True
+    for idx, val in ((0, fac), (6, a), (7, b)):
+        sock = m.inputs[idx]
+        if hasattr(val, 'is_output'):
+            links.new(val, sock)
+        else:
+            sock.default_value = val
+    return m.outputs[2]
+
+
+def toon_material(name, base, layers=(), shade_tint=(0.80, 0.62, 0.58), band=0.45,
+                  highlight=0.22, hi_band=0.86, flat=False):
+    """Cel-shaded material: 2 tone bands + soft highlight, emitted unlit.
+
+    base   : hex colour.
+    layers : [(attribute_name, hex, threshold), ...] painted over the base where
+             the mesh POINT float attribute exceeds threshold (fur markings).
+    flat   : no shading at all (eye highlights, pupils, ink).
+    """
+    mat = bpy.data.materials.new(name)
+    nt, nodes, links = _nodes(mat)
+    out = nodes.new('ShaderNodeOutputMaterial')
+    emit = nodes.new('ShaderNodeEmission')
+    links.new(emit.outputs[0], out.inputs['Surface'])
+
+    color = None
+    base_rgba = rgba(base)
+    for attr_name, hex_c, threshold in layers:
+        attr = nodes.new('ShaderNodeAttribute')
+        attr.attribute_type = 'GEOMETRY'
+        attr.attribute_name = attr_name
+        step = nodes.new('ShaderNodeMapRange')
+        step.interpolation_type = 'LINEAR'
+        step.clamp = True
+        step.inputs['From Min'].default_value = threshold - 0.02
+        step.inputs['From Max'].default_value = threshold + 0.02
+        links.new(attr.outputs['Fac'], step.inputs['Value'])
+        color = _mix(nodes, links, step.outputs[0], color if color is not None else base_rgba,
+                     rgba(hex_c))
+    if color is None:
+        rgb = nodes.new('ShaderNodeRGB')
+        rgb.outputs[0].default_value = base_rgba
+        color = rgb.outputs[0]
+
+    if flat:
+        links.new(color, emit.inputs['Color'])
+        return mat
+
+    diffuse = nodes.new('ShaderNodeBsdfDiffuse')
+    diffuse.inputs['Color'].default_value = (1, 1, 1, 1)
+    to_rgb = nodes.new('ShaderNodeShaderToRGB')
+    links.new(diffuse.outputs[0], to_rgb.inputs[0])
+    lum = nodes.new('ShaderNodeRGBToBW')
+    links.new(to_rgb.outputs['Color'], lum.inputs[0])
+
+    lit = nodes.new('ShaderNodeMapRange')          # shade -> base terminator
+    lit.interpolation_type = 'SMOOTHSTEP'
+    lit.inputs['From Min'].default_value = band - 0.03
+    lit.inputs['From Max'].default_value = band + 0.03
+    links.new(lum.outputs[0], lit.inputs['Value'])
+    hi = nodes.new('ShaderNodeMapRange')           # base -> highlight
+    hi.interpolation_type = 'SMOOTHSTEP'
+    hi.inputs['From Min'].default_value = hi_band - 0.08
+    hi.inputs['From Max'].default_value = hi_band + 0.08
+    links.new(lum.outputs[0], hi.inputs['Value'])
+
+    shade_col = _mix(nodes, links, 1.0, color, shade_tint + (1.0,), blend='MULTIPLY')
+    shaded = _mix(nodes, links, lit.outputs[0], shade_col, color)
+    hi_fac = nodes.new('ShaderNodeMath')
+    hi_fac.operation = 'MULTIPLY'
+    links.new(hi.outputs[0], hi_fac.inputs[0])
+    hi_fac.inputs[1].default_value = highlight
+    final = _mix(nodes, links, hi_fac.outputs[0], shaded, (1.0, 0.95, 0.85, 1.0), blend='SCREEN')
+    links.new(final, emit.inputs['Color'])
+    return mat
+
+
+def gradient_material(name, inner, outer, attr_name, flat=True):
+    """Flat colour ramp driven by a POINT attribute (0 -> inner, 1 -> outer)."""
+    mat = bpy.data.materials.new(name)
+    nt, nodes, links = _nodes(mat)
+    out = nodes.new('ShaderNodeOutputMaterial')
+    emit = nodes.new('ShaderNodeEmission')
+    attr = nodes.new('ShaderNodeAttribute')
+    attr.attribute_type = 'GEOMETRY'
+    attr.attribute_name = attr_name
+    col = _mix(nodes, links, attr.outputs['Fac'], rgba(inner), rgba(outer))
+    links.new(col, emit.inputs['Color'])
+    links.new(emit.outputs[0], out.inputs['Surface'])
+    return mat
+
+
+_INK_CACHE = {}
+
+
+def ink_material(color=INK):
+    """Back-face-only material for inverted-hull outlines."""
+    if color in _INK_CACHE and _INK_CACHE[color].name in bpy.data.materials:
+        return _INK_CACHE[color]
+    mat = bpy.data.materials.new('Ink' + color)
+    nt, nodes, links = _nodes(mat)
+    out = nodes.new('ShaderNodeOutputMaterial')
+    emit = nodes.new('ShaderNodeEmission')
+    emit.inputs['Color'].default_value = rgba(color)
+    links.new(emit.outputs[0], out.inputs['Surface'])
+    mat.use_backface_culling = True
+    if hasattr(mat, 'use_backface_culling_shadow'):
+        mat.use_backface_culling_shadow = True
+    _INK_CACHE[color] = mat
+    return mat
+
+
+def add_outline(obj, thickness=0.012, color=INK):
+    """Inverted-hull ink line: solidify shell with flipped normals + ink slots."""
+    mats = obj.data.materials
+    n = max(1, len(mats))
+    if len(mats) == 0:
+        mats.append(toon_material(obj.name + '_mat', '#888888'))
+    ink = ink_material(color)
+    for _ in range(n):
+        mats.append(ink)
+    mod = obj.modifiers.new('Outline', 'SOLIDIFY')
+    mod.thickness = thickness
+    mod.offset = 1.0
+    mod.use_flip_normals = True
+    mod.use_rim = False
+    mod.use_even_offset = False
+    mod.material_offset = n
+    return mod
+
+
+def assign(obj, *materials):
+    for m in materials:
+        obj.data.materials.append(m)
+    return obj
+
+
+# --------------------------------------------------------------------------
+# Ground
+# --------------------------------------------------------------------------
+def add_ground(color='#e8dcc0', size=60.0, name='Ground'):
+    """Big toon-shaded plane; sun shadows land on it as crisp cartoon shadows."""
+    bm = bmesh.new()
+    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=size / 2)
+    obj = bm_object(bm, name, smooth=False)
+    assign(obj, toon_material(name + '_mat', color, band=0.40, highlight=0.0,
+                              shade_tint=(0.80, 0.74, 0.78)))
+    return obj
+
+
+def add_contact_shadow(radius=0.55, opacity=0.35, scale=(1.0, 1.0), name='ContactShadow'):
+    """Soft dark disc on the ground under a character (parent it to the rig root)."""
+    bm = bmesh.new()
+    bmesh.ops.create_circle(bm, cap_ends=True, cap_tris=False, segments=48, radius=radius)
+    obj = bm_object(bm, name, smooth=False)
+    obj.scale = (scale[0], scale[1], 1.0)
+    obj.location.z = 0.002
+    mat = bpy.data.materials.new(name + '_mat')
+    nt, nodes, links = _nodes(mat)
+    out = nodes.new('ShaderNodeOutputMaterial')
+    tex = nodes.new('ShaderNodeTexGradient')
+    tex.gradient_type = 'SPHERICAL'
+    coord = nodes.new('ShaderNodeTexCoord')
+    mapping = nodes.new('ShaderNodeMapping')
+    mapping.inputs['Scale'].default_value = (1.0 / radius, 1.0 / radius, 1.0)
+    links.new(coord.outputs['Object'], mapping.inputs['Vector'])
+    links.new(mapping.outputs[0], tex.inputs['Vector'])
+    alpha = nodes.new('ShaderNodeMath')
+    alpha.operation = 'MULTIPLY'
+    links.new(tex.outputs['Fac'], alpha.inputs[0])
+    alpha.inputs[1].default_value = opacity
+    dark = nodes.new('ShaderNodeEmission')
+    dark.inputs['Color'].default_value = rgba('#5a4636')
+    clear = nodes.new('ShaderNodeBsdfTransparent')
+    mix = nodes.new('ShaderNodeMixShader')
+    links.new(alpha.outputs[0], mix.inputs['Fac'])
+    links.new(clear.outputs[0], mix.inputs[1])
+    links.new(dark.outputs[0], mix.inputs[2])
+    links.new(mix.outputs[0], out.inputs['Surface'])
+    if hasattr(mat, 'surface_render_method'):
+        mat.surface_render_method = 'BLENDED'
+    obj.visible_shadow = False
+    assign(obj, mat)
+    return obj
+
+
+# --------------------------------------------------------------------------
+# Mesh builders
+# --------------------------------------------------------------------------
+def bm_object(bm, name, smooth=True, collection=None):
+    if smooth:
+        for f in bm.faces:
+            f.smooth = True
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    (collection or bpy.context.scene.collection).objects.link(obj)
+    return obj
+
+
+def transform_bm(bm, func):
+    for v in bm.verts:
+        v.co = func(v.co.copy())
+
+
+def ellipsoid_bm(radii, subdiv=4, center=(0, 0, 0), deform=None):
+    """Icosphere scaled to `radii`, optional deform(co_normalised) -> co_normalised."""
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=subdiv, radius=1.0)
+    r = Vector(radii)
+    c = Vector(center)
+    for v in bm.verts:
+        n = v.co.copy()
+        if deform:
+            n = deform(n)
+        v.co = Vector((n.x * r.x, n.y * r.y, n.z * r.z)) + c
+    return bm
+
+
+def ellipsoid(name, radii, center=(0, 0, 0), subdiv=4, deform=None):
+    return bm_object(ellipsoid_bm(radii, subdiv, center, deform), name)
+
+
+def _frames(points):
+    """Parallel-transport frames (tangent, normal, binormal) along a polyline."""
+    pts = [Vector(p) for p in points]
+    tangents = []
+    for i in range(len(pts)):
+        a = pts[max(i - 1, 0)]
+        b = pts[min(i + 1, len(pts) - 1)]
+        tangents.append((b - a).normalized())
+    ref = Vector((1, 0, 0)) if abs(tangents[0].x) < 0.9 else Vector((0, 1, 0))
+    normal = tangents[0].cross(ref).normalized()
+    frames = []
+    for t in tangents:
+        normal = (normal - t * normal.dot(t)).normalized()
+        frames.append((t, normal, t.cross(normal)))
+    return pts, frames
+
+
+def smooth_path(points, samples=48):
+    """Catmull-Rom resample of control points -> (points, param t in 0..1)."""
+    P = [Vector(p) for p in points]
+    P = [P[0] + (P[0] - P[1])] + P + [P[-1] + (P[-1] - P[-2])]
+    out = []
+    segs = len(P) - 3
+    for i in range(samples):
+        u = i / (samples - 1) * segs
+        k = min(int(u), segs - 1)
+        s = u - k
+        p0, p1, p2, p3 = P[k:k + 4]
+        out.append(0.5 * ((2 * p1) + (-p0 + p2) * s + (2 * p0 - 5 * p1 + 4 * p2 - p3) * s * s
+                          + (-p0 + 3 * p1 - 3 * p2 + p3) * s * s * s))
+    return out
+
+
+def tube_bm(points, radius_fn, segments=24, cap_rings=6):
+    """Round-capped tube along a polyline. radius_fn(t in 0..1) -> radius.
+
+    Returns (bm, param) where param[vert.index] is the 0..1 position along the
+    path (handy for weights and markings).
+    """
+    pts, frames = _frames(points)
+    seg_len = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        seg_len.append(seg_len[-1] + (b - a).length)
+    total = seg_len[-1] or 1.0
+    rings = []   # (center, tangent, normal, binormal, radius, t)
+    r0, r1 = radius_fn(0.0), radius_fn(1.0)
+    t0, n0, b0 = frames[0]
+    for k in range(cap_rings, 0, -1):
+        ang = k / cap_rings * math.pi / 2
+        rings.append((pts[0] - t0 * r0 * math.sin(ang), t0, n0, b0, r0 * math.cos(ang), 0.0))
+    for p, (t, n, b), L in zip(pts, frames, seg_len):
+        rings.append((p, t, n, b, radius_fn(L / total), L / total))
+    t1, n1, b1 = frames[-1]
+    for k in range(1, cap_rings + 1):
+        ang = k / cap_rings * math.pi / 2
+        rings.append((pts[-1] + t1 * r1 * math.sin(ang), t1, n1, b1, r1 * math.cos(ang), 1.0))
+
+    bm = bmesh.new()
+    param = []
+    start = bm.verts.new(rings[0][0] - rings[0][1] * rings[0][4])
+    param.append(0.0)
+    ring_verts = []
+    for c, t, n, b, r, tt in rings:
+        ring = []
+        for s in range(segments):
+            a = 2 * math.pi * s / segments
+            ring.append(bm.verts.new(c + (n * math.cos(a) + b * math.sin(a)) * r))
+            param.append(tt)
+        ring_verts.append(ring)
+    end = bm.verts.new(rings[-1][0] + rings[-1][1] * rings[-1][4])
+    param.append(1.0)
+    for s in range(segments):
+        s2 = (s + 1) % segments
+        bm.faces.new((start, ring_verts[0][s2], ring_verts[0][s]))
+        bm.faces.new((end, ring_verts[-1][s], ring_verts[-1][s2]))
+    for ra, rb in zip(ring_verts, ring_verts[1:]):
+        for s in range(segments):
+            s2 = (s + 1) % segments
+            bm.faces.new((ra[s], ra[s2], rb[s2], rb[s]))
+    bm.verts.index_update()
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm, param
+
+
+def set_point_attr(obj, name, values):
+    """Store one float per vertex (fur markings, gradients) for toon layers."""
+    mesh = obj.data
+    if name in mesh.attributes:
+        mesh.attributes.remove(mesh.attributes[name])
+    attr = mesh.attributes.new(name, 'FLOAT', 'POINT')
+    attr.data.foreach_set('value', list(values))
+    return attr
+
+
+def point_attr_from(obj, name, func):
+    """func(vertex_co) -> float, evaluated on the object's rest mesh."""
+    return set_point_attr(obj, name, [func(v.co) for v in obj.data.vertices])
+
+
+def smoothstep(e0, e1, x):
+    t = max(0.0, min(1.0, (x - e0) / (e1 - e0)))
+    return t * t * (3 - 2 * t)
+
+
+# --------------------------------------------------------------------------
+# Rendering
+# --------------------------------------------------------------------------
+def render_still(path):
+    path = os.path.abspath(path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    bpy.context.scene.render.filepath = path
+    t = time.perf_counter()
+    bpy.ops.render.render(write_still=True)
+    return time.perf_counter() - t
+
+
+def render_frames(out_dir, start, end, prefix='f_', skip_existing=True, log=print):
+    """Render frames one by one (resumable). Returns {frame: seconds}."""
+    scene = bpy.context.scene
+    out_dir = os.path.abspath(out_dir)
+    os.makedirs(out_dir, exist_ok=True)
+    times = {}
+    for f in range(start, end + 1):
+        path = os.path.join(out_dir, f'{prefix}{f:04d}.png')
+        if skip_existing and os.path.exists(path):
+            continue
+        scene.frame_set(f)
+        scene.render.filepath = path
+        t = time.perf_counter()
+        bpy.ops.render.render(write_still=True)
+        times[f] = time.perf_counter() - t
+        log(f'frame {f}/{end}  {times[f]:.2f}s')
+    return times
+
+
+def gpu_name():
+    try:
+        import gpu
+        return gpu.platform.renderer_get()
+    except Exception:  # noqa: BLE001 — informational only
+        return 'unknown'
+
+
+def basic_scene(width=VERTICAL[0], height=VERTICAL[1], samples=16):
+    """Empty test stage: Eevee, world, camera, key+fill, ground."""
+    reset_scene()
+    setup_render(width, height, samples=samples)
+    setup_world()
+    add_lights()
+    add_ground()
+    cam = add_camera()
+    return cam
+
+
+def _main():
+    args = script_args()
+    out = args[args.index('--out') + 1] if '--out' in args else 'renders/common_test.png'
+    basic_scene()
+    # a toon sphere + cube so shading, outline and shadow are all visible
+    ball = ellipsoid('TestBall', (0.35, 0.35, 0.35), center=(0, 0, 0.45), subdiv=4)
+    assign(ball, toon_material('TestBall_mat', '#f7a94b'))
+    add_outline(ball)
+    add_contact_shadow(radius=0.45)
+    secs = render_still(out)
+    print(f'[common] rendered {out} in {secs:.2f}s  gpu={gpu_name()}  '
+          f'engine={bpy.context.scene.render.engine}')
+
+
+if __name__ == '__main__':
+    _main()
