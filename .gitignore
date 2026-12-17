@@ -29,3 +29,7 @@ cartoon/assets-library/rig-drawings/auto-rigs.json
 # 3D render outputs (frames, stills, reports) — generated locally
 renders/
 *.blend1
+
+# 3D episode builds (versioned outputs) and real voice WAVs
+episodes/*/build/
+episodes/*/audio-src/
