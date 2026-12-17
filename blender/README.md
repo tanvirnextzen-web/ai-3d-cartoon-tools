@@ -8,7 +8,7 @@ Blender 4.5 LTS (tested on 4.5.9), Eevee, run headless. No network, no telemetry
 | `common.py` | Scene setup: Eevee 720x1280 @ 24 fps, toon materials with ink outline, sun + fill, ground, contact shadow, mesh helpers, frame renderer |
 | `puchu_model.py` | Procedural Puchu: model, rig, expressions, mouth shapes. Run it to get approval stills |
 | `sheets.py` | Labelled review sheets. Bangla labels go through headless Edge/Chrome; English-only ffmpeg fallback |
-| `../kaggle/run_all_tests.sh` | Kaggle: runs every test below in one session; writes SUMMARY.md, ERRORS.md and outputs.zip |
+| `../kaggle/run_all_tests.sh` | Kaggle: runs every test below in one session; writes SUMMARY.md, ERRORS.md and outputs_<style>.zip. `STYLE=soft` renders the smooth look |
 | `render_test.py` | 5 s test clip (walk-in with real travel → turn → look → happy wave), MP4, frame strip and seconds-per-frame report |
 | `rigkit.py` | Shared rig and face kit for the cast: armature builder, eyes and lids, brows, mouth shapes, drivers |
 | `cast/` | Cast registry (`cast.build(name)`), specs for all 8 other characters, `humanoid.py` (people), `critter.py` (Bhulu, Mini) |
@@ -44,6 +44,39 @@ Frames are resumable: re-running skips frames that already exist. Delete
 `frames/` to force a full re-render.
 
 Outputs go to `renders/`, which is gitignored. PNG and MP4 are never committed.
+
+## Hand-made models (smooth film look): IKri models in Blender
+The rules are in [MODEL-SPEC.md](MODEL-SPEC.md). Once `assets3d/<id>/<id>.blend` exists, that
+model replaces the procedural one everywhere (sheets, clip, episodes); nothing else changes.
+```
+$B -b ... -P blender/make_model_template.py -- --who arif   # start file with joint markers
+$B -b ... -P blender/validate_model.py      -- --who arif   # PASS/FAIL list for the model
+$B -b ... -P blender/cast_sheet.py          -- --who arif --out renders/cast_v2
+```
+`cast/imported.py` does the following:
+- builds our armature from the markers (same bone names and axes, so animate.py is unchanged);
+- skins the meshes, using bone heat or the artist's own vertex groups;
+- drives the face shape keys from the rig controls;
+- rotates the eyeballs for looking.
+
+## Two looks: `toon` (default, approved) and `soft` (smooth film look, experiment)
+Add `--style soft` after `--` on any Blender command, or set `CARTOON_STYLE=soft`
+(`make_episode_3d.py --style soft`, `STYLE=soft bash kaggle/run_all_tests.sh`).
+
+| | toon | soft |
+|---|---|---|
+| Shading | 2 cel bands + highlight | Principled: soft light, AgX, screen-space GI |
+| Fur | flat colour | velvet sheen + slight subsurface (warm edges) |
+| Eyes | flat | glossy coat |
+| Outline | ink hull | none |
+| Markings | crisp edges | blended edges |
+| Light | sharp sun | wide soft sun + fill + warm rim from behind |
+
+The soft look changes only how surfaces are lit. The models are still built from separate
+parts, so the joints (head on body, legs) show more without outlines. A truly smooth
+film character needs one continuous sculpted mesh with skinning, and fur for the fuzzy
+edge. That is a separate, bigger step. Use a different `--out` folder for each look, and
+keep the toon version as the fallback.
 
 ## Puchu rig controls (custom properties on the `Puchu` armature, keyframe these)
 - `happy`, `sad`, `scared`, `surprised`: 0..1 (face shape keys, eyelids, ears)

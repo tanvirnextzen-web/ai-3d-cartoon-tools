@@ -33,3 +33,6 @@ renders/
 # 3D episode builds (versioned outputs) and real voice WAVs
 episodes/*/build/
 episodes/*/audio-src/
+
+# hand-made character models (large binaries; public repo): back up on the Home PC
+assets3d/

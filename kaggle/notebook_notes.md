@@ -8,7 +8,7 @@ Never run regular Page production renders here. Main render route = Home PC
 ## Session facts
 - Accelerator: **GPU T4 x2**. TPU cannot run Blender.
 - Quota is about 30 GPU hours a week. Stop the session as soon as the run is done.
-- `/kaggle/working` is wiped when the session closes. **Download `outputs.zip` before stopping.**
+- `/kaggle/working` is wiped when the session closes. **Download `outputs_toon.zip` / `outputs_soft.zip` before stopping.**
 - Internet must be ON in notebook settings. Blender and Node are downloaded with checksum checks.
 
 ## Steps
@@ -56,7 +56,10 @@ Never run regular Page production renders here. Main render route = Home PC
      and QC reports this.
    - Kaggle has no Edge/Chrome, so sheet labels fall back to English. The video
      subtitles are burned in with libass and the Noto Bengali font, which shapes Bangla correctly.
-5. **Backup before stopping (rule 3):** download `/kaggle/working/outputs.zip` from
+   **Smooth "film" look test:** run it again with `!STYLE=soft bash kaggle/run_all_tests.sh`.
+   It writes to `out_soft/` and `outputs_soft.zip`, so Tanvir can compare toon and soft side by side.
+   Run only the Puchu stages first, to save quota: `!STYLE=soft ONLY="puchu clip" bash kaggle/run_all_tests.sh`.
+5. **Backup before stopping (rule 3):** download `/kaggle/working/outputs_<style>.zip` from
    the Output panel. Copy it to the Home PC. Then stop the session.
 
 ## What to send back

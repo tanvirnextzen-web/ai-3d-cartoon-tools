@@ -28,6 +28,36 @@ LANDSCAPE = (1280, 720)   # YouTube cut
 INK = '#2a1a1f'           # outline colour used by the 2D model sheets
 
 
+def _pick_style():
+    """'toon' (cel bands + ink outline, the approved look) or 'soft' (smooth,
+    feature-film style: soft light, sheen fur, glossy eyes, no outline).
+    Chosen by `-- --style soft` on the Blender command line or CARTOON_STYLE=soft."""
+    a = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+    st = a[a.index('--style') + 1] if '--style' in a and a.index('--style') + 1 < len(a) else None
+    st = (st or os.environ.get('CARTOON_STYLE') or 'toon').strip().lower()
+    return st if st in ('toon', 'soft') else 'toon'
+
+
+STYLE = _pick_style()
+
+
+def _set_inputs(node, **values):
+    """Set node inputs by name; silently skip names this Blender version lacks."""
+    for key, val in values.items():
+        sock = node.inputs.get(key.replace('_', ' '))
+        if sock is not None:
+            sock.default_value = val
+
+
+def _set_attrs(obj, **values):
+    for key, val in values.items():
+        if hasattr(obj, key):
+            try:
+                setattr(obj, key, val)
+            except (TypeError, ValueError):
+                pass
+
+
 # --------------------------------------------------------------------------
 # CLI / colour helpers
 # --------------------------------------------------------------------------
@@ -79,11 +109,23 @@ def setup_render(width=VERTICAL[0], height=VERTICAL[1], fps=FPS, samples=16, per
     scene.view_settings.look = 'None'
     scene.view_settings.exposure = 0.0
     scene.view_settings.gamma = 1.0
+    if STYLE == 'soft':
+        # screen-space GI/AO + soft shadows; AgX for a gentle film roll-off
+        _set_attrs(ee, use_raytracing=True, ray_tracing_method='SCREEN', use_fast_gi=True,
+                   fast_gi_method='GLOBAL_ILLUMINATION', shadow_ray_count=2, shadow_step_count=6,
+                   use_shadow_jitter_viewport=False)
+        try:
+            scene.view_settings.view_transform = 'AgX'
+            scene.view_settings.look = 'AgX - Medium High Contrast'
+        except TypeError:
+            pass
     return scene
 
 
 def setup_world(bg='#cfe8f5', ambient=0.35):
     """Camera rays see `bg`; lighting only gets a dim `ambient` share of it."""
+    if STYLE == 'soft':
+        ambient = max(ambient, 0.55)   # soft look: more sky bounce in the shadows
     scene = bpy.context.scene
     world = bpy.data.worlds.new('World')
     scene.world = world
@@ -139,7 +181,17 @@ def add_sun(name, direction, strength, shadow=True, angle_deg=1.0, color='#fffff
 
 
 def add_lights(key_strength=2.2, fill_strength=0.45):
-    """Key sun from camera-left/front/top with shadows, soft fill from the right."""
+    """Key sun from camera-left/front/top with shadows, soft fill from the right.
+    Soft style: wide sun discs (soft shadow edges), brighter fill and a warm rim
+    light from behind that makes the fur sheen glow along the silhouette."""
+    if STYLE == 'soft':
+        key = add_sun('Key', (0.55, 0.75, -0.75), key_strength * 1.35, shadow=True,
+                      angle_deg=14.0, color='#fff1dc')
+        fill = add_sun('Fill', (-0.8, 0.45, -0.25), fill_strength * 1.8, shadow=False,
+                       angle_deg=30.0, color='#dcebff')
+        rim = add_sun('Rim', (-0.35, -0.85, -0.40), 2.4, shadow=False, angle_deg=8.0,
+                      color='#ffe2b8')
+        return key, fill, rim
     key = add_sun('Key', (0.55, 0.75, -0.75), key_strength, shadow=True, color='#fff4e2')
     fill = add_sun('Fill', (-0.8, 0.45, -0.25), fill_strength, shadow=False, color='#dfeeff')
     return key, fill
@@ -194,8 +246,9 @@ def toon_material(name, base, layers=(), shade_tint=(0.80, 0.62, 0.58), band=0.4
         step = nodes.new('ShaderNodeMapRange')
         step.interpolation_type = 'LINEAR'
         step.clamp = True
-        step.inputs['From Min'].default_value = threshold - 0.02
-        step.inputs['From Max'].default_value = threshold + 0.02
+        edge = 0.12 if STYLE == 'soft' else 0.02    # soft: blended fur markings
+        step.inputs['From Min'].default_value = threshold - edge
+        step.inputs['From Max'].default_value = threshold + edge
         links.new(attr.outputs['Fac'], step.inputs['Value'])
         color = _mix(nodes, links, step.outputs[0], color if color is not None else base_rgba,
                      rgba(hex_c))
@@ -203,6 +256,9 @@ def toon_material(name, base, layers=(), shade_tint=(0.80, 0.62, 0.58), band=0.4
         rgb = nodes.new('ShaderNodeRGB')
         rgb.outputs[0].default_value = base_rgba
         color = rgb.outputs[0]
+
+    if STYLE == 'soft':
+        return _soft_surface(mat, nodes, links, out, emit, color, name, highlight, flat)
 
     if flat:
         links.new(color, emit.inputs['Color'])
@@ -237,6 +293,35 @@ def toon_material(name, base, layers=(), shade_tint=(0.80, 0.62, 0.58), band=0.4
     return mat
 
 
+def _soft_surface(mat, nodes, links, out, emit, color, name, highlight, flat):
+    """Soft style: Principled BSDF. Fur = matte + sheen (velvet edge glow) + a little
+    subsurface (warm light bleed); eyes = glossy coat; flat parts (pupils, eye
+    shines, mouth, brows, whiskers) keep a little self-light so they never go muddy."""
+    nodes.remove(emit)
+    bsdf = nodes.new('ShaderNodeBsdfPrincipled')
+    links.new(color, bsdf.inputs['Base Color'])
+    links.new(bsdf.outputs[0], out.inputs['Surface'])
+    lname = name.lower()
+    if lname.endswith('_eye') or 'iris' in lname:
+        _set_inputs(bsdf, Roughness=0.18, Coat_Weight=1.0, Coat_Roughness=0.03,
+                    Specular_IOR_Level=0.5)
+    elif flat:
+        _set_inputs(bsdf, Roughness=0.35, Emission_Strength=0.35)
+        links.new(color, bsdf.inputs['Emission Color'])
+    elif lname.startswith(('set_', 'ground')):         # scenery: matte (water glossy)
+        _set_inputs(bsdf, Roughness=0.15 if 'water' in lname else 0.85,
+                    Specular_IOR_Level=0.5 if 'water' in lname else 0.2)
+    elif 'skin' in lname:                               # people: warm light bleed
+        _set_inputs(bsdf, Roughness=0.5, Subsurface_Weight=0.25, Subsurface_Radius=(1.0, 0.4, 0.25),
+                    Subsurface_Scale=0.03, Sheen_Weight=0.15, Specular_IOR_Level=0.35)
+    else:                                               # fur and cloth: velvet sheen
+        _set_inputs(bsdf, Roughness=max(0.25, min(0.8, 0.78 - 1.2 * highlight)),
+                    Sheen_Weight=0.55, Sheen_Roughness=0.45, Sheen_Tint=(1.0, 0.92, 0.82, 1.0),
+                    Subsurface_Weight=0.10, Subsurface_Radius=(1.0, 0.45, 0.25),
+                    Subsurface_Scale=0.04, Specular_IOR_Level=0.30)
+    return mat
+
+
 def gradient_material(name, inner, outer, attr_name, flat=True):
     """Flat colour ramp driven by a POINT attribute (0 -> inner, 1 -> outer)."""
     mat = bpy.data.materials.new(name)
@@ -247,6 +332,8 @@ def gradient_material(name, inner, outer, attr_name, flat=True):
     attr.attribute_type = 'GEOMETRY'
     attr.attribute_name = attr_name
     col = _mix(nodes, links, attr.outputs['Fac'], rgba(inner), rgba(outer))
+    if STYLE == 'soft':
+        return _soft_surface(mat, nodes, links, out, emit, col, name, 0.0, False)
     links.new(col, emit.inputs['Color'])
     links.new(emit.outputs[0], out.inputs['Surface'])
     return mat
@@ -273,7 +360,10 @@ def ink_material(color=INK):
 
 
 def add_outline(obj, thickness=0.012, color=INK):
-    """Inverted-hull ink line: solidify shell with flipped normals + ink slots."""
+    """Inverted-hull ink line: solidify shell with flipped normals + ink slots.
+    Soft style: no ink lines (returns None)."""
+    if STYLE == 'soft':
+        return None
     mats = obj.data.materials
     n = max(1, len(mats))
     if len(mats) == 0:
