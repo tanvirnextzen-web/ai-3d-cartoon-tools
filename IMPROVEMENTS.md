@@ -27,3 +27,18 @@ The 2D pipeline's lessons are in `cartoon/IMPROVEMENTS.md`.
   about 1.2 s per 560² close-up. Home PC numbers will come from
   `render_test.py`'s report.
 - **Rule:** the coding laptop is code-only. No heavy tests or renders there.
+
+## 2026-12-17: Phases 2–4 coded (nothing rendered yet)
+- **One rig contract for every character:** custom props `happy sad scared surprised angry
+  blink mouth_A..H look_x look_z`, driven by simple expressions. `animate.py` keys only these
+  props and the shared bone names, so a new character needs no animation code.
+- **Action beats** (`text: ""` + `actionDur`) give the silent comedy moments (walks, shivers)
+  real screen time, without fake dialogue.
+- **Establishing shots must not start their own scene.** Each shot borrows the next line's
+  scene, otherwise actors teleport on the first cut.
+- **Characters who enter later are hidden until their enter starts,** never standing in place
+  at the start of the scene.
+- **Mouth timing fallback chain:** Rhubarb, then the envelope, then an estimate. Estimated
+  mouths are written into the timeline warnings, so QC names them.
+- **Pilot length:** with estimated durations the Reel is about 46 s. Measure it with real
+  voice WAVs before trimming or adding beats.

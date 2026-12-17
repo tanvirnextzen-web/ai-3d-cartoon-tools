@@ -1,4 +1,4 @@
-# blender/ — 3D পুচুর উল্টা বুঝ (Phase 1: Puchu test)
+# blender/ — 3D পুচুর উল্টা বুঝ
 
 Blender 4.5 LTS (tested on 4.5.9), Eevee, run headless. No network, no telemetry.
 **Renders run on the Home PC or InstaBox. The coding laptop is code-only.**
@@ -9,6 +9,12 @@ Blender 4.5 LTS (tested on 4.5.9), Eevee, run headless. No network, no telemetry
 | `puchu_model.py` | Procedural Puchu: model, rig, expressions, mouth shapes. Run it to get approval stills |
 | `sheets.py` | Labelled review sheets. Bangla labels go through headless Edge/Chrome; English-only ffmpeg fallback |
 | `render_test.py` | 5 s test clip (walk-in with real travel → turn → look → happy wave), MP4, frame strip and seconds-per-frame report |
+| `rigkit.py` | Shared rig and face kit for the cast: armature builder, eyes and lids, brows, mouth shapes, drivers |
+| `cast/` | Cast registry (`cast.build(name)`), specs for all 8 other characters, `humanoid.py` (people), `critter.py` (Bhulu, Mini) |
+| `cast_sheet.py` | Turnaround, expression and mouth approval sheets for one character or for all |
+| `sets/shimulpara.py` | Shimulpara village set: yard house (uthan), pond (pukur), tea stall (chadokan), path (rasta), plus 6 approval stills |
+| `animate.py` | Timeline JSON → keyed scene: walks with real ground travel, gestures, faces, lip-sync, eye look, camera cuts and push-ins, hit-stop. Schema: `pipeline/TIMELINE.md` |
+| `render_episode.py` | Renders one cut from its timeline: resumable frames, ETA log, `video_only.mp4`, per-frame mouth-on-screen data for QC |
 
 ## Commands (from the repo root)
 ```
@@ -16,7 +22,21 @@ B=blender   # or the full path to blender.exe
 $B -b --factory-startup --offline-mode --python-exit-code 1 -P blender/common.py      -- --out renders/common_test.png
 $B -b --factory-startup --offline-mode --python-exit-code 1 -P blender/puchu_model.py -- --out renders/puchu
 $B -b --factory-startup --offline-mode --python-exit-code 1 -P blender/render_test.py -- --out renders/puchu_test
+# Phase 2: approval sheets for each character (--who arif | ... | all) and set stills
+$B -b --factory-startup --offline-mode --python-exit-code 1 -P blender/cast_sheet.py -- --who all --out renders/cast
+$B -b --factory-startup --offline-mode --python-exit-code 1 -P blender/sets/shimulpara.py -- --out renders/set
+# Phase 2.3 / 3: whole episodes go through the pipeline (calls Blender itself)
+python pipeline/make_episode_3d.py episodes/test-dialogue --cuts yt --blender "$B"
+python pipeline/make_episode_3d.py episodes/pilot-3d --blender "$B"
 ```
+Render one cut by hand, from a timeline the pipeline already built:
+```
+$B -b --factory-startup --offline-mode --python-exit-code 1 -P blender/render_episode.py -- \
+   --timeline episodes/pilot-3d/build/v001/reel/timeline.json --aspect vertical \
+   --out episodes/pilot-3d/build/v001/reel/render --samples 16 --qc-tracks
+```
+Order on the server: run `render_test.py` first, then check that sec/frame is acceptable.
+Next run the cast sheets and set stills and send them to Tanvir. Only then do the episodes.
 `render_test.py` options: `--samples 16`, `--percent 50` (quick speed probe),
 `--frames 1-24`, `--save-blend renders/puchu_test.blend`, `--no-video`.
 Frames are resumable: re-running skips frames that already exist. Delete
@@ -36,9 +56,19 @@ pitch (+ = leg swings backwards). See `render_test.animate()` for the convention
 All drivers are simple expressions, so they work headless without Python auto-run.
 
 ## Status (2026-12-17)
-- 1.2 common.py: **verified.** Test frame rendered (laptop, before the code-only rule).
-- 1.3 puchu_model.py: model, rig, expressions and visemes **verified rendering** in a first
-  pass. A second pass (stripes, chin, happy eyes, bigger mouths, shorter whiskers,
-  eye protrusion, Bangla sheets) is **coded but not yet rendered.**
-- 1.4 render_test.py: **coded, not yet rendered.**
-- 1.1 kaggle/setup_blender.sh: **coded, not yet run on Kaggle.**
+Verified means a render was checked by eye. Everything else is code only: py_compile passed,
+plus pure-Python smoke tests of the timeline and subtitles.
+- 1.2 common.py: **verified.** Test frame rendered on the laptop, before the code-only rule.
+- 1.3 puchu_model.py: first pass **verified rendering**. Second-pass fixes are **coded, not rendered.**
+- 1.4 render_test.py: **coded, not rendered.**
+- 1.1 kaggle/setup_blender.sh: **coded, not run on Kaggle.**
+- 2.1 cast (rigkit, cast/, cast_sheet.py): **coded, never rendered.** Every character is a draft
+  until Tanvir approves its sheet.
+- 2.2 sets/shimulpara.py: **coded, never rendered.**
+- 2.3 animate.py: **coded, never run in Blender.** Test: `episodes/test-dialogue`.
+- 3.1–3.3 pipeline/ + render_episode.py: timeline and subtitle steps **smoke-tested without
+  audio**. Render, mix, mux and QC have **not run.**
+- 3.4 pilot: script written (`episodes/pilot-3d`). No audio and no render yet.
+
+The first server run will likely hit bugs, since Blender has never executed any of this code.
+Send the error text back and it will be fixed here.
