@@ -7,19 +7,23 @@
 #   OUT=/kaggle/working/out   where results go
 #   PILOT=reel                reel = pilot Reel cut at test quality | skip | both
 #   PILOT_SAMPLES=8           Eevee samples for the pilot render
+#   STYLE=soft                render in the smooth film look (default toon); results go
+#                             to /kaggle/working/out_soft so both looks can be compared
 #   ONLY="puchu cast"         run only these stages
 #                             (gl puchu clip cast set dialogue pilot)
 #
 # Each stage writes OUT/logs/<stage>.log. A failing stage is recorded and the script
 # moves on to the next one. OUT/SUMMARY.md lists PASS/FAIL for every stage, with times
 # and the last error lines. At the end everything except raw frames is zipped to
-# /kaggle/working/outputs.zip. DOWNLOAD IT before stopping the session (backup rule).
+# /kaggle/working/outputs_<style>.zip. DOWNLOAD IT before stopping the session (backup rule).
 # Never posts or uploads anything. Kaggle = experiments only, never Page production.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-OUT="${OUT:-/kaggle/working/out}"
+STYLE="${STYLE:-toon}"
+export CARTOON_STYLE="$STYLE"            # read by blender/common.py
+if [ "$STYLE" = soft ]; then OUT="${OUT:-/kaggle/working/out_soft}"; else OUT="${OUT:-/kaggle/working/out}"; fi
 PILOT="${PILOT:-reel}"
 PILOT_SAMPLES="${PILOT_SAMPLES:-8}"
 ONLY="${ONLY:-gl puchu clip cast set dialogue pilot}"
@@ -34,6 +38,7 @@ want() { [[ " $ONLY " == *" $1 "* ]]; }
 {
   echo "# 3D test run: $(date -u '+%Y-%m-%d %H:%M UTC')"
   echo
+  echo "- style: $STYLE"
   echo "- commit: $(git rev-parse --short HEAD 2>/dev/null || echo '?') ($(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo '?'))"
   echo "- blender: $("$BL_REAL" --version 2>/dev/null | head -n1)"
   echo "- gpu: $(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | paste -sd, - || echo none)"
@@ -145,8 +150,9 @@ fi
   else echo "**FAILED: ${FAILS[*]}**. See ERRORS.md and logs/<stage>.log. Send them to the coding agent."; fi
   [ -f "$OUT/puchu_test/report.md" ] && { echo; echo "## Speed (render_test)"; cat "$OUT/puchu_test/report.md"; }
 } >> "$SUM"
-cd "$OUT/.." && rm -f outputs.zip && zip -qr outputs.zip "$(basename "$OUT")" -x '*/frames/*' '*/f_*.png'
+ZIP="outputs_${STYLE}.zip"
+cd "$OUT/.." && rm -f "$ZIP" && zip -qr "$ZIP" "$(basename "$OUT")" -x '*/frames/*' '*/f_*.png'
 echo
 cat "$SUM"
 echo
-echo "BACKUP: download $(pwd)/outputs.zip ($(du -h outputs.zip | cut -f1)) NOW, then stop the session."
+echo "BACKUP: download $(pwd)/$ZIP ($(du -h "$ZIP" | cut -f1)) NOW, then stop the session."
