@@ -73,3 +73,19 @@ Our Shimulpara must close the density gap, scaled to render budget:
   each pass; density must keep 50s episode render under ~15 min
 - Acceptance: one Shimulpara hero still (uthan, golden hour) with
   scatter + atmosphere, sheet for Tanvir approval before episode use
+
+## Priority 7 — Puchu anatomy pass (added 2026-12-18, Tanvir approved)
+Reference: stylized low-poly rigged cat (Superhive/Kilutica3D type),
+NOT photoreal. Keep Puchu identity: orange tabby, white chest,
+green eyes, expression/lip-sync system.
+- Longer body, longer legs with visible joints (shoulder/elbow/wrist,
+  hip/knee/hock), paws with toe separation
+- Head slightly smaller vs body, bigger ears, longer curved tail
+  with stripe rings and white tip
+- Painted stripe texture on body/legs/forehead (procedural shader),
+  cream muzzle/belly, pink nose/inner ear
+- Neck + chest shape, back curve, belly tuck
+- Keep big glossy eyes + blush for comedy expression; do not go
+  realistic small-eye
+- Acceptance: turnaround + expressions + 5s walk clip in soft style,
+  sheet for Tanvir approval; keep chibi version as fallback
