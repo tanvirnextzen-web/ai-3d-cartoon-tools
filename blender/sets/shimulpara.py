@@ -326,15 +326,41 @@ def light_shafts(o, ground_pts, length=7.0):
     return obj
 
 
+def fireflies(o, seed=0, n=140):
+    """Emissive dust/firefly points drifting over the spot (soft style life)."""
+    if C.STYLE != 'soft':
+        return None
+    bm = bmesh.new()
+    for i in range(n):
+        x = o.x + 14.0 * (hash01(i, seed + 21) - 0.5)
+        y = o.y + 10.0 * hash01(i, seed + 22) - 2.0
+        z = 0.25 + 1.6 * hash01(i, seed + 23)
+        r = 0.008 + 0.012 * hash01(i, seed + 24)
+        merge(bm, C.ellipsoid_bm((r, r, r), subdiv=1, center=(x, y, z)))
+    obj = C.bm_object(bm, 'set_fireflies_%d' % seed)
+    m = bpy.data.materials.new('set_firefly_mat')
+    m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    em = nt.nodes.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = C.rgba('#ffe9a8')
+    em.inputs['Strength'].default_value = 2.2
+    nt.links.new(em.outputs[0], out.inputs['Surface'])
+    obj.visible_shadow = False
+    C.assign(obj, m)
+    return obj
+
+
 def dress_spot(o, keep_grass, keep_bare, seed):
     """Grass tufts + flowers where it is green, pebbles/leaves where it is bare."""
     actors = lambda x, y: (x - o.x) ** 2 / 2.6 ** 2 + (y - o.y) ** 2 / 1.6 ** 2 > 1.0  # noqa: E731
-    g = scatter_points(o, 2200, seed, lambda x, y: keep_grass(x, y) and actors(x, y))
+    g = scatter_points(o, 9000, seed, lambda x, y: keep_grass(x, y) and actors(x, y))
     grass_tufts('set_grass_%d' % seed, g, seed)
-    f = scatter_points(o, 260, seed + 5, lambda x, y: keep_grass(x, y) and actors(x, y))
+    f = scatter_points(o, 900, seed + 5, lambda x, y: keep_grass(x, y) and actors(x, y))
     flowers('set_flowers_%d' % seed, f, seed)
-    b = scatter_points(o, 260, seed + 9, keep_bare, xr=(-5.0, 5.0), yr=(-2.5, 4.0))
+    b = scatter_points(o, 700, seed + 9, keep_bare, xr=(-5.0, 5.0), yr=(-2.5, 4.0))
     pebbles_leaves('set_pebbles_%d' % seed, b, seed)
+    fireflies(o, seed)
 
 
 def _in_ellipse(x, y, cx, cy, rx, ry):
@@ -506,6 +532,8 @@ def render_stills(out_dir):
     C.setup_world(bg='#cfe9f4', sky_top='#5fa9e0')
     C.add_lights()
     build_set()
+    tris = sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH')
+    print(f'[set] objects={len(bpy.data.objects)} polygons={tris}')
     cam = C.add_camera(lens=28)
     shots = [('uthan_front', 'uthan', (0, -7.5, 2.2), (0, 2.0, 1.0)),
              ('uthan_left', 'uthan', (-6.5, -5.5, 2.6), (0, 2.2, 1.0)),
