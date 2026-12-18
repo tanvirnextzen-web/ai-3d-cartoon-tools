@@ -11,7 +11,9 @@
 #   STYLE=toon                render the old cel look instead of the default soft film
 #                             look; results go to out/ (soft: out_soft/) to compare both
 #   ONLY="puchu cast"         run only these stages
-#                             (gl models puchu clip cast set dialogue pilot)
+#                             (gl models puchu clip anatomy cast set dialogue pilot)
+#                             anatomy = Puchu's anatomy build (UPGRADE-SOFT P7): sheets + 5 s clip
+#   CARTOON_DENSITY=0.5       ground-cover scatter amount (default from the quality preset)
 #   CARTOON_ASSETS=/kaggle/input/<dataset>/assets3d   hand-made models (blender/MODEL-SPEC.md);
 #                             when present they replace the procedural cast everywhere
 #
@@ -31,7 +33,7 @@ if [ -d /kaggle/working ]; then BASE=/kaggle/working; elif [ -d /content ]; then
 if [ "$STYLE" = soft ]; then OUT="${OUT:-$BASE/out_soft}"; else OUT="${OUT:-$BASE/out}"; fi
 PILOT="${PILOT:-reel}"
 PILOT_SAMPLES="${PILOT_SAMPLES:-8}"
-ONLY="${ONLY:-gl models puchu clip cast set dialogue pilot}"
+ONLY="${ONLY:-gl models puchu clip anatomy cast set dialogue pilot}"
 FONTS="/usr/share/fonts/truetype/noto"
 BL_REAL="$(command -v blender || echo /opt/blender/blender)"
 mkdir -p "$OUT/logs"
@@ -121,6 +123,13 @@ want puchu && stage puchu "$OUT/puchu/puchu_turnaround.png" \
   "$BL" "${BARGS[@]}" -P blender/puchu_model.py -- --out "$OUT/puchu"
 want clip && stage clip "$OUT/puchu_test/puchu_test.mp4" \
   "$BL" "${BARGS[@]}" -P blender/render_test.py -- --out "$OUT/puchu_test"
+# --- 2b. Puchu anatomy build (P7, draft for Tanvir): same stills + clip, chibi stays default
+if want anatomy; then
+  stage puchu_anatomy "$OUT/puchu_anatomy/puchu_turnaround.png" \
+    "$BL" "${BARGS[@]}" -P blender/puchu_model.py -- --puchu anatomy --out "$OUT/puchu_anatomy"
+  stage clip_anatomy "$OUT/puchu_anatomy_test/puchu_test.mp4" \
+    "$BL" "${BARGS[@]}" -P blender/render_test.py -- --puchu anatomy --out "$OUT/puchu_anatomy_test"
+fi
 
 # --- 3. Cast sheets (2.1): one stage per character, so a crash in one doesn't hide the rest
 if want cast; then
@@ -164,6 +173,8 @@ fi
   if [ ${#FAILS[@]} -eq 0 ]; then echo "**All stages PASS.** Still look at every sheet/video by eye; PASS only means the file was made."
   else echo "**FAILED: ${FAILS[*]}**. See ERRORS.md and logs/<stage>.log. Send them to the coding agent."; fi
   [ -f "$OUT/puchu_test/report.md" ] && { echo; echo "## Speed (render_test)"; cat "$OUT/puchu_test/report.md"; }
+  [ -f "$OUT/puchu_anatomy_test/report.md" ] && { echo; cat "$OUT/puchu_anatomy_test/report.md"; }
+  [ -f "$OUT/set/set_stats.txt" ] && { echo; echo "## Set budget (polygons, sec/still)"; echo '```'; cat "$OUT/set/set_stats.txt"; echo '```'; }
 } >> "$SUM"
 ZIP="outputs_${STYLE}.zip"
 cd "$OUT/.." && rm -f "$ZIP" && zip -qr "$ZIP" "$(basename "$OUT")" -x '*/frames/*' '*/f_*.png'

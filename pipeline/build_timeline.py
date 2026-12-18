@@ -339,7 +339,7 @@ def build(script, shotlist, audio_dir=None, cut='reel'):
         entry.pop('_shot', None)
     return {
         'version': 1, 'title': title, 'series': 'পুচুর উল্টা বুঝ', 'cut': cut, 'fps': FPS,
-        'duration': duration, 'set': 'shimulpara', 'scenes': scenes, 'lines': tl_lines, 'beats': beats,
+        'duration': duration, 'set': 'shimulpara', 'mood': (script.get('mood') if isinstance(script, dict) else None) or 'day', 'scenes': scenes, 'lines': tl_lines, 'beats': beats,
         'actions': sorted(actions, key=lambda a: a['start']), 'shots': shots,
         'hitstops': hitstops, 'hooks': hooks, 'outro_tail': outro_tail, 'warnings': warnings,
     }

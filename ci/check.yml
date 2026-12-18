@@ -1,0 +1,39 @@
+# To turn on: copy this file to .github/workflows/check.yml on GitHub (web editor, or a
+# token with the `workflow` scope). Kept here because a push token without that scope
+# is refused for workflow files.
+# Light code checks on every push / PR: no Blender, no rendering, runs on GitHub's
+# servers (renders are tested on Colab/Kaggle/Home PC, see kaggle/run_all_tests.sh).
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Python syntax (blender/, pipeline/)
+        run: python -m compileall -q blender pipeline
+      - name: pyflakes (fails on real errors such as undefined names; unused imports only warn)
+        run: |
+          pip install --quiet pyflakes
+          python -m pyflakes blender pipeline | tee pyflakes.txt || true
+          if grep -E "undefined name|syntax error|invalid syntax|referenced before assignment|unable to detect" pyflakes.txt; then
+            echo "::error::pyflakes found real errors"; exit 1
+          fi
+      - name: Shell syntax
+        run: for f in kaggle/*.sh; do bash -n "$f" && echo "ok $f"; done
+      - name: Episode scripts are valid JSON
+        run: |
+          for f in episodes/*/script.json; do
+            python -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))" "$f" && echo "ok $f"
+          done

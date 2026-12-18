@@ -60,8 +60,10 @@ def main():
     t0 = time.perf_counter()
     info = animate.build_from_timeline(tl_path, aspect, samples=samples, percent=percent)
     n = info['frames']
+    stats = C.scene_stats()
     log(f'built scene: {n} frames, {len(info["actors"])} actors, aspect {aspect}, '
-        f'setup {time.perf_counter() - t0:.1f}s')
+        f'mood {info.get("mood", "day")}, {stats["polygons"]} polygons in {stats["mesh_objects"]} meshes '
+        f'(density {stats["density"]}), setup {time.perf_counter() - t0:.1f}s')
     if '--save-blend' in args:
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, 'episode.blend'))
     if '--qc-tracks' in args:
@@ -79,7 +81,7 @@ def main():
         f1 = min(n, int(round((s['start'] + s['duration']) * C.FPS)))
         todo += [(f, s) for f in range(f0, f1 + 1)]
     todo = sorted({f: s for f, s in todo}.items())
-    pending = [(f, s) for f, s in todo if not os.path.exists(os.path.join(frames_dir, f'f_{f:05d}.png'))]
+    pending = [(f, s) for f, s in todo if not C.frame_ok(os.path.join(frames_dir, f'f_{f:05d}.png'))]
     log(f'{len(todo)} frames selected, {len(todo) - len(pending)} already done, {len(pending)} to render')
 
     scene = info['scene']
@@ -98,7 +100,7 @@ def main():
     C.render_frame_list([f for f, _ in pending], frames_dir, 'f_', 5, on_frame=on_frame)
 
     video = None
-    all_done = all(os.path.exists(os.path.join(frames_dir, f'f_{f:05d}.png')) for f in range(1, n + 1))
+    all_done = all(C.frame_ok(os.path.join(frames_dir, f'f_{f:05d}.png')) for f in range(1, n + 1))
     if all_done and '--no-video' not in args and shutil.which('ffmpeg'):
         video = os.path.join(out, 'video_only.mp4')
         subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-framerate', str(C.FPS),
@@ -114,7 +116,7 @@ def main():
         'first_frame_seconds': round(times[0], 2) if times else None,
         'wall_seconds': round(time.perf_counter() - t0, 1),
         'samples': scene.eevee.taa_render_samples, 'percent': scene.render.resolution_percentage,
-        'quality': C.QUALITY, 'style': C.STYLE,
+        'quality': C.QUALITY, 'style': C.STYLE, 'mood': info.get('mood', 'day'), **stats,
         'blender': bpy.app.version_string, 'engine': scene.render.engine, 'gpu': C.gpu_name(),
         'host': platform.node(), 'video_only': video,
     }

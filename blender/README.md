@@ -75,6 +75,28 @@ engine every frame. Still resumable: finished PNGs are kept and skipped on the n
 Reports (`render_report.json`, `report.json`) record the real samples, resolution,
 preset and style. Speed gains are not measured yet: compare sec/frame on the next run.
 
+Ground cover (grass, flowers, pebbles) follows the preset too: draft builds 35% of it,
+normal/final 100%. `CARTOON_DENSITY=0.5` overrides. Episode reports and
+`set/set_stats.txt` record the polygon count (budget guard, UPGRADE-SOFT P6: a 50 s
+episode should render in about 15 minutes). A frame PNG cut off by a killed run is
+detected (no PNG end marker) and rendered again on resume.
+
+## Time of day: `"mood"` in the episode script
+`"mood": "day"` (default), `"golden"` (late afternoon) or `"evening"` at the top level of
+`episodes/<ep>/script.json`. It sets the sky, the sun/rim tint and strength, and turns on
+the fireflies (evening only; in day scenes they stay hidden). The set stills also render
+the courtyard at golden hour and in the evening (`set_hero_sheet.png`).
+
+## Puchu builds: `chibi` (default) and `anatomy` (draft, UPGRADE-SOFT P7)
+`--puchu anatomy` after `--`, or `CARTOON_PUCHU=anatomy` (episodes: set it before
+`make_episode_3d.py`). Anatomy: longer body with back curve and belly tuck, a neck,
+longer striped legs with elbow/knee/wrist and toe beans, the same face slightly smaller
+(84%) on the neck, ears 25% bigger, a longer curved tail with five stripe rings. Same
+bones and controls, so walks, lip-sync and expressions work unchanged; height, hip
+height and gait come from `puchu_model.rig_meta()`. `kaggle/run_all_tests.sh` renders it
+as stage `anatomy` (`out/puchu_anatomy/`, `out/puchu_anatomy_test/`). Chibi stays the
+default until Tanvir approves the anatomy sheet.
+
 ## Two looks: `soft` (default since 2026-12-17) and `toon` (option)
 Tanvir approved `soft` as the default for new work (UPGRADE-SOFT.md). Add `--style toon`
 after `--` on any Blender command, or set `CARTOON_STYLE=toon`

@@ -89,3 +89,14 @@ green eyes, expression/lip-sync system.
   realistic small-eye
 - Acceptance: turnaround + expressions + 5s walk clip in soft style,
   sheet for Tanvir approval; keep chibi version as fallback
+
+## Code status P6 + P7 (2026-12-18, coded only, NOT rendered yet)
+- P6: fireflies only show in `"mood": "evening"` (they were visible in day scenes);
+  moods day / golden / evening (sky, sun tint, fireflies); scatter amount follows the
+  quality preset (draft 35%); polygon count in `set/set_stats.txt` and episode reports;
+  hero stills `set_uthan_golden.png` + `set_uthan_evening.png` -> `set_hero_sheet.png`.
+- P7: Puchu `anatomy` build behind `--puchu anatomy` / `CARTOON_PUCHU=anatomy`; chibi
+  stays the default and fallback. Stage `anatomy` in `kaggle/run_all_tests.sh` renders
+  turnaround + expressions + 5 s walk clip for Tanvir.
+- Not done from the P6 list: hanging vines, moss, roof tile rows, bamboo joints,
+  lanterns/window glow, moon. Next after the hero stills are reviewed.

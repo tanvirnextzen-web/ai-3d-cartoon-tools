@@ -765,10 +765,10 @@ def build_from_timeline(path_or_dict, aspect='vertical', samples=16, percent=100
     fps = C.FPS
     n = int(math.ceil(tl['duration'] * fps))
     scene.frame_start, scene.frame_end = 1, n
-    C.setup_world(bg='#bfe3f6')
     C.add_lights()
     spots = sorted({s['spot'] for s in tl['scenes']})
     SET.build_set(spots)
+    mood = SET.apply_mood(tl.get('mood', 'day'))   # sky + light tint; fireflies only in 'evening'
     cast_ids = sorted({c for s in tl['scenes'] for c in s['cast']}
                       | {a['who'] for a in tl.get('actions', [])})
     ACTORS.clear()
@@ -795,7 +795,7 @@ def build_from_timeline(path_or_dict, aspect='vertical', samples=16, percent=100
     chan.flush()
     scene.frame_set(1)
     return {'scene': scene, 'frames': n, 'actors': ACTORS, 'camera': cam, 'timeline': tl,
-            'aspect': aspect}
+            'aspect': aspect, 'mood': mood}
 
 
 def qc_tracks(info, path):

@@ -22,7 +22,11 @@ his ears straight up toward the sky.
    python pipeline/make_episode_3d.py episodes/pilot-3d --blender "C:/Blender/blender.exe" \
        --fonts-dir "C:/fonts/noto-bengali"
    ```
-   - Speed test first: add `--samples 8 --percent 50 --cuts reel`.
+   - Speed test first: add `--samples 8 --percent 50 --cuts reel`, or set
+     `CARTOON_QUALITY=draft` (fewer samples, half size, less grass).
+   - Time of day: `"mood": "day" | "golden" | "evening"` at the top of `script.json`
+     (default day; fireflies only in evening).
+   - Puchu's anatomy build (draft, needs Tanvir's OK): set `CARTOON_PUCHU=anatomy` first.
    - Resume a stopped render: add `--version v001`. Frames that already exist are skipped.
 4. Check `build/vNNN/reel/qc-report.md`, `contact-sheet.png`, `muted-pass.md` and
    `GEMINI-REQUEST.md` (paste the request into Gemini by hand).

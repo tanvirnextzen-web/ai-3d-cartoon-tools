@@ -42,9 +42,9 @@ DURATION = 5.0
 N_FRAMES = int(DURATION * FPS)          # 120
 
 # walk cycle
-STRIDE_T = 0.70                         # seconds per full stride cycle
-SWING = math.radians(22)                # upper-leg swing amplitude
-HIP_TO_GROUND = 0.42
+STRIDE_T = P.GAIT_T                     # seconds per full stride cycle (chibi 0.70)
+SWING = math.radians(P.GAIT_A)          # upper-leg swing amplitude
+HIP_TO_GROUND = P.HIP_Z                 # chibi 0.42, anatomy 0.58
 WALK_SPEED = HIP_TO_GROUND * SWING * 4 / STRIDE_T   # foot speed in stance ~0.92 u/s
 WALK_FULL_UNTIL = 1.75                  # s at full speed, then ease to a stop
 WALK_STOP_AT = 2.10
@@ -248,7 +248,9 @@ def main():
     C.setup_world()
     C.add_lights()
     C.add_ground()
-    cam = C.add_camera(location=(0.0, -3.6, 0.85), target=(0.0, 0.0, 0.62), lens=50)
+    lift = P.VIEW_TGT.z - 0.62             # anatomy build stands taller
+    cam = C.add_camera(location=(0.0, -3.6 - 1.2 * lift, 0.85 + lift), target=(0.0, 0.0, 0.62 + lift),
+                       lens=50)
     rig = P.build_puchu()
     animate(rig)
     animate_camera(cam)
@@ -278,7 +280,7 @@ def main():
         'host': platform.node(),
         'resolution': [scene.render.resolution_x * percent // 100,
                        scene.render.resolution_y * percent // 100],
-        'samples': samples, 'quality': C.QUALITY, 'style': C.STYLE,
+        'samples': samples, 'quality': C.QUALITY, 'style': C.STYLE, 'puchu_build': P.BUILD,
         'frames_rendered': len(times),
         'frame_range': [a, b],
         'setup_seconds': round(setup_s, 2),
@@ -295,7 +297,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, 'report.json'), 'w', encoding='utf-8') as fh:
         json.dump(report, fh, indent=2)
-    md = [f'# Puchu 5s test — render report', '',
+    md = [f'# Puchu 5s test ({P.BUILD}) — render report', '',
           f'- Blender {report["blender"]} / {report["engine"]} / GPU: {report["gpu"]}',
           f'- Host: {report["host"]} ({report["cpu"]})',
           f'- {report["resolution"][0]}x{report["resolution"][1]}, {samples} samples, '

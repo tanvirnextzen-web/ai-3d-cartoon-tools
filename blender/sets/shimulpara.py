@@ -38,6 +38,17 @@ PAL = {'grass': '#8cc66b', 'grass_dark': '#6fae52', 'earth': '#e2c79a', 'path': 
        'grass_tuft2': '#5f9e45', 'dry_leaf': '#b9803f', 'pebble': '#b9ae9c', 'clay': '#c4683c',
        'leaf_far': '#6a9f74', 'shaft': '#fff1c8'}
 
+# Time of day for a scene (episode script key "mood"; default day). World sky colours,
+# key/rim light tint + strength factor, and whether the evening fireflies show.
+MOODS = {
+    'day':     dict(bg='#cfe9f4', sky_top='#5fa9e0', key='#ffe7c7', rim='#ffe2b8', k=1.00,
+                    fireflies=False),
+    'golden':  dict(bg='#ffd9a6', sky_top='#7da7d6', key='#ffc98a', rim='#ffb877', k=0.90,
+                    fireflies=False),
+    'evening': dict(bg='#f0a978', sky_top='#4b4f8f', key='#ffb070', rim='#ff9f6a', k=0.55,
+                    fireflies=True),
+}
+
 
 def spot_origin(spot):
     x, y = SPOTS[spot]['origin']
@@ -327,9 +338,11 @@ def light_shafts(o, ground_pts, length=7.0):
 
 
 def fireflies(o, seed=0, n=140):
-    """Emissive dust/firefly points drifting over the spot (soft style life)."""
+    """Emissive firefly points over the spot (soft style). Built hidden: only the
+    'evening' mood shows them (apply_mood), so day scenes get no glowing specks."""
     if C.STYLE != 'soft':
         return None
+    n = max(1, int(n * min(1.0, C.DENSITY)))
     bm = bmesh.new()
     for i in range(n):
         x = o.x + 14.0 * (hash01(i, seed + 21) - 0.5)
@@ -338,15 +351,20 @@ def fireflies(o, seed=0, n=140):
         r = 0.008 + 0.012 * hash01(i, seed + 24)
         merge(bm, C.ellipsoid_bm((r, r, r), subdiv=1, center=(x, y, z)))
     obj = C.bm_object(bm, 'set_fireflies_%d' % seed)
-    m = bpy.data.materials.new('set_firefly_mat')
-    m.use_nodes = True
-    nt = m.node_tree; nt.nodes.clear()
-    out = nt.nodes.new('ShaderNodeOutputMaterial')
-    em = nt.nodes.new('ShaderNodeEmission')
-    em.inputs['Color'].default_value = C.rgba('#ffe9a8')
-    em.inputs['Strength'].default_value = 2.2
-    nt.links.new(em.outputs[0], out.inputs['Surface'])
+    m = bpy.data.materials.get('set_firefly_mat')   # one shared material for every spot
+    if m is None:
+        m = bpy.data.materials.new('set_firefly_mat')
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new('ShaderNodeOutputMaterial')
+        em = nt.nodes.new('ShaderNodeEmission')
+        em.inputs['Color'].default_value = C.rgba('#ffe9a8')
+        em.inputs['Strength'].default_value = 2.2
+        nt.links.new(em.outputs[0], out.inputs['Surface'])
     obj.visible_shadow = False
+    obj['firefly'] = True
+    obj.hide_render = obj.hide_viewport = True
     C.assign(obj, m)
     return obj
 
@@ -354,11 +372,12 @@ def fireflies(o, seed=0, n=140):
 def dress_spot(o, keep_grass, keep_bare, seed):
     """Grass tufts + flowers where it is green, pebbles/leaves where it is bare."""
     actors = lambda x, y: (x - o.x) ** 2 / 2.6 ** 2 + (y - o.y) ** 2 / 1.6 ** 2 > 1.0  # noqa: E731
-    g = scatter_points(o, 9000, seed, lambda x, y: keep_grass(x, y) and actors(x, y))
+    d = C.DENSITY          # quality preset: draft 0.35, normal/final 1.0 (CARTOON_DENSITY overrides)
+    g = scatter_points(o, int(9000 * d), seed, lambda x, y: keep_grass(x, y) and actors(x, y))
     grass_tufts('set_grass_%d' % seed, g, seed)
-    f = scatter_points(o, 900, seed + 5, lambda x, y: keep_grass(x, y) and actors(x, y))
+    f = scatter_points(o, int(900 * d), seed + 5, lambda x, y: keep_grass(x, y) and actors(x, y))
     flowers('set_flowers_%d' % seed, f, seed)
-    b = scatter_points(o, 700, seed + 9, keep_bare, xr=(-5.0, 5.0), yr=(-2.5, 4.0))
+    b = scatter_points(o, int(700 * d), seed + 9, keep_bare, xr=(-5.0, 5.0), yr=(-2.5, 4.0))
     pebbles_leaves('set_pebbles_%d' % seed, b, seed)
     fireflies(o, seed)
 
@@ -525,15 +544,41 @@ def build_set(spots=None):
     return {s: spot_origin(s) for s in (spots or SPOTS)}
 
 
+def apply_mood(mood='day'):
+    """Set the time of day: sky, key/rim light tint and strength, fireflies.
+    Call after C.add_lights() and build_set(). Unknown names fall back to 'day'.
+    Can be called again to switch (the stills render day, golden and evening)."""
+    mood = (mood or 'day').strip().lower()
+    if mood not in MOODS:
+        print(f'[set] unknown mood {mood!r}, using day (known: {", ".join(MOODS)})')
+        mood = 'day'
+    m = MOODS[mood]
+    C.setup_world(bg=m['bg'], sky_top=m['sky_top'])
+    for name, tint in (('Key', m['key']), ('Rim', m['rim'])):
+        ob = bpy.context.scene.objects.get(name)
+        if ob is None or ob.type != 'LIGHT':
+            continue
+        if 'base_energy' not in ob:          # strength as add_lights made it
+            ob['base_energy'] = ob.data.energy
+        if C.STYLE == 'soft':
+            ob.data.color = C.rgba(tint)[:3]
+        ob.data.energy = float(ob['base_energy']) * m['k']
+    for ob in bpy.data.objects:
+        if ob.get('firefly'):
+            ob.hide_render = ob.hide_viewport = not m['fireflies']
+    bpy.context.scene['mood'] = mood
+    return mood
+
+
 def render_stills(out_dir):
     out_dir = os.path.abspath(out_dir)
     C.reset_scene()
     C.setup_render(1280, 720, samples=24)
-    C.setup_world(bg='#cfe9f4', sky_top='#5fa9e0')
     C.add_lights()
     build_set()
-    tris = sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH')
-    print(f'[set] objects={len(bpy.data.objects)} polygons={tris}')
+    apply_mood('day')
+    st = C.scene_stats()
+    print(f'[set] mesh_objects={st["mesh_objects"]} polygons={st["polygons"]} density={st["density"]}')
     cam = C.add_camera(lens=28)
     shots = [('uthan_front', 'uthan', (0, -7.5, 2.2), (0, 2.0, 1.0)),
              ('uthan_left', 'uthan', (-6.5, -5.5, 2.6), (0, 2.2, 1.0)),
@@ -541,7 +586,7 @@ def render_stills(out_dir):
              ('pukur', 'pukur', (0, -7.0, 2.4), (0, 3.0, 0.6)),
              ('chadokan', 'chadokan', (0, -6.5, 2.0), (0, 2.0, 1.1)),
              ('rasta', 'rasta', (0, -7.5, 2.2), (0, 2.0, 1.0))]
-    items = []
+    items, timing = [], []
     import sheets
     for name, spot, loc, tgt in shots:
         o = spot_origin(spot)
@@ -551,8 +596,27 @@ def render_stills(out_dir):
         secs = C.render_still(path)
         print(f'[set] {name}: {secs:.1f}s')
         items.append((path, SPOTS[spot]['label_bn'], name))
+        timing.append(f'{name}: {secs:.1f}s')
     sheets.make_sheet(items, os.path.join(out_dir, 'set_sheet.png'), cols=3, cell=640, cell_h=360,
                       title='শিমুলপাড়া — 3D সেট (খসড়া)')
+    # P6 hero stills: the courtyard at golden hour and in the evening (fireflies)
+    o = spot_origin('uthan')
+    cam.location = o + Vector((-3.2, -7.8, 1.6))
+    C.aim(cam, o + Vector((0.6, 2.4, 1.2)))
+    hero = []
+    for mood, bn in (('golden', 'বিকেলের আলো'), ('evening', 'সন্ধ্যা')):
+        apply_mood(mood)
+        path = os.path.join(out_dir, f'set_uthan_{mood}.png')
+        secs = C.render_still(path)
+        print(f'[set] uthan_{mood}: {secs:.1f}s')
+        hero.append((path, bn, f'uthan {mood}'))
+        timing.append(f'uthan_{mood}: {secs:.1f}s')
+    sheets.make_sheet(hero, os.path.join(out_dir, 'set_hero_sheet.png'), cols=2, cell=640, cell_h=360,
+                      title='শিমুলপাড়া — উঠান, বিকেল ও সন্ধ্যা (খসড়া)')
+    with open(os.path.join(out_dir, 'set_stats.txt'), 'w', encoding='utf-8') as fh:
+        fh.write(f'quality: {C.QUALITY}\nstyle: {C.STYLE}\ngpu: {C.gpu_name()}\n'
+                 f'mesh_objects: {st["mesh_objects"]}\npolygons: {st["polygons"]}\n'
+                 f'density: {st["density"]}\n' + '\n'.join(timing) + '\n')
 
 
 if __name__ == '__main__':

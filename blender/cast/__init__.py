@@ -78,10 +78,5 @@ def _puchu_meta(rig, P):
     rig['cast_name'] = 'Puchu'
     rig['cast_kind'] = 'quadruped'
     rig['gait'] = 'walk'
-    rig['height'] = 1.31
-    rig['hip_z'] = 0.42
-    rig['gait_T'] = 0.70
-    rig['gait_A'] = 22.0
-    p, n = P.head_surface(0.0, P.MOUTH_Z)
-    rig['mouth_rest'] = list(p + n * 0.01 + type(p)((0, 0, -0.02)))
-    rig['head_top'] = [0.0, P.HEAD_C.y, P.HEAD_C.z + P.HEAD_R.z]
+    for k, v in P.rig_meta().items():   # chibi or anatomy build (CARTOON_PUCHU)
+        rig[k] = v

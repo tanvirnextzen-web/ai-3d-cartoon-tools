@@ -19,7 +19,7 @@ import time
 
 import bmesh
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
 FPS = 24
 VERTICAL = (720, 1280)    # Facebook Reel
@@ -57,12 +57,17 @@ QUALITY = _pick_quality()
 # shadow map scale, soft-shadow rays/steps, GI steps
 _Q = {
     'draft':  dict(max_samples=6, min_samples=1, max_percent=50, trace='2', gi='4', shadow=0.5,
-                   rays=1, steps=4, gi_steps=4),
+                   rays=1, steps=4, gi_steps=4, density=0.35),
     'normal': dict(max_samples=64, min_samples=1, max_percent=100, trace='2', gi='2', shadow=1.0,
-                   rays=2, steps=6, gi_steps=6),
+                   rays=2, steps=6, gi_steps=6, density=1.0),
     'final':  dict(max_samples=128, min_samples=32, max_percent=100, trace='1', gi='1', shadow=1.0,
-                   rays=3, steps=8, gi_steps=8),
+                   rays=3, steps=8, gi_steps=8, density=1.0),
 }[QUALITY]
+# ground-cover scatter (grass, flowers, pebbles) multiplier; CARTOON_DENSITY overrides it
+try:
+    DENSITY = max(0.0, float(os.environ.get('CARTOON_DENSITY', _Q['density'])))
+except ValueError:
+    DENSITY = _Q['density']
 
 
 def _set_inputs(node, **values):
@@ -923,11 +928,33 @@ def render_frame_list(frames, out_dir, prefix='f_', digits=4, on_frame=None):
     return times
 
 
+def frame_ok(path):
+    """True when `path` is a complete PNG (a frame cut off by a killed run is not)."""
+    try:
+        size = os.path.getsize(path)
+        if size < 64:
+            return False
+        with open(path, 'rb') as fh:
+            head = fh.read(8)
+            fh.seek(-12, os.SEEK_END)
+            tail = fh.read(12)
+        return head == b'\x89PNG\r\n\x1a\n' and b'IEND' in tail
+    except OSError:
+        return False
+
+
+def scene_stats():
+    """Mesh objects and polygon count of the scene (render budget guard, UPGRADE-SOFT P6)."""
+    meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH']
+    return {'mesh_objects': len(meshes), 'polygons': sum(len(o.data.polygons) for o in meshes),
+            'density': DENSITY}
+
+
 def render_frames(out_dir, start, end, prefix='f_', skip_existing=True, log=print):
     """Render frames start..end (resumable: existing PNGs are skipped). Returns {frame: seconds}."""
     out_dir = os.path.abspath(out_dir)
     todo = [f for f in range(start, end + 1)
-            if not (skip_existing and os.path.exists(os.path.join(out_dir, f'{prefix}{f:04d}.png')))]
+            if not (skip_existing and frame_ok(os.path.join(out_dir, f'{prefix}{f:04d}.png')))]
     return render_frame_list(todo, out_dir, prefix, 4,
                              on_frame=lambda f, dt: log(f'frame {f}/{end}  {dt:.2f}s'))
 

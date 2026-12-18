@@ -21,6 +21,15 @@ Model: rigid toon parts parented to an armature + a skinned tail.
 
 Puchu faces -Y, stands on z=0, ~1.3 units to the ear tips.
 
+Two builds (UPGRADE-SOFT P7). Chosen by `-- --puchu anatomy` or CARTOON_PUCHU=anatomy:
+  chibi    (default) big round head on a short body: the version Tanvir has seen.
+  anatomy  stylized cat anatomy: longer body with back curve, chest and belly tuck,
+           longer striped legs with visible joints and toes, a neck, a slightly
+           smaller head (same face, eyes and expressions), bigger ears, a longer
+           curved tail with stripe rings. Same bones and rig properties, so walk,
+           lip-sync and expressions work unchanged. Draft until Tanvir approves the
+           sheet; chibi stays the fallback.
+
 Run standalone to render approval stills + expression sheets:
     blender -b --factory-startup --offline-mode --python-exit-code 1 \
         -P blender/puchu_model.py -- --out renders/puchu
@@ -51,6 +60,19 @@ if SOFT:   # UPGRADE-SOFT P2: deeper, saturated orange (the first soft render wa
 MUZZLE_R = (0.088, 0.062, 0.067) if SOFT else (0.078, 0.055, 0.060)
 WHISKER_R = 0.0034 if SOFT else 0.0055
 
+def _pick_build():
+    a = C.script_args()
+    v = a[a.index('--puchu') + 1] if '--puchu' in a and a.index('--puchu') + 1 < len(a) else None
+    v = (v or os.environ.get('CARTOON_PUCHU') or 'chibi').strip().lower()
+    if v not in ('chibi', 'anatomy'):
+        print(f'[puchu] unknown build {v!r}, using chibi')
+        v = 'chibi'
+    return v
+
+
+BUILD = _pick_build()
+ANAT = BUILD == 'anatomy'
+
 HEAD_C = Vector((0.0, -0.30, 0.86))
 HEAD_R = Vector((0.38, 0.335, 0.345))
 BODY_C = Vector((0.0, 0.22, 0.47))
@@ -73,8 +95,60 @@ LEGS = {  # name: (x, y, shoulder_z, upper radius(t), lower radius)
     'BR': (-0.150, 0.50, 0.44, lambda t: 0.092 - 0.026 * t, 0.062),
 }
 KNEE_Z, ANKLE_Z = 0.215, 0.06
+KNEE = {leg: (0.0, KNEE_Z) for leg in LEGS}     # per leg: (knee y offset, knee z)
 TAIL_CTRL = [(0, 0.56, 0.52), (0, 0.72, 0.57), (0, 0.85, 0.68), (0, 0.91, 0.84),
              (0, 0.89, 1.00), (0, 0.80, 1.10)]
+TAIL_R = lambda t: 0.048 + 0.020 * math.sin(math.pi * min(1.0, t * 1.15))  # noqa: E731
+TAIL_RINGS, TAIL_TIP = (0.34, 0.50, 0.65), 0.80
+BODY_STRIPES = (-0.05, 0.24, 0.52)
+EAR_SCALE = 1.0
+HIP_Z, GAIT_T, GAIT_A, HEIGHT = 0.42, 0.70, 22.0, 1.31
+SHADOW = dict(radius=0.62, scale=(0.75, 1.15), y=0.18)
+VIEW_TGT = Vector((0.0, 0.10, 0.62))   # approval camera target (full body)
+
+# head group (head, face, eyes, lids, ears, muzzle, whiskers) as one rigid block:
+# anatomy moves it up/forward onto a neck and scales it a little; chibi = identity
+HEAD_PIVOT = Vector((0.0, -0.12, 0.64))     # head bone root
+HEAD_SCALE, HEAD_TO = 1.0, HEAD_PIVOT.copy()
+
+if ANAT:
+    BODY_C = Vector((0.0, 0.26, 0.60))
+    BODY_R = Vector((0.24, 0.50, 0.23))
+    LEGS = {
+        'FL': (0.120, -0.14, 0.58, lambda t: 0.060 - 0.006 * t, 0.050),
+        'FR': (-0.120, -0.14, 0.58, lambda t: 0.060 - 0.006 * t, 0.050),
+        'BL': (0.140, 0.60, 0.60, lambda t: 0.090 - 0.034 * t, 0.050),
+        'BR': (-0.140, 0.60, 0.60, lambda t: 0.090 - 0.034 * t, 0.050),
+    }
+    ANKLE_Z = 0.07
+    # front: elbow slightly back; hind: knee forward (the paw lands under the hip)
+    KNEE = {'FL': (0.03, 0.32), 'FR': (0.03, 0.32), 'BL': (-0.07, 0.36), 'BR': (-0.07, 0.36)}
+    TAIL_CTRL = [(0, 0.70, 0.66), (0, 0.92, 0.70), (0, 1.10, 0.80), (0, 1.20, 0.98),
+                 (0, 1.18, 1.16), (0, 1.06, 1.28), (0, 0.95, 1.30)]
+    TAIL_R = lambda t: 0.040 + 0.012 * math.sin(math.pi * min(1.0, t * 1.1))  # noqa: E731
+    TAIL_RINGS, TAIL_TIP = (0.20, 0.32, 0.44, 0.56, 0.68), 0.86
+    BODY_STRIPES = (-0.32, -0.08, 0.16, 0.40, 0.64)
+    EAR_SCALE = 1.25
+    HEAD_SCALE, HEAD_TO = 0.84, Vector((0.0, -0.24, 0.80))
+    HIP_Z, GAIT_T = 0.58, 0.76
+    SHADOW = dict(radius=0.70, scale=(0.62, 1.35), y=0.24)
+    VIEW_TGT = Vector((0.0, 0.22, 0.72))
+
+HT = Matrix.Translation(HEAD_TO) @ Matrix.Scale(HEAD_SCALE, 4) @ Matrix.Translation(-HEAD_PIVOT)
+HEAD_BONES = ('head', 'ear_', 'eyeS_', 'eye_', 'lid_', 'lidlo_')
+
+
+def ht(v):
+    """Rest position of a head-group point in the chosen build (chibi: unchanged)."""
+    return (HT @ Vector(v)) if ANAT else Vector(v)
+
+
+def _ear_tip_z():
+    return ht((0.27 + 0.08 * (EAR_SCALE - 1), -0.27, 1.07 + 0.24 * EAR_SCALE)).z
+
+
+if ANAT:
+    HEIGHT = round(max(_ear_tip_z(), max(p[2] for p in TAIL_CTRL)), 3)
 
 
 # --------------------------------------------------------------------------
@@ -203,8 +277,12 @@ def bone_specs():
         specs.append((f'tail_{i + 1}', tuple(tp[i]), tuple(tp[i + 1]), parent))
         parent = f'tail_{i + 1}'
     for leg, (x, y, sz, _, _) in LEGS.items():
-        specs.append((f'leg_{leg}', (x, y, sz), (x, y, KNEE_Z), 'body'))
-        specs.append((f'shin_{leg}', (x, y, KNEE_Z), (x, y, ANKLE_Z), f'leg_{leg}'))
+        kdy, kz = KNEE[leg]
+        specs.append((f'leg_{leg}', (x, y, sz), (x, y + kdy, kz), 'body'))
+        specs.append((f'shin_{leg}', (x, y + kdy, kz), (x, y, ANKLE_Z), f'leg_{leg}'))
+    if ANAT:   # head group moved/scaled as one block (see HT)
+        specs = [(n, tuple(ht(h)), tuple(ht(t)), par) if n.startswith(HEAD_BONES) else (n, h, t, par)
+                 for n, h, t, par in specs]
     return specs, eye_c
 
 
@@ -423,6 +501,8 @@ def build_ears(M):
                              lambda t: 0.075 * (1 - t) ** 0.85 + 0.008, segments=20, cap_rings=3)
         C.transform_bm(inner, lambda co: Vector((co.x, co.y * 0.30 - 0.026, co.z)))
         merge(bm, inner, 1)
+        if EAR_SCALE != 1.0:   # anatomy: bigger ears, scaled about their base
+            C.transform_bm(bm, lambda co: co * EAR_SCALE)
         m = (Matrix.Translation((sx * 0.19, -0.27, 1.07))
              @ Matrix.Rotation(math.radians(sx * 18), 4, 'Y')
              @ Matrix.Rotation(math.radians(-8), 4, 'X'))
@@ -434,8 +514,22 @@ def build_ears(M):
     return ears
 
 
+def _anatomy_body(n):
+    """Unit-sphere deform: deeper chest, belly tucked up towards the hips, gentle
+    back curve, slightly wider haunches (front = -y)."""
+    x, y, z = n.x, n.y, n.z
+    if z < 0:
+        z -= 0.16 * C.smoothstep(-0.1, -0.7, y) * (-z)           # deep chest
+        z += 0.34 * C.smoothstep(0.0, 0.75, y) * (-z)            # belly tuck
+    if z > 0:
+        z += 0.06 * math.cos(math.pi * y * 0.5) * z              # back curve
+    x *= 1.0 + 0.10 * C.smoothstep(0.25, 0.85, y)                # haunches
+    return Vector((x, y, z))
+
+
 def build_body(M):
-    body = C.ellipsoid('Puchu_body', BODY_R, center=BODY_C, subdiv=6)
+    body = C.ellipsoid('Puchu_body', BODY_R, center=BODY_C, subdiv=6,
+                       deform=_anatomy_body if ANAT else None)
     mats(body, M['fur'])
 
     def n_of(co):
@@ -452,7 +546,7 @@ def build_body(M):
         n = n_of(co)
         vertical = C.smoothstep(-0.05, 0.25, n.z)
         best = 0.0
-        for c in (-0.05, 0.24, 0.52):
+        for c in BODY_STRIPES:
             cc = c + 0.10 * (n.z - 0.6)
             best = max(best, (1 - abs(n.y - cc) / 0.085) * vertical)
         return best
@@ -464,39 +558,87 @@ def build_body(M):
     return body
 
 
+def _leg_stripes(obj, z0, z1, rings):
+    """Anatomy: tabby rings across a leg segment (fractions of z0 -> z1)."""
+    def stripe(co):
+        if z1 == z0:
+            return 0.0
+        t = (co.z - z0) / (z1 - z0)
+        return max(max(0.0, 1 - abs(t - c) / 0.07) for c in rings)
+    C.point_attr_from(obj, 'stripe', stripe)
+    C.point_attr_from(obj, 'white', lambda co: 0.0)
+    C.point_attr_from(obj, 'blush', lambda co: 0.0)
+
+
 def build_legs(M):
     legs = {}
     for leg, (x, y, sz, r_up, r_lo) in LEGS.items():
-        up_bm, _ = C.tube_bm([(x, y, sz), (x, y, (sz + KNEE_Z) / 2), (x, y, KNEE_Z)], r_up,
+        kdy, kz = KNEE[leg]
+        knee = (x, y + kdy, kz)
+        up_bm, _ = C.tube_bm([(x, y, sz), (x, y + kdy / 2, (sz + kz) / 2), knee], r_up,
                              segments=20, cap_rings=4)
         upper = C.bm_object(up_bm, f'Puchu_leg_{leg}')
-        mats(upper, M['fur_plain'])
+        if ANAT:   # painted stripes on the legs (layered fur material)
+            mats(upper, M['fur'])
+            _leg_stripes(upper, sz, kz, (0.45, 0.78))
+        else:
+            mats(upper, M['fur_plain'])
         C.add_outline(upper, 0.011)
 
         bm = bmesh.new()
-        lo_bm, _ = C.tube_bm([(x, y, KNEE_Z), (x, y, (KNEE_Z + ANKLE_Z) / 2), (x, y, ANKLE_Z + 0.02)],
-                             lambda t: r_lo, segments=20, cap_rings=4)
+        # anatomy: the shin tapers to a slimmer wrist above the paw (visible joint)
+        lo_r = (lambda t: r_lo * (1.0 - 0.22 * t)) if ANAT else (lambda t: r_lo)
+        lo_bm, _ = C.tube_bm([knee, (x, y + kdy / 2, (kz + ANKLE_Z) / 2), (x, y, ANKLE_Z + 0.02)],
+                             lo_r, segments=20, cap_rings=4)
         merge(bm, lo_bm, 0)
-        merge(bm, C.ellipsoid_bm((0.078, 0.092, 0.050), subdiv=3, center=(x, y - 0.025, 0.048)), 1)
+        if ANAT:   # smaller paw + four toe beans along the front
+            merge(bm, C.ellipsoid_bm((0.066, 0.080, 0.042), subdiv=3, center=(x, y - 0.022, 0.042)), 1)
+            for tx in (-0.042, -0.014, 0.014, 0.042):
+                merge(bm, C.ellipsoid_bm((0.022, 0.024, 0.021), subdiv=2,
+                                         center=(x + tx, y - 0.086, 0.030)), 1)
+        else:
+            merge(bm, C.ellipsoid_bm((0.078, 0.092, 0.050), subdiv=3, center=(x, y - 0.025, 0.048)), 1)
         for px in (-0.026, 0.026):
             merge(bm, C.ellipsoid_bm((0.020, 0.012, 0.012), subdiv=2,
-                                     center=(x + px, y - 0.112, 0.026)), 2)
+                                     center=(x + px, y - (0.104 if ANAT else 0.112), 0.026)), 2)
         lower = C.bm_object(bm, f'Puchu_shin_{leg}')
-        mats(lower, M['fur_plain'], M['white'], M['pad'])
+        if ANAT:
+            mats(lower, M['fur'], M['white'], M['pad'])
+            _leg_stripes(lower, kz, ANKLE_Z, (0.35, 0.65))
+        else:
+            mats(lower, M['fur_plain'], M['white'], M['pad'])
         C.add_outline(lower, 0.010)
         legs[leg] = (upper, lower)
     return legs
 
 
+def build_neck(M):
+    """Anatomy only: furry neck from inside the chest up into the head, white in
+    front (continues the white chest). Rides on the head bone."""
+    a, b, c = Vector((0.0, -0.12, 0.66)), Vector((0.0, -0.26, 0.84)), Vector((0.0, -0.33, 0.92))
+    bm, _ = C.tube_bm([a, b, c], lambda t: 0.118 + 0.010 * t, segments=24, cap_rings=4)
+    neck = C.bm_object(bm, 'Puchu_neck')
+    mats(neck, M['fur'])
+
+    def front(co):   # how far in front of the neck axis (axis y at this height)
+        t = max(0.0, min(1.0, (co.z - a.z) / (c.z - a.z)))
+        ay = a.y + (c.y - a.y) * t
+        return C.smoothstep(0.02, 0.08, ay - co.y)
+    C.point_attr_from(neck, 'white', front)
+    C.point_attr_from(neck, 'stripe', lambda co: 0.0)
+    C.point_attr_from(neck, 'blush', lambda co: 0.0)
+    C.add_outline(neck, 0.011)
+    return neck
+
+
 def build_tail(M, rig):
     pts = C.smooth_path(TAIL_CTRL, samples=40)
-    bm, param = C.tube_bm(pts, lambda t: 0.048 + 0.020 * math.sin(math.pi * min(1.0, t * 1.15)),
-                          segments=20, cap_rings=6)
+    bm, param = C.tube_bm(pts, TAIL_R, segments=20, cap_rings=6)
     tail = C.bm_object(bm, 'Puchu_tail')
     mats(tail, M['tail'])
-    C.set_point_attr(tail, 'white', [C.smoothstep(0.80, 0.84, t) for t in param])
+    C.set_point_attr(tail, 'white', [C.smoothstep(TAIL_TIP, TAIL_TIP + 0.04, t) for t in param])
     C.set_point_attr(tail, 'stripe', [
-        max(max(0.0, 1 - abs(t - c) / 0.04) for c in (0.34, 0.50, 0.65)) for t in param])
+        max(max(0.0, 1 - abs(t - c) / 0.04) for c in TAIL_RINGS) for t in param])
     groups = [tail.vertex_groups.new(name=f'tail_{i + 1}') for i in range(4)]
     for vi, t in enumerate(param):
         s = t * 4
@@ -659,8 +801,15 @@ def build_puchu(name='Puchu', location=(0, 0, 0)):
     body = build_body(M)
     legs = build_legs(M)
     face = build_face(M)
-    tail = build_tail(M, rig)
+    build_tail(M, rig)          # skinned to tail_1..4, parented to the rig
 
+    if ANAT:   # move + scale the whole head group onto the neck (bones did the same)
+        group = [head, tufts, muzzle, whiskers, face]
+        for side in 'LR':
+            group += [scleras[side], irises[side], ears[side], *lids[side]]
+        for obj in group:
+            obj.matrix_world = HT @ obj.matrix_world
+        parent_to_bone(build_neck(M), rig, 'head')
     for obj in (head, tufts, muzzle, whiskers, face):
         parent_to_bone(obj, rig, 'head')
     parent_to_bone(body, rig, 'body')
@@ -699,14 +848,24 @@ def build_puchu(name='Puchu', location=(0, 0, 0)):
         add_driver(pb[f'ear_{side}'], 'rotation_euler', 2,
                    f'{-sx}*(0.55*sad + 0.25*scared - 0.10*happy)', rig, ['sad', 'scared', 'happy'])
 
-    shadow = C.add_contact_shadow(radius=0.62, opacity=0.38, scale=(0.75, 1.15),
+    shadow = C.add_contact_shadow(radius=SHADOW['radius'], opacity=0.38, scale=SHADOW['scale'],
                                   name=name + '_contact')
-    shadow.location = (0, 0.18, 0.002)
+    shadow.location = (0, SHADOW['y'], 0.002)
     parent_to_bone(shadow, rig, 'root')
 
+    rig['puchu_build'] = BUILD
     rig.location = location
     bpy.context.view_layer.update()
     return rig
+
+
+def rig_meta():
+    """Shared cast metadata (animate.py, cast_sheet.py) for the chosen build."""
+    p, n = head_surface(0.0, MOUTH_Z)
+    mouth = p + n * 0.01 + Vector((0, 0, -0.02))
+    return {'height': HEIGHT, 'hip_z': HIP_Z, 'gait_T': GAIT_T, 'gait_A': GAIT_A,
+            'mouth_rest': list(ht(mouth)),
+            'head_top': list(ht((0.0, HEAD_C.y, HEAD_C.z + HEAD_R.z)))}
 
 
 def set_pose(rig, **props):
@@ -735,11 +894,12 @@ def render_approval(out_dir):
     cam = C.add_camera()
 
     report = []
+    T = VIEW_TGT
     views = {
-        'front': ((0, -3.7, 0.80), (0, 0.10, 0.62)),
-        'side': ((3.7, 0.10, 0.80), (0, 0.10, 0.62)),
-        'back': ((0, 3.9, 0.85), (0, 0.10, 0.62)),
-        'three_quarter': ((2.5, -2.8, 1.05), (0, 0.05, 0.60)),
+        'front': ((0, -3.7, 0.80 + T.z - 0.62), tuple(T)),
+        'side': ((3.7, T.y, 0.80 + T.z - 0.62), tuple(T)),
+        'back': ((0, 3.9 + T.y - 0.10, 0.85 + T.z - 0.62), tuple(T)),
+        'three_quarter': ((2.5, -2.8, 1.05 + T.z - 0.62), (0, T.y - 0.05, T.z - 0.02)),
     }
     for view, (loc, tgt) in views.items():
         cam.location = loc
@@ -750,8 +910,9 @@ def render_approval(out_dir):
     # expression + mouth close-ups
     bpy.context.scene.render.resolution_x = bpy.context.scene.render.resolution_y = 560
     cam.data.lens = 62
-    cam.location = (0.0, -2.2, 0.92)
-    C.aim(cam, (0.0, -0.30, 0.84))
+    face_c = ht((0.0, -0.30, 0.84))
+    cam.location = face_c + Vector((0.0, -1.9, 0.08)) * HEAD_SCALE
+    C.aim(cam, face_c)
     shots = [('neutral', {}), ('happy', {'happy': 1}), ('sad', {'sad': 1}),
              ('scared', {'scared': 1}), ('surprised', {'surprised': 1}),
              ('blink', {'blink': 1}), ('look_left', {'look_x': -1}), ('look_up', {'look_z': 1})]
@@ -765,21 +926,23 @@ def render_approval(out_dir):
 
     # labelled review sheets (Bangla + English)
     P = lambda n: os.path.join(out_dir, n)  # noqa: E731
+    tag = ' (anatomy খসড়া)' if ANAT else ''
     sheets.make_sheet([(P(f'puchu_{v}.png'), bn, en) for v, bn, en in (
         ('front', 'সামনে', 'front'), ('side', 'পাশ', 'side'), ('back', 'পেছন', 'back'),
         ('three_quarter', 'তিন-চতুর্থাংশ', '3/4'))],
-        P('puchu_turnaround.png'), cols=4, cell=640, title='পুচু — 3D মডেল টেস্ট (turnaround)')
+        P('puchu_turnaround.png'), cols=4, cell=640, title=f'পুচু{tag} — 3D মডেল টেস্ট (turnaround)')
     sheets.make_sheet([(P(f'face_{n}.png'), bn, en) for n, bn, en in (
         ('neutral', 'স্বাভাবিক', 'neutral'), ('happy', 'খুশি', 'happy'), ('sad', 'দুঃখ', 'sad'),
         ('scared', 'ভয়', 'scared'), ('surprised', 'অবাক', 'surprised'),
         ('blink', 'চোখ বন্ধ', 'blink'), ('look_left', 'বামে তাকানো', 'look left'),
         ('look_up', 'উপরে তাকানো', 'look up'))],
-        P('puchu_expressions.png'), cols=4, cell=420, title='পুচু — এক্সপ্রেশন (expressions)')
+        P('puchu_expressions.png'), cols=4, cell=420, title=f'পুচু{tag} — এক্সপ্রেশন (expressions)')
     sheets.make_sheet([(P(f'face_{v}.png'), f'মুখ {v[-1]}', d) for v, d in zip(VISEMES, (
         'M B P', 'slight', 'EH', 'AA', 'O', 'OO', 'F V', 'L'))],
-        P('puchu_mouths.png'), cols=4, cell=420, title='পুচু — লিপ-সিঙ্ক মুখ (mouth shapes)')
+        P('puchu_mouths.png'), cols=4, cell=420, title=f'পুচু{tag} — লিপ-সিঙ্ক মুখ (mouth shapes)')
     with open(os.path.join(out_dir, 'render_times.txt'), 'w', encoding='utf-8') as fh:
-        fh.write(f'gpu: {C.gpu_name()}\n' + '\n'.join(report) + '\n')
+        fh.write(f'build: {BUILD}\nstyle: {C.STYLE}\nquality: {C.QUALITY}\ngpu: {C.gpu_name()}\n'
+                 + '\n'.join(report) + '\n')
     print('[puchu] ' + '; '.join(report))
     print('[puchu] drivers simple-expression: ' + str(all(
         d.driver.is_simple_expression for d in rig.animation_data.drivers)))
