@@ -55,3 +55,21 @@ Default style for new work: soft (toon kept as option).
 - P2 Puchu, P3 set, P4 light/grade/fog, P5 framing + micro-life: coded.
 - Soft is now the default look (`STYLE=toon` for the old one). Fallback: git tag `cast-v0`.
 - Next: Colab/Kaggle `bash kaggle/run_all_tests.sh` (default soft) -> sheets to Tanvir.
+
+## Priority 6 — Procedural environment density (added 2026-12-18)
+Benchmark: Do Agenticly temple reel (Claude/Blender procedural):
+489K tris, 97,759 grass blades, 415,240 blossoms, 406 fireflies,
+25 materials / 1,376 shader nodes / 0 image textures.
+Our Shimulpara must close the density gap, scaled to render budget:
+- Scatter systems: grass tufts (10k+ instances), wildflowers,
+  fallen leaves, stones, fireflies/dust motes for evening scenes
+- Tree detail: leaf-clump instancing, hanging vines, moss on trunks/roofs
+- Architecture detail: bracket/beam pieces, tile rows, bamboo joints
+- Materials: procedural shader variation (wood, tin rust, clay, mud)
+  instead of flat color; no image textures needed
+- Atmosphere: sky gradient shader, sun glow, fog layers, lantern/
+  window glow points, moon for night scenes
+- Budget guard: report triangle/instance count + sec/frame on Colab T4
+  each pass; density must keep 50s episode render under ~15 min
+- Acceptance: one Shimulpara hero still (uthan, golden hour) with
+  scatter + atmosphere, sheet for Tanvir approval before episode use
