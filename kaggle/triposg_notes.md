@@ -48,6 +48,7 @@ blender -b --factory-startup --offline-mode --python-exit-code 1 \
 Read `assets3d/arif/import_report.md` and the sheets, then:
 - facing the wrong way: `--yaw 0|90|180|270` (the report says what auto chose);
 - eyes too high/low or too big: `--eye-dz 0.01` (metres, + is up), `--eye-scale 1.1`;
+- eyes too deep or sticking out: `--eye-inset 0.3` (less deep) or `0.6` (deeper);
 - mouth too high/low: `--mouth-dz -0.005`;
 - surface too rough or too soft: `--faces 80000`, or `--retopo quadriflow`;
 - markers reported outside the mesh: open `arif.blend` and move them inside by hand.

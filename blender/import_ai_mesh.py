@@ -3,7 +3,7 @@
     blender -b --factory-startup --offline-mode --python-exit-code 1 \
         -P blender/import_ai_mesh.py -- --who arif --mesh raw/arif_triposg.glb
         [--out assets3d/arif/arif.blend] [--faces 60000] [--retopo decimate|quadriflow|none]
-        [--yaw auto|0|90|180|270] [--eye-scale 1.0] [--eye-dz 0] [--mouth-dz 0]
+        [--yaw auto|0|90|180|270] [--eye-scale 1.0] [--eye-dz 0] [--eye-inset 0.4] [--mouth-dz 0]
         [--no-socket] [--no-smooth]
 
 The AI mesh gives the smooth SHAPE only (TripoSG makes no colours, and its eyes and
@@ -496,6 +496,9 @@ def run(cid, mesh_path, out, a):
     # eyes: same depth below the skin as on the guide, ring-averaged so AI eye bumps don't count
     es = arg(a, '--eye-scale', 1.0, float)
     edz = arg(a, '--eye-dz', 0.0, float)
+    # depth of the eyeball centre below the skin, in eye radii. Our own (not the guide's):
+    # the sockets are cut, so 0.4 shows a big round eye without poking out in side view.
+    inset = arg(a, '--eye-inset', 0.4, float)
     centres = {}
     for side in 'LR':
         c0 = Vector(J[f'eye_{side}'])
@@ -503,10 +506,9 @@ def run(cid, mesh_path, out, a):
         s = match.scale(u) * es
         c1 = match.to_ai(c0)
         c1.z += edz
-        yg = ring_surface_y(bvh_g, c0.x, c0.z, 1.3 * eye_r0)
         ya = ring_surface_y(bvh_a, c1.x, c1.z, 1.3 * eye_r0 * s)
-        if yg is not None and ya is not None:
-            c1.y = ya + (c0.y - yg) * s
+        if ya is not None:                   # else keep the part-by-part estimate
+            c1.y = ya + inset * eye_r0 * s
         centres[side] = c1
         move_rigid(eyes[side], c0, c1, s)
         move_rigid(lids[side], c0, c1, s)
