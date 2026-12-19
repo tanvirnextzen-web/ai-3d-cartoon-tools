@@ -45,7 +45,22 @@ if [ -n "$CACHE" ]; then
   if [ "$WRITABLE" = 1 ]; then export PIP_CACHE_DIR="$CACHE/pip"; mkdir -p "$PIP_CACHE_DIR"
   else export PIP_FIND_LINKS="$CACHE/pip-wheels"; fi
 fi
-pip install -q -r "$DIR/requirements.txt"     # Colab/Kaggle already have torch with CUDA
+# TripoSG pins numpy==1.22.3, which has no wheel for Colab's Python and fails to build:
+# keep the session's own numpy (and torch, not listed). diso compiles a CUDA extension
+# against the installed torch, so it is built without pip's isolated build env.
+REQ="$(mktemp)"
+sed 's/#.*//' "$DIR/requirements.txt" | grep -v -E '^\s*(numpy|diso)\b' | grep -v -E '^\s*$' > "$REQ"
+pip install -q -r "$REQ"
+pip install -q --no-build-isolation diso
+rm -f "$REQ"
+python - <<'PY'
+import importlib
+for m in ("numpy", "torch", "diso", "pymeshlab", "trimesh", "diffusers", "transformers"):
+    mod = importlib.import_module(m)
+    print(f"   {m} {getattr(mod, '__version__', 'ok')}")
+import torch
+assert torch.cuda.is_available(), "no CUDA GPU in this session"
+PY
 
 echo "== model weights =="
 mkdir -p "$DIR/pretrained_weights"
