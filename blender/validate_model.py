@@ -45,8 +45,8 @@ def check_file(cid, kind, path):
     keys = I.shape_key_names(meshes)
     need = list(I.REQUIRED_EXPR[kind]) + list(I.VISEMES)
     miss_k = [k for k in need if k not in keys]
-    if 'blink' not in keys and not {'blink_L', 'blink_R'} <= keys:
-        miss_k.append('blink')
+    if 'blink' not in keys and not {'blink_L', 'blink_R'} <= keys and len(I.lid_objects(meshes)) < 2:
+        miss_k.append('blink (shape key, or eyelid shells <id>_lid_L/R)')
     if miss_k:
         fails.append('missing face shape keys: ' + ', '.join(miss_k))
     extra = sorted(k for k in keys if k not in need + ['Basis', 'blink', 'blink_L', 'blink_R'])

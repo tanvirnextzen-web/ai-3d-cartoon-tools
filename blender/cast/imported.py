@@ -29,7 +29,11 @@ VISEMES = tuple('mouth_' + c for c in 'ABCDEFGH')
 EXPR_ORDER = ('happy', 'sad', 'scared', 'surprised', 'angry')
 REQUIRED_EXPR = {'biped': ('happy', 'sad', 'scared', 'surprised', 'angry'),
                  'quadruped': ('happy', 'sad', 'scared', 'surprised')}
-NON_DEFORM = ('root',)          # + every eye_* bone
+NON_DEFORM = ('root',)          # + every eye_* and lid_* bone
+LID_RE = re.compile(r'_lid_([LR])$')
+# lid rotation per control, same numbers as rigkit.wire_drivers (procedural people)
+LID_COEFFS = {'blink': None, 'sad': -0.55, 'happy': -0.12, 'scared': 0.45,
+              'surprised': 0.45, 'angry': -0.70}
 
 
 def assets_dir():
@@ -133,6 +137,16 @@ def load_collection(cid, path=None):
     return coll
 
 
+def lid_objects(meshes):
+    """Eyelid shells <id>_lid_L / <id>_lid_R (rotated by lid bones), by side."""
+    out = {}
+    for o in meshes:
+        m = LID_RE.search(base_name(o.name))
+        if m:
+            out[m.group(1)] = o
+    return out
+
+
 def shape_key_names(meshes):
     names = set()
     for o in meshes:
@@ -163,6 +177,9 @@ def _rigid_bone(o, bone_names):
     m = re.search(r'_eye_([LR])$', base_name(o.name))
     if m and f'eye_{m.group(1)}' in bone_names:
         return f'eye_{m.group(1)}'
+    m = LID_RE.search(base_name(o.name))
+    if m and f'lid_{m.group(1)}' in bone_names:
+        return f'lid_{m.group(1)}'
     return None
 
 
@@ -199,10 +216,15 @@ def build_imported(cid, kind, spec=None, location=(0, 0, 0), label=None, path=No
         'stoop': spec.get('stoop', 0.0), 'model_source': os.path.basename(path or asset_path(cid)),
     }
     specs = biped_specs(J) if kind == 'biped' else quad_specs(J)
+    lids = lid_objects(meshes)
+    if len(lids) == 2:          # eyelid shells: a lid bone per eye, at the eyeball centre
+        for side in 'LR':
+            c = J[f'eye_{side}']
+            specs.append((f'lid_{side}', tuple(c), tuple(c - Vector((0, 0.08, 0))), 'head'))
     rig = K.build_armature(label, specs, props, meta)
     bone_names = set(rig.data.bones.keys())
     for b in rig.data.bones:
-        if b.name in NON_DEFORM or b.name.startswith('eye_'):
+        if b.name in NON_DEFORM or b.name.startswith(('eye_', 'lid_')):
             b.use_deform = False
 
     # rigid parts (eyes, hair pieces, glasses, props) follow one bone
@@ -238,6 +260,17 @@ def build_imported(cid, kind, spec=None, location=(0, 0, 0), label=None, path=No
             if name in props:
                 add_driver(kb, 'value', None, name, rig, [name])
     pb = rig.pose.bones
+    for side, lid in lids.items():
+        if f'lid_{side}' not in pb:
+            continue
+        # The shell is saved OPEN (rest = 0). It turns by the same angles as the procedural
+        # lids: open angle `lid_open` (rad), closed at blink = 1, expressions tilt it.
+        lo = float(lid.get('lid_open', 2.6))
+        used = [k for k in LID_COEFFS if k in props]
+        body = ''.join(f' {"+" if (LID_COEFFS[k] or -lo) >= 0 else "-"} {abs(LID_COEFFS[k] or -lo)}*{k}'
+                       for k in used)
+        add_driver(pb[f'lid_{side}'], 'rotation_euler', 0,
+                   f'{lo} - max(0.0, min(3.05, {lo}{body}))', rig, used)
     for side, sx in (('L', 1), ('R', -1)):
         if f'eye_{side}' in pb:
             add_driver(pb[f'eye_{side}'], 'rotation_euler', 0, '-0.45*look_z', rig, ['look_z'])

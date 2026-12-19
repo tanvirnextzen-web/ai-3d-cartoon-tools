@@ -52,7 +52,11 @@ at its folder.
 - **Eyes:** one object per eyeball, named `<id>_eye_L` and `<id>_eye_R`.
   - Each is a sphere centred exactly on `J_eye_L` / `J_eye_R`, with iris and pupil on it.
   - The eyeball rotates around that centre to look around.
-  - Eyelids belong to the face mesh (see the `blink` shape key).
+  - Eyelids belong to the face mesh (see the `blink` shape key), **or** are two shells
+    named `<id>_lid_L` / `<id>_lid_R`: spherical caps around the eyeball, saved open, with
+    the custom property `lid_open` = the angle (radians) they turn by to close. The
+    pipeline then adds lid bones and turns them for blink and the expressions, like the
+    procedural people. `import_ai_mesh.py` makes them this way.
 - **Rigid pieces** (hair clumps that shouldn't bend, glasses, cap, walking stick, cup):
   add the custom property `bone` = the bone name (e.g. `head`, `hand_R`). The piece
   then follows that bone rigidly.
@@ -112,7 +116,7 @@ five; the animals need the first four (`angry` optional):
 | `angry` | brows down and in, mouth tight |
 
 **Blink:** `blink`, with both eyes fully closed: the lids follow the eyeball and the
-lash line shows. Alternatively use `blink_L` + `blink_R`.
+lash line shows. Alternatively use `blink_L` + `blink_R`, or the eyelid shells of section 3.
 
 **Lip-sync** (Rhubarb mouth shapes; rest = all zero):
 
@@ -147,3 +151,9 @@ It checks:
 - that every skinned vertex is moved by some bone.
 
 FAIL means it must be fixed; WARN means it should be.
+
+## 8. AI image-to-3D route (alternative to modelling by hand)
+`blender/import_ai_mesh.py` turns an AI shape (TripoSG .glb, made from one front picture)
+into a model file that follows this spec: colours, eyes, eyelid shells, brows+mouth with all
+shape keys and the joint markers come from the procedural model of the same character, lined
+up part by part. Steps, licences and tuning: `kaggle/triposg_notes.md`. People only for now.
