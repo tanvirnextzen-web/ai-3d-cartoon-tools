@@ -2,7 +2,7 @@
 # setup_triposg.sh — TripoSG (image -> 3D shape) in a Colab/Kaggle GPU session, RMBG-free.
 #
 # Usage (notebook cell):   !bash kaggle/setup_triposg.sh
-#   TRIPOSG_DIR     where to clone (default /content/TripoSG, or /kaggle/temp/TripoSG on Kaggle)
+#   TRIPOSG_DIR     where to clone (default /content/TripoSG on Colab, /kaggle/temp/TripoSG on Kaggle)
 #   TRIPOSG_COMMIT  pin a commit; else the one recorded in the cache, else the newest
 #   CARTOON_CACHE   folder that survives the session (Google Drive / Kaggle Dataset):
 #                   pip downloads, model weights and the pinned commit are kept there,
@@ -15,7 +15,10 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 CACHE="${CARTOON_CACHE:-}"
-if [ -d /kaggle ]; then DEF_DIR=/kaggle/temp/TripoSG; else DEF_DIR=/content/TripoSG; fi
+# Colab first: some Colab images also have a /kaggle folder
+if [ -d /content ]; then DEF_DIR=/content/TripoSG
+elif [ -d /kaggle ]; then DEF_DIR=/kaggle/temp/TripoSG
+else DEF_DIR="$HOME/TripoSG"; fi
 DIR="${TRIPOSG_DIR:-$DEF_DIR}"
 WRITABLE=0
 if [ -n "$CACHE" ] && mkdir -p "$CACHE" 2>/dev/null && [ -w "$CACHE" ]; then WRITABLE=1; fi
@@ -84,6 +87,7 @@ rm -rf "$DIR/pretrained_weights/RMBG-1.4"
 command -v nvidia-smi >/dev/null && nvidia-smi --query-gpu=name,memory.total --format=csv || echo "no GPU?"
 cat <<EOF
 
+TripoSG is in: $DIR
 Ready. Next (kaggle/triposg_notes.md):
   python $HERE/prep_rgba.py front.png front_rgba.png
   cd $DIR && python -m scripts.inference_triposg --image-input front_rgba.png --output-path arif_triposg.glb --seed 42
