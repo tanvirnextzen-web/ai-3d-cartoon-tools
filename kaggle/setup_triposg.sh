@@ -4,6 +4,7 @@
 # Usage (notebook cell):   !bash kaggle/setup_triposg.sh
 #   TRIPOSG_DIR     where to clone (default /content/TripoSG on Colab, /kaggle/temp/TripoSG on Kaggle)
 #   TRIPOSG_COMMIT  pin a commit; else the one recorded in the cache, else the newest
+#   TRIPOSG_PINS    package versions TripoSG works with (default below; Muse-tested pair)
 #   CARTOON_CACHE   folder that survives the session (Google Drive / Kaggle Dataset):
 #                   pip downloads, model weights and the pinned commit are kept there,
 #                   so later sessions skip most downloads. See kaggle/colab_fast_setup.md.
@@ -51,16 +52,23 @@ fi
 # TripoSG pins numpy==1.22.3, which has no wheel for Colab's Python and fails to build:
 # keep the session's own numpy (and torch, not listed). diso compiles a CUDA extension
 # against the installed torch, so it is built without pip's isolated build env.
-REQ="$(mktemp)"
+# Newer diffusers dropped diffusers.models.normalization.LayerNorm, which TripoSG imports:
+# pin the pair that worked in Muse's own run. pip picks matching versions of the rest.
+PINS="${TRIPOSG_PINS:-diffusers==0.32.2 transformers==4.49.0}"
+REQ="$(mktemp)"; CON="$(mktemp)"
 sed 's/#.*//' "$DIR/requirements.txt" | grep -v -E '^\s*(numpy|diso)\b' | grep -v -E '^\s*$' > "$REQ"
-pip install -q -r "$REQ"
+printf '%s\n' $PINS > "$CON"
+echo "   pins: $PINS"
+pip install -q -r "$REQ" -c "$CON"
+rm -f "$CON"
 pip install -q --no-build-isolation diso
 rm -f "$REQ"
 python - <<'PY'
 import importlib
-for m in ("numpy", "torch", "diso", "pymeshlab", "trimesh", "diffusers", "transformers"):
+for m in ("numpy", "torch", "diso", "pymeshlab", "trimesh", "diffusers", "transformers", "peft"):
     mod = importlib.import_module(m)
     print(f"   {m} {getattr(mod, '__version__', 'ok')}")
+from diffusers.models.normalization import FP32LayerNorm, LayerNorm  # noqa: F401  (TripoSG needs these)
 import torch
 assert torch.cuda.is_available(), "no CUDA GPU in this session"
 PY
