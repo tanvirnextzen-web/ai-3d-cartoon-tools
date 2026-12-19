@@ -248,6 +248,8 @@ def build_imported(cid, kind, spec=None, location=(0, 0, 0), label=None, path=No
             auto.append(o)
     if auto:
         _auto_weights(auto, rig)
+        for o in auto:
+            tidy_weights(o, rig, J, kind)
 
     # controls: every shape key named like a control follows it
     for o in meshes:
@@ -318,6 +320,52 @@ def _auto_weights(meshes, rig):
         rig.select_set(True)
         bpy.context.view_layer.objects.active = rig
         bpy.ops.object.parent_set(type='ARMATURE_ENVELOPE')
+
+
+def tidy_weights(obj, rig, J, kind, max_bones=4):
+    """Clean automatic weights on a one-piece body (AI meshes): at most `max_bones`
+    bones per vertex, tiny weights dropped, weights summing to 1, and for people the
+    head moves as one piece (no cheek pulled by an arm) with a short blend at the neck.
+    Animals skip the head rule (a raised tail can be higher than the neck)."""
+    deform = [b.name for b in rig.data.bones if b.use_deform]
+    groups = {vg.name: vg for vg in obj.vertex_groups if vg.name in deform}
+    if 'head' not in groups:
+        groups['head'] = obj.vertex_groups.new(name='head')
+    gi = {vg.index: name for name, vg in groups.items()}
+    neck = J['neck'].z
+    height = max(1e-6, J['head_top'].z)
+    if kind == 'biped':
+        sh = max(J['shoulder_L'].z, J['shoulder_R'].z)
+    else:
+        sh = J['body'].z
+    z1 = neck + 0.01 * height                       # above: head only
+    z0 = max(neck - 0.04 * height, sh + 0.01 * height)   # below: untouched
+    z0 = min(z0, z1 - 1e-4)
+    mw = obj.matrix_world
+    changed = 0
+    for v in obj.data.vertices:
+        w = {gi[g.group]: g.weight for g in v.groups if g.group in gi and g.weight > 0.0}
+        z = (mw @ v.co).z
+        t = 1.0 if z >= z1 else (0.0 if z <= z0 else (z - z0) / (z1 - z0))
+        if kind != 'biped':
+            t = 0.0
+        if t > 0.0:
+            total = sum(w.values()) or 1.0
+            w = {k: (1.0 - t) * x / total for k, x in w.items()}
+            w['head'] = w.get('head', 0.0) + t
+        w = dict(sorted(w.items(), key=lambda kv: -kv[1])[:max_bones])
+        w = {k: x for k, x in w.items() if x >= 0.01}
+        total = sum(w.values())
+        if total <= 0.0:
+            continue                                # left for zero_weight_vertices to report
+        for name, vg in groups.items():
+            x = w.get(name, 0.0) / total
+            if x > 0.0:
+                vg.add([v.index], x, 'REPLACE')
+            elif any(g.group == vg.index for g in v.groups):
+                vg.remove([v.index])
+        changed += 1
+    return changed
 
 
 def zero_weight_vertices(obj):

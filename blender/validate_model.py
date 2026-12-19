@@ -9,12 +9,14 @@ The exit code is 1 if anything FAILs. Then render the approval sheets with
 cast_sheet.py (it uses the hand-made model automatically once the file exists).
 Light: no rendering.
 """
+import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import bpy  # noqa: E402
+import numpy as np  # noqa: E402
 
 import cast  # noqa: E402
 import common as C  # noqa: E402
@@ -95,7 +97,79 @@ def check_build(cid, kind, path):
             share = n / max(1, len(o.data.vertices))
             (fails if share > 0.005 else warns).append(
                 f'{o.name}: {n} vertices ({share:.1%}) not moved by any bone (weight paint them)')
-    return fails, warns, info
+    w2, i2 = check_deform(rig, kind)
+    return fails, warns + w2, info + i2
+
+
+# stress poses: (bone, euler axis 0/1/2, degrees). Axis signs don't matter for a stretch test.
+POSES = {
+    'biped': {
+        'arms up': [('arm_L', 2, 70), ('arm_R', 2, -70), ('forearm_L', 0, 40), ('forearm_R', 0, 40)],
+        'walk': [('leg_L', 0, 35), ('leg_R', 0, -35), ('shin_L', 0, -40), ('shin_R', 0, -10)],
+        'head turn': [('head', 2, 35), ('head', 0, 15), ('spine', 1, 12)],
+    },
+    'quadruped': {
+        'walk': [('leg_FL', 0, 30), ('leg_FR', 0, -30), ('leg_BL', 0, -30), ('leg_BR', 0, 30)],
+        'head turn': [('head', 2, 30), ('head', 0, 15)],
+    },
+}
+
+
+def _eval_co(obj):
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = obj.evaluated_get(dg)
+    me = ev.to_mesh()
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get('co', co)
+    ev.to_mesh_clear()
+    return co.reshape(-1, 3)
+
+
+def check_deform(rig, kind, stretch=1.8, squash=0.45):
+    """Pose the rig and look for torn or crushed skin (bad weights). Light: no render."""
+    warns, info = [], []
+    skinned = [o for o in rig.children_recursive
+               if o.type == 'MESH' and any(m.type == 'ARMATURE' for m in o.modifiers)]
+    if not skinned:
+        return warns, info
+    pb = rig.pose.bones
+    rest, edges = {}, {}
+    for o in skinned:
+        e = np.empty(len(o.data.edges) * 2, dtype=np.int64)
+        o.data.edges.foreach_get('vertices', e)
+        edges[o.name] = e.reshape(-1, 2)
+        bpy.context.view_layer.update()
+        co = _eval_co(o)
+        rest[o.name] = np.linalg.norm(co[edges[o.name][:, 0]] - co[edges[o.name][:, 1]], axis=1)
+    for pose, moves in POSES.get(kind, {}).items():
+        saved = {b: tuple(pb[b].rotation_euler) for b, _, _ in moves if b in pb}
+        for b, ax, deg in moves:
+            if b in pb:
+                pb[b].rotation_euler[ax] += math.radians(deg)
+        bpy.context.view_layer.update()
+        for o in skinned:
+            e = edges[o.name]
+            co = _eval_co(o)
+            r = np.linalg.norm(co[e[:, 0]] - co[e[:, 1]], axis=1) / np.maximum(rest[o.name], 1e-9)
+            bad = (r > stretch) | (r < squash)
+            share = bad.mean() if len(r) else 0.0
+            if share > 0.002:
+                vg = {g.index: g.name for g in o.vertex_groups}
+                names = {}
+                for vi in np.unique(e[bad].ravel())[:2000]:
+                    gs = o.data.vertices[int(vi)].groups
+                    if len(gs):
+                        top = max(gs, key=lambda g: g.weight)
+                        names[vg.get(top.group, '?')] = names.get(vg.get(top.group, '?'), 0) + 1
+                where = ', '.join(f'{k} ({n})' for k, n in sorted(names.items(), key=lambda kv: -kv[1])[:4])
+                warns.append(f'{o.name}: pose "{pose}" tears or crushes {share:.1%} of the skin, '
+                             f'mostly at bones: {where} (fix weights there, or move those J_ markers)')
+            else:
+                info.append(f'{o.name}: pose "{pose}" ok (worst stretch x{(r.max() if len(r) else 1.0):.1f})')
+        for b, rot in saved.items():
+            pb[b].rotation_euler = rot
+    bpy.context.view_layer.update()
+    return warns, info
 
 
 def validate(cid, path, out_dir):

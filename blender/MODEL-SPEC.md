@@ -148,7 +148,13 @@ It checks:
 - applied scale;
 - packed images;
 - that the rig builds;
-- that every skinned vertex is moved by some bone.
+- that every skinned vertex is moved by some bone;
+- stress poses (arms up, walk, head turn): skin that tears or crushes is reported with the
+  bones where it happens (WARN).
+
+When a mesh has no weights of its own, the pipeline uses Blender's automatic weights and
+tidies them: for people the head moves as one piece above the neck (no cheek pulled by an
+arm), at most 4 bones per vertex, tiny weights dropped. Weight paint by hand to override.
 
 FAIL means it must be fixed; WARN means it should be.
 
