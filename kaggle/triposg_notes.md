@@ -35,7 +35,8 @@ cd /content/TripoSG && python -m scripts.inference_triposg \
 
 # 4. into our pipeline: stand up, clean, colours, eyes/lids/brows+mouth, markers
 cd /content/cartoon && blender -b --factory-startup --offline-mode --python-exit-code 1 \
-    -P blender/import_ai_mesh.py -- --who arif --mesh /content/arif_triposg.glb
+    -P blender/import_ai_mesh.py -- --who arif --mesh /content/arif_triposg.glb \
+    --image /content/front_rgba.png
 
 # 5. check, then approval sheets
 blender -b --factory-startup --offline-mode --python-exit-code 1 \
@@ -43,6 +44,9 @@ blender -b --factory-startup --offline-mode --python-exit-code 1 \
 blender -b --factory-startup --offline-mode --python-exit-code 1 \
     -P blender/cast_sheet.py -- --who arif --out renders/cast_ai
 ```
+
+Always give `--image` (the same picture TripoSG got): colours then follow the picture,
+snapped to the locked palette, and the eyes and mouth go where the picture has them.
 
 ## Tuning (step 4 again, a few seconds each)
 Read `assets3d/arif/import_report.md` and the sheets, then:

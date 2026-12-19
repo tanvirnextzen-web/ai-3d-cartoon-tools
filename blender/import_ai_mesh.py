@@ -2,7 +2,7 @@
 
     blender -b --factory-startup --offline-mode --python-exit-code 1 \
         -P blender/import_ai_mesh.py -- --who arif --mesh raw/arif_triposg.glb
-        [--out assets3d/arif/arif.blend] [--faces 60000] [--retopo decimate|quadriflow|none]
+        [--image front_rgba.png] [--out assets3d/arif/arif.blend] [--faces 60000] [--retopo decimate|quadriflow|none]
         [--yaw auto|0|90|180|270] [--eye-scale 1.0] [--eye-dz 0] [--eye-inset 0.4] [--mouth-dz 0]
         [--no-socket] [--no-smooth]
 
@@ -13,12 +13,14 @@ mouth are not usable for acting). This script:
      reduces it to --faces triangles;
   2. builds the procedural model of the same character as a guide and lines the two up
      part by part (legs / body / head, so a bigger AI head still matches);
-  3. copies colours from the guide: each face takes the guide's material, and the
-     colour layers (blush, hair highlight, ...) come from the nearest guide point;
+  3. colours: with --image (the picture TripoSG was given, strongly advised) each part
+     takes the picture's colour snapped to the locked palette (shirt, stripe, shorts, skin,
+     hair, shoes, soles), with tidy borders; without it, each face copies the nearest guide
+     part. Colour layers (blush, hair highlight) come from the nearest guide point;
   4. moves the guide's acting parts onto the AI face: eyeballs (with iris and pupil),
      eyelid shells, and the brows+mouth mesh with all expression and lip-sync shape keys.
-     The AI eye and mouth area is smoothed and eye sockets are cut so nothing pokes
-     through;
+     With --image the eyes and mouth go where the picture has them. The AI eye and mouth
+     area is smoothed and eye sockets are cut so nothing pokes through;
   5. places the J_* joint markers and saves assets3d/<id>/<id>.blend with an
      import_report.md next to it.
 
@@ -41,6 +43,7 @@ from mathutils.kdtree import KDTree  # noqa: E402
 
 import cast  # noqa: E402
 import common as C  # noqa: E402
+from ai_mesh_image import FrontImage, detect_face, label_vertices, palette_of, smooth_labels  # noqa: E402
 from cast import imported as I  # noqa: E402
 from make_model_template import joints_from_rig  # noqa: E402
 
@@ -373,8 +376,9 @@ def move_rigid(obj, anchor, new_anchor, s):
     obj.data.transform(m, shape_keys=True)
 
 
-def move_on_surface(obj, match, bvh_guide, bvh_ai, dz=0.0):
-    """Per vertex (and per shape key): same height above the skin as on the guide."""
+def move_on_surface(obj, to_ai, scale_of, bvh_guide, bvh_ai):
+    """Per vertex (and per shape key): mapped by to_ai(p) in x/z, and the same height
+    above the skin as on the guide (times scale_of(p))."""
     me = obj.data
     blocks = me.shape_keys.key_blocks if me.shape_keys else [None]
     for kb in blocks:
@@ -382,9 +386,8 @@ def move_on_surface(obj, match, bvh_guide, bvh_ai, dz=0.0):
         cos = [Vector(d.co) for d in data]
         out = []
         for p in cos:
-            q = match.to_ai(p)
-            q.z += dz
-            s = match.scale(match.P.u(p.z))
+            q = to_ai(p)
+            s = scale_of(p)
             yg, ya = surface_y(bvh_guide, p.x, p.z), surface_y(bvh_ai, q.x, q.z)
             if yg is not None and ya is not None:
                 q.y = ya + (p.y - yg) * s
@@ -425,6 +428,106 @@ def cut_sockets(obj, centres, r):
     apply_modifiers(obj)
     bpy.data.objects.remove(cutter, do_unlink=True)
     bpy.data.meshes.remove(me)
+
+
+def colour_from_picture(body, img, pal, knots, pre):
+    """Materials per face from the picture's colours (see ai_mesh_image.label_vertices)."""
+    me = body.data
+    n = len(me.vertices)
+    co = np.empty(n * 3)
+    me.vertices.foreach_get('co', co)
+    nr = np.empty(n * 3)
+    me.vertices.foreach_get('normal', nr)
+    e = np.empty(len(me.edges) * 2, dtype=np.int64)
+    me.edges.foreach_get('vertices', e)
+    names, lab = label_vertices(img, co.reshape(-1, 3), nr.reshape(-1, 3), knots, pal)
+    unseen = float((lab < 0).mean())
+    lab = smooth_labels(lab, e.reshape(-1, 2))
+    lab[lab < 0] = names.index('skin')
+    mat_of = {'skin': 'skin', 'hair': 'hair', 'top': 'top', 'stripe': 'top', 'bottom': 'bottom',
+              'shoes': 'shoe', 'sole': 'sole'}
+    slots, idx = [], []
+    for p in me.polygons:
+        vl = np.bincount(lab[list(p.vertices)], minlength=len(names))
+        m = bpy.data.materials.get(f'{pre}_{mat_of[names[int(vl.argmax())]]}')
+        if m not in slots:
+            slots.append(m)
+        idx.append(slots.index(m))
+    me.materials.clear()
+    for m in slots:
+        me.materials.append(m)
+    me.polygons.foreach_set('material_index', idx)
+    if 'stripe' in names:
+        C.set_point_attr(body, 'stripe', (lab == names.index('stripe')).astype(float).tolist())
+    for layer in ('sole', 'sleeve', 'cloth'):     # belong to guide materials not used here
+        if layer in me.attributes:
+            me.attributes.remove(me.attributes[layer])
+    share = {nm: float((lab == i).mean()) for i, nm in enumerate(names)}
+    return share, unseen
+
+
+def limb_centre(bvh, p):
+    """Middle of the limb under p: nearest skin point, then halfway through."""
+    hit = bvh.find_nearest(p)
+    if hit[0] is None:
+        return p
+    q, nrm = hit[0], hit[1]
+    back = bvh.ray_cast(q - nrm * 1e-4, -nrm)
+    return (q + back[0]) / 2 if back[0] is not None else q - nrm * 0.02
+
+
+def place_markers(JA, av, H, knots, bvh):
+    """Joint markers on the AI body: arm and leg centres found in the mesh itself."""
+    _, crotch, neck, top = knots
+    band = H / 120
+
+    def slice_at(z):
+        return av[np.abs(av[:, 2] - z) < band]
+    for side, sx in (('L', 1.0), ('R', -1.0)):
+        for j in ('elbow', 'wrist'):                    # arm = outermost part of the slice
+            k = f'{j}_{side}'
+            sl = slice_at(JA[k].z)
+            sl = sl[sl[:, 0] * sx > 0]
+            if len(sl) > 8:
+                xo = (sl[:, 0] * sx).max()
+                arm = sl[sl[:, 0] * sx > xo - 0.07 * H]
+                JA[k] = Vector((arm[:, 0].mean(), arm[:, 1].mean(), JA[k].z))
+        k = f'shoulder_{side}'                          # above the arm, inside the body
+        sl = slice_at(JA[k].z - 0.04 * H)
+        sl = sl[sl[:, 0] * sx > 0]
+        if len(sl) > 8:
+            xo = (sl[:, 0] * sx).max()
+            arm = sl[sl[:, 0] * sx > xo - 0.07 * H]
+            JA[k] = Vector((arm[:, 0].mean() - sx * 0.01 * H, float(np.median(sl[:, 1])), JA[k].z))
+        for j in ('knee', 'ankle'):                     # leg = this side's half below the crotch
+            k = f'{j}_{side}'
+            sl = slice_at(JA[k].z)
+            sl = sl[sl[:, 0] * sx > 0.005]
+            if len(sl) > 8:
+                JA[k] = Vector((sl[:, 0].mean(), sl[:, 1].mean(), JA[k].z))
+        k = f'hip_{side}'
+        sl = slice_at(crotch - 0.03 * H)
+        sl = sl[sl[:, 0] * sx > 0.005]
+        if len(sl) > 8:
+            JA[k] = Vector((sl[:, 0].mean(), sl[:, 1].mean(), JA[k].z))
+        fw = JA[f'wrist_{side}'] - JA[f'elbow_{side}']      # hand bone continues the forearm
+        if fw.length > 1e-6:
+            JA[f'hand_tip_{side}'] = JA[f'wrist_{side}'] + fw.normalized() * 0.05 * H
+        foot = av[(np.abs(av[:, 0] - JA[f'ankle_{side}'].x) < 0.05 * H) & (av[:, 2] < 0.08 * H)]
+        if len(foot):
+            JA[f'toe_{side}'] = Vector((JA[f'ankle_{side}'].x, float(foot[:, 1].min()) + 0.01, 0.01))
+    for k in ('hips', 'neck'):
+        sl = slice_at(JA[k].z)
+        if len(sl):
+            JA[k] = Vector((0.0, float(np.median(sl[:, 1])), JA[k].z))
+    zt = neck + 0.85 * (top - neck)                    # skull top, under the hair
+    sl = slice_at(zt)
+    JA['head_top'] = Vector((0.0, float(np.median(sl[:, 1])) if len(sl) else JA['head_top'].y, zt))
+    skip = ('mouth', 'eye_L', 'eye_R', 'hand_tip_L', 'hand_tip_R', 'toe_L', 'toe_R')
+    for k, p in list(JA.items()):
+        if k not in skip and not inside(bvh, p):
+            JA[k] = limb_centre(bvh, p)
+    return [k for k, p in JA.items() if k not in skip and not inside(bvh, p)]
 
 
 # --------------------------------------------------------------------------
@@ -492,6 +595,19 @@ def run(cid, mesh_path, out, a):
     match = Match(P, A)
     report.append(f'- guide knots (feet, crotch, neck, top): {[round(k, 3) for k in P.knots]}')
     report.append(f'- AI knots    (feet, crotch, neck, top): {[round(k, 3) for k in A.knots]}')
+    img, det = None, None
+    if arg(a, '--image'):
+        img = FrontImage(arg(a, '--image'))
+        img.frame(float(av[:, 0].min()), float(av[:, 0].max()), 0.0, A.H)
+        det = detect_face(img, A.knots[2], A.knots[3])
+        if det:
+            report.append(f"- picture: eyes found at z={det['eye_L'][1]:.3f} m, eye gap "
+                          f"{(det['eye_L'][0] - det['eye_R'][0]) * 1000:.0f} mm; mouth "
+                          + (f"at z={det['mouth'][1]:.3f} m" if det['mouth'] else 'not found (guide used)'))
+        else:
+            report.append('- picture: **eyes not found**, eyes and mouth placed from the guide (check!)')
+    else:
+        report.append('- no --image: colours from the guide, eyes/mouth from the guide (give --image!)')
 
     # eyes: same depth below the skin as on the guide, ring-averaged so AI eye bumps don't count
     es = arg(a, '--eye-scale', 1.0, float)
@@ -500,11 +616,16 @@ def run(cid, mesh_path, out, a):
     # the sockets are cut, so 0.4 shows a big round eye without poking out in side view.
     inset = arg(a, '--eye-inset', 0.4, float)
     centres = {}
+    gap_g = J['eye_L'].x - J['eye_R'].x
+    s_face = (det['eye_L'][0] - det['eye_R'][0]) / gap_g if det else None
     for side in 'LR':
         c0 = Vector(J[f'eye_{side}'])
-        u = P.u(c0.z)
-        s = match.scale(u) * es
-        c1 = match.to_ai(c0)
+        if det:
+            s = s_face * es
+            c1 = Vector((det[f'eye_{side}'][0], c0.y, det[f'eye_{side}'][1]))
+        else:
+            s = match.scale(P.u(c0.z)) * es
+            c1 = match.to_ai(c0)
         c1.z += edz
         ya = ring_surface_y(bvh_a, c1.x, c1.z, 1.3 * eye_r0 * s)
         if ya is not None:                   # else keep the part-by-part estimate
@@ -513,28 +634,46 @@ def run(cid, mesh_path, out, a):
         move_rigid(eyes[side], c0, c1, s)
         move_rigid(lids[side], c0, c1, s)
         lids[side]['lid_open'] = LID_OPEN
-    eye_r = eye_r0 * match.scale(P.u(J['eye_L'].z)) * es
+    eye_r = eye_r0 * (s_face if det else match.scale(P.u(J['eye_L'].z))) * es
     mdz = arg(a, '--mouth-dz', 0.0, float)
-    mouth_a = match.to_ai(mouth_g)
+    if det and det['mouth']:
+        mouth_a = Vector((det['mouth'][0], 0.0, det['mouth'][1]))
+    else:
+        mouth_a = match.to_ai(mouth_g)
     mouth_a.z += mdz
     y = surface_y(bvh_a, 0.0, mouth_a.z)
     if y is not None:
         mouth_a.y = y
-    mouth_r = 1.5 * mouth_hw * match.scale(P.u(mouth_g.z))
+    mouth_r = 1.5 * mouth_hw * (s_face if det else match.scale(P.u(mouth_g.z)))
 
     if '--no-smooth' not in a:
         n = smooth_area(body, [(c, 1.6 * eye_r) for c in centres.values()] + [(mouth_a, mouth_r)])
         report.append(f'- smoothed {n} vertices round the AI eyes and mouth')
     av, apolys = mesh_arrays(body)
     bvh_a = BVHTree.FromPolygons([Vector(x) for x in av], apolys)
-    move_on_surface(face, match, bvh_g, bvh_a, dz=mdz)
+    if det:     # brows+mouth: x by the eye gap, z so eyes and mouth land on the picture's
+        zg = (J['eye_L'].z + J['eye_R'].z) / 2
+        za = (centres['L'].z + centres['R'].z) / 2
+        sz = (za - mouth_a.z) / max(1e-6, zg - mouth_g.z)
+        sz = min(1.6 * s_face, max(0.6 * s_face, sz))
+        move_on_surface(face, lambda p: Vector((p.x * s_face, p.y, za + (p.z - zg) * sz)),
+                        lambda p: s_face, bvh_g, bvh_a)
+    else:
+        move_on_surface(face, lambda p: match.to_ai(p) + Vector((0, 0, mdz)),
+                        lambda p: match.scale(match.P.u(p.z)), bvh_g, bvh_a)
     face['bone'] = 'head'
     if '--no-socket' not in a:
         cut_sockets(body, list(centres.values()), 1.01 * eye_r)
         report.append(f'- eye sockets cut (radius {eye_r * 1000:.0f} mm)')
 
     slots, attrs = transfer_colours(body, sources_baked, match)
-    report.append(f'- materials from the guide: {", ".join(slots)}')
+    if img:
+        share, unseen = colour_from_picture(body, img, palette_of(spec), A.knots, pre)
+        report.append('- colours from the picture: ' + ', '.join(
+            f'{k} {v:.0%}' for k, v in share.items() if v > 0.001)
+            + f' ({unseen:.0%} of points not in the picture, filled from neighbours)')
+    else:
+        report.append(f'- materials from the guide: {", ".join(slots)}')
     if attrs:
         report.append(f'- colour layers from the guide: {", ".join(attrs)}')
     for o in sources_baked:
@@ -546,23 +685,7 @@ def run(cid, mesh_path, out, a):
     bvh_a = BVHTree.FromPolygons([Vector(x) for x in av], apolys)
     JA = {k: match.to_ai(p) for k, p in J.items()}
     JA['eye_L'], JA['eye_R'], JA['mouth'] = centres['L'], centres['R'], mouth_a
-    R = 0.045 * A.H
-    for k in [k for k in JA if k.split('_')[0] in ('elbow', 'wrist', 'knee', 'ankle')]:
-        p = JA[k]
-        near = av[np.linalg.norm(av - np.array(p), axis=1) < R]
-        if len(near) > 20:
-            JA[k] = Vector((near[:, 0].mean(), near[:, 1].mean(), p.z))
-    for k in ('hips', 'neck'):
-        p = JA[k]
-        sl = av[np.abs(av[:, 2] - p.z) < A.H / 100]
-        if len(sl):
-            JA[k] = Vector((0.0, float(np.median(sl[:, 1])), p.z))
-    for s in 'LR':
-        foot = av[(np.abs(av[:, 0] - JA[f'ankle_{s}'].x) < 0.05 * A.H) & (av[:, 2] < 0.08 * A.H)]
-        if len(foot):
-            JA[f'toe_{s}'] = Vector((JA[f'ankle_{s}'].x, float(foot[:, 1].min()) + 0.01, 0.01))
-    outside = [k for k, p in JA.items() if k not in ('mouth', 'eye_L', 'eye_R', 'hand_tip_L', 'hand_tip_R',
-                                                       'toe_L', 'toe_R') and not inside(bvh_a, p)]
+    outside = place_markers(JA, av, A.H, A.knots, bvh_a)
 
     coll = bpy.data.collections.new(cid)
     scene.collection.children.link(coll)
