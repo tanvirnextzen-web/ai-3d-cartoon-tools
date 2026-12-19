@@ -54,7 +54,7 @@ def build_materials(spec):
     M['mouth'] = C.toon_material(p + '_mouth', spec.get('lips', DEFAULT['lips']), flat=True)
     M['tongue'] = C.toon_material(p + '_tongue', '#ff7f8f')
     hair_c = spec.get('hair', DEFAULT['hair'])
-    M['hair'] = C.toon_material(p + '_hair', hair_c, shade_tint=(0.70, 0.66, 0.70), highlight=0.30,
+    M['hair'] = C.toon_material(p + '_hair', hair_c, shade_tint=(0.70, 0.66, 0.70), highlight=0.08,
                                 layers=[('hi', spec.get('hair_hi') or _shade(hair_c, 2.2), 0.5)])
     M['ear_in'] = C.toon_material(p + '_skin_ear', _shade(spec['skin'], 0.86),
                                   shade_tint=(0.86, 0.70, 0.64))
@@ -153,11 +153,11 @@ def _curly_clumps(bm, head):
     """Curly hair as ~150 tapered, curling clumps over a scalp shell (no gaps):
     they flow from the crown; the fringe sweeps sideways so the brows stay visible."""
     s = head.r.x / 0.25
-    merge(bm, _scalp(head, 1.02, front_line=0.62))
+    merge(bm, _scalp(head, 1.03, front_line=0.62, back_low=-0.72))
     crown = head.c + Vector((0.0, head.r.y * 0.15, head.r.z))
     for i, d in enumerate(K.fib_dirs(150)):
         n = d
-        if n.z < -0.10 or (n.y < -0.30 and n.z < 0.66) or (abs(n.x) > 0.75 and n.z < 0.25 and n.y < 0.3):
+        if n.z < -0.55 or (n.y < -0.30 and n.z < 0.66) or (abs(n.x) > 0.75 and n.z < 0.25 and n.y < 0.3):
             continue
         p, nn = head.along(d)
         p = head.c + (p - head.c) * 1.02
@@ -180,7 +180,7 @@ def _curly_clumps(bm, head):
                p + flow * L * 0.64 - nn * L * 0.02 + side * L * 0.30]
         tb, _ = C.tube_bm(C.smooth_path(pts, 14),
                           lambda t, r=rad: r * (0.6 + 0.4 * math.sin(math.pi * min(1.0, 0.25 + 0.9 * t)))
-                          * (1.0 - 0.72 * t), segments=9, cap_rings=2)
+                          * (1.0 - 0.42 * t), segments=9, cap_rings=2)
         merge(bm, tb)
 
 
@@ -257,12 +257,24 @@ def build_head_parts(spec, L, M):
     head = K.Ellip(L['head_c'], L['head_r'])
     cheeks = spec.get('cheeks', 0.0)
 
-    def chubby(n):   # round cheeks low on the face sides (UPGRADE-SOFT P1)
+    def chubby(n):   # Round 2: not a ball - full low cheeks, small round chin,
+        # flatter face front, slight brow ridge, narrower temples
         if cheeks <= 0:
             return n
         k = cheeks * math.exp(-(((abs(n.x) - 0.55) / 0.26) ** 2 + ((n.z + 0.30) / 0.24) ** 2)) \
             * max(0.0, -n.y) ** 0.5
-        return n * (1.0 + k)
+        v = n * (1.0 + k)
+        low = max(0.0, -n.z)                       # widen low cheeks/jaw
+        v.x *= 1.0 + 0.10 * low * max(0.0, abs(n.x) - 0.3)
+        if n.z < -0.55:                            # small round chin
+            v.x *= 1.0 - 0.22 * ((-n.z - 0.55) / 0.45)
+        if n.y < -0.55 and abs(n.z) < 0.45:        # flatter face front
+            v.y *= 0.94
+        ridge = math.exp(-((n.z - 0.42) / 0.14) ** 2) * max(0.0, -n.y)
+        v.y -= 0.035 * ridge                       # brow ridge
+        if n.z > 0.25 and abs(n.x) > 0.55:         # narrower temples
+            v.x *= 0.96
+        return v
     hobj = C.ellipsoid(p + '_head', head.r, center=head.c, subdiv=5, deform=chubby)
     C.assign(hobj, M['skin'])
 
@@ -270,20 +282,19 @@ def build_head_parts(spec, L, M):
         n = head.norm(co)
         if n.y > -0.2:
             return 0.0
-        return max(0.0, 1.0 - 0.5 * math.hypot((abs(n.x) - 0.52) / 0.15, (n.z + 0.30) / 0.09))
+        d = math.hypot((abs(n.x) - 0.52) / 0.22, (n.z + 0.30) / 0.14)
+        return max(0.0, 1.0 - d) ** 2 * 0.75
     C.point_attr_from(hobj, 'blush', blush)
     C.add_outline(hobj, 0.010)
 
     bm = bmesh.new()
     for sx in (1, -1):    # ears
         m = head.frame_dir((sx * 1.0, 0.05, -0.05), out=-0.01)
-        merge(bm, C.ellipsoid_bm((0.03, 0.055, 0.065), subdiv=3), 0, m)
+        merge(bm, C.ellipsoid_bm((0.045, 0.060, 0.072), subdiv=3), 0, m)
     nm = head.frame(0.0, head.c.z - 0.12 * head.r.z, out=0.01)
-    nose_r = spec.get('nose', (0.035, 0.028, 0.030))
+    nose_r = spec.get('nose', (0.030, 0.020, 0.024))
     merge(bm, C.ellipsoid_bm(nose_r, subdiv=3), 0, nm)
     if spec.get('detail'):
-        bridge = head.frame(0.0, head.c.z - 0.02 * head.r.z, out=-0.004)
-        merge(bm, C.ellipsoid_bm((0.016, 0.012, 0.034), subdiv=3), 0, bridge)
         for sx in (1, -1):                        # inner ear (darker skin)
             ec = head.frame_dir((sx * 1.0, 0.05, -0.05), out=-0.01) @ Vector((0, 0, 0))
             merge(bm, C.ellipsoid_bm((0.034, 0.012, 0.042), subdiv=3,
@@ -295,7 +306,7 @@ def build_head_parts(spec, L, M):
     eye_r = spec.get('eye_r', 0.058) * head.r.x / 0.25
     eye_x = spec.get('eye_sep', 0.088) * head.r.x / 0.25
     eye_z = head.c.z + 0.10 * head.r.z
-    sclera, irises, lids, centres = K.build_eyes(p, head, eye_x, eye_z, eye_r, M, inset=0.35,
+    sclera, irises, lids, centres = K.build_eyes(p, head, eye_x, eye_z, eye_r, M, inset=0.80,
                                                  lid_mat=M['skin_plain'])
     bhw = eye_r * 1.05
     brow_frames = [(head.frame(sx * (eye_x + 0.004), eye_z + eye_r * 1.75, out=0.004), sx)
