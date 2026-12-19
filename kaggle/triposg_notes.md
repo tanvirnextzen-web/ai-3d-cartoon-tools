@@ -20,7 +20,7 @@ DRAFT until Tanvir approves it.
 Faster repeat sessions: set `CARTOON_CACHE` first (kaggle/colab_fast_setup.md).
 ```bash
 # 0. our repo (code only) + Blender
-git clone -b ai-mesh-import https://github.com/tanvirnextzen-web/ai-3d-cartoon-tools.git /content/cartoon
+git clone https://github.com/tanvirnextzen-web/ai-3d-cartoon-tools.git /content/cartoon
 bash /content/cartoon/kaggle/setup_blender.sh
 
 # 1. TripoSG: clone, licence check, packages, weights, RMBG off (prints the commit hash)

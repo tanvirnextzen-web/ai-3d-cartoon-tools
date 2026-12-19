@@ -19,7 +19,7 @@ Cell 2:
 %%bash
 export CARTOON_CACHE=/content/drive/MyDrive/cartoon_cache
 cd /content
-[ -d cartoon ] || git clone -q -b ai-mesh-import https://github.com/tanvirnextzen-web/ai-3d-cartoon-tools.git cartoon
+[ -d cartoon ] || git clone -q https://github.com/tanvirnextzen-web/ai-3d-cartoon-tools.git cartoon
 bash cartoon/kaggle/setup_blender.sh
 bash cartoon/kaggle/setup_triposg.sh      # only for the AI 3D route
 ```
