@@ -17,16 +17,14 @@ DRAFT until Tanvir approves it.
   `patch_triposg_no_rmbg.py` stops TripoSG from downloading or loading RMBG.
 
 ## Steps (one notebook cell per block)
+Faster repeat sessions: set `CARTOON_CACHE` first (kaggle/colab_fast_setup.md).
 ```bash
 # 0. our repo (code only) + Blender
-git clone https://github.com/tanvirnextzen-web/ai-3d-cartoon-tools.git /content/cartoon
+git clone -b ai-mesh-import https://github.com/tanvirnextzen-web/ai-3d-cartoon-tools.git /content/cartoon
 bash /content/cartoon/kaggle/setup_blender.sh
 
-# 1. TripoSG
-git clone https://github.com/VAST-AI-Research/TripoSG.git /content/TripoSG
-cd /content/TripoSG && git rev-parse HEAD          # write this hash in the report
-pip install -r requirements.txt                    # Colab already has torch with CUDA
-python /content/cartoon/kaggle/patch_triposg_no_rmbg.py /content/TripoSG
+# 1. TripoSG: clone, licence check, packages, weights, RMBG off (prints the commit hash)
+bash /content/cartoon/kaggle/setup_triposg.sh
 
 # 2. picture -> transparent background (upload front.png to /content first)
 python /content/cartoon/kaggle/prep_rgba.py /content/front.png /content/front_rgba.png

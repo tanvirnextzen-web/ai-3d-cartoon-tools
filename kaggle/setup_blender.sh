@@ -12,7 +12,28 @@
 # Installs to /opt/blender (NOT /kaggle/working, which is saved as notebook
 # output and would bloat it). Verifies the official SHA-256 before unpacking.
 # No telemetry: Blender runs with --offline-mode and --factory-startup.
+#
+# Faster repeat sessions: set CARTOON_CACHE to a folder that survives the session
+# (Colab: a Google Drive folder; Kaggle: a private Dataset, read-only is fine).
+# Downloads (Blender, Node, NVIDIA GL libs, apt packages) are then copied from it
+# instead of fetched again, and stored there the first time. Checksums are still
+# verified on every run. See kaggle/colab_fast_setup.md.
 set -euo pipefail
+
+CACHE="${CARTOON_CACHE:-}"
+cache_writable() { [ -n "$CACHE" ] && mkdir -p "$CACHE/dl" 2>/dev/null && [ -w "$CACHE/dl" ]; }
+# fetch URL FILE: copy from the cache when there, else download (and keep a copy)
+fetch() {
+  local url="$1" out="$2" name
+  name="$(basename "$out")"
+  if [ -n "$CACHE" ] && [ -s "$CACHE/dl/$name" ]; then
+    echo "   (cache) $name"
+    cp "$CACHE/dl/$name" "$out"
+    return 0
+  fi
+  curl -fsSL -o "$out" "$url" || return 1
+  if cache_writable; then cp "$out" "$CACHE/dl/$name" || true; fi
+}
 
 BLENDER_SERIES="${BLENDER_SERIES:-4.5}"
 BLENDER_VERSION="${BLENDER_VERSION:-4.5.9}"     # LTS, same version as the Home PC route
@@ -24,18 +45,27 @@ WORK="$(mktemp -d)"
 echo "== system libs Blender needs headless =="
 if command -v apt-get >/dev/null 2>&1; then
   SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
-  $SUDO apt-get update -qq
-  $SUDO apt-get install -y -qq --no-install-recommends \
-    libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 \
-    libgl1 libegl1 libglu1-mesa xz-utils xvfb ffmpeg zip fonts-noto-core >/dev/null
+  PKGS="libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 \
+    libgl1 libegl1 libglu1-mesa xz-utils xvfb ffmpeg zip fonts-noto-core"
+  APT_OPTS=""
+  if cache_writable; then mkdir -p "$CACHE/apt/partial" && APT_OPTS="-o Dir::Cache::archives=$CACHE/apt"; fi
+  if dpkg -s $PKGS >/dev/null 2>&1; then
+    echo "   already installed"
+  # with cached .deb files, try without the slow 'apt-get update' first
+  elif ! { [ -n "$APT_OPTS" ] && ls "$CACHE"/apt/*.deb >/dev/null 2>&1 && \
+           $SUDO apt-get install -y -qq --no-install-recommends $APT_OPTS $PKGS >/dev/null 2>&1; }; then
+    $SUDO apt-get update -qq
+    $SUDO apt-get install -y -qq --no-install-recommends $APT_OPTS $PKGS >/dev/null
+  fi
 fi
 
 if [ -x "$DEST/blender" ] && "$DEST/blender" --version 2>/dev/null | grep -q "$BLENDER_VERSION"; then
   echo "== Blender $BLENDER_VERSION already installed at $DEST =="
 else
   echo "== download $TARBALL =="
-  curl -fsSL -o "$WORK/$TARBALL" "$BASE/$TARBALL"
-  curl -fsSL -o "$WORK/sums.sha256" "$BASE/blender-${BLENDER_VERSION}.sha256"
+  fetch "$BASE/$TARBALL" "$WORK/$TARBALL"
+  fetch "$BASE/blender-${BLENDER_VERSION}.sha256" "$WORK/blender-${BLENDER_VERSION}.sha256"
+  cp "$WORK/blender-${BLENDER_VERSION}.sha256" "$WORK/sums.sha256"
   echo "== verify sha256 =="
   (cd "$WORK" && tr -d '\r' < sums.sha256 \
      | awk -v f="$TARBALL" '$2==f || $2==("*" f) {print $1 "  " f; n++} END {exit n?0:1}' \
@@ -51,9 +81,9 @@ NODE_VERSION="${NODE_VERSION:-20.18.1}"
 if ! command -v node >/dev/null 2>&1 || [ "$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)" -lt 18 ]; then
   echo "== install Node $NODE_VERSION =="
   NT="node-v${NODE_VERSION}-linux-x64.tar.xz"
-  curl -fsSL -o "$WORK/$NT" "https://nodejs.org/dist/v${NODE_VERSION}/$NT"
-  curl -fsSL -o "$WORK/node.sums" "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt"
-  (cd "$WORK" && awk -v f="$NT" '$2==f {print $1 "  " f; n++} END {exit n?0:1}' node.sums | sha256sum -c -)
+  fetch "https://nodejs.org/dist/v${NODE_VERSION}/$NT" "$WORK/$NT"
+  fetch "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt" "$WORK/node-v${NODE_VERSION}.sums"
+  (cd "$WORK" && awk -v f="$NT" '$2==f {print $1 "  " f; n++} END {exit n?0:1}' "node-v${NODE_VERSION}.sums" | sha256sum -c -)
   rm -rf /opt/node && mkdir -p /opt/node
   tar -xJf "$WORK/$NT" -C /opt/node --strip-components=1
   ln -sf /opt/node/bin/node /usr/local/bin/node
@@ -72,8 +102,8 @@ nvidia_egl() {
   echo "driver $DRV"
   if ! ldconfig -p | grep -q 'libEGL_nvidia.so.0'; then
     RUN="NVIDIA-Linux-x86_64-${DRV}.run"
-    curl -fsSL -o "$WORK/$RUN" "https://us.download.nvidia.com/tesla/${DRV}/${RUN}" \
-      || curl -fsSL -o "$WORK/$RUN" "https://us.download.nvidia.com/XFree86/Linux-x86_64/${DRV}/${RUN}" \
+    fetch "https://us.download.nvidia.com/tesla/${DRV}/${RUN}" "$WORK/$RUN" \
+      || fetch "https://us.download.nvidia.com/XFree86/Linux-x86_64/${DRV}/${RUN}" "$WORK/$RUN" \
       || { echo "driver $DRV installer not found on download.nvidia.com"; return 1; }
     sh "$WORK/$RUN" --check || return 1           # installer's own integrity check
     (cd "$WORK" && sh "$RUN" -x >/dev/null) || return 1
